@@ -4,3 +4,4 @@ psycopg[binary]>=3.1  # PostgreSQL
 dj-database-url>=2.1  # DATABASE_URL
 whitenoise>=6.6       # static files in production
 gunicorn>=22.0        # production server
+dj-database-url
