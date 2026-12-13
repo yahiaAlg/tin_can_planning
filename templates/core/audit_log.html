@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load planning_filters %}
+{% block nav_active %}audit{% endblock %}
+{% block page_title %}Journal d'audit{% endblock %}
+{% block page_subtitle %}Chaque création, calcul, approbation, émission, annulation, export et connexion est enregistré et ne peut pas être modifié{% endblock %}
+{% block content %}
+<form class="filter-bar" method="get">
+  <div class="field"><label for="{{ form.user.id_for_label }}">{{ form.user|flabel }}</label>{{ form.user|ctl }}</div>
+  <div class="field"><label for="{{ form.module.id_for_label }}">{{ form.module|flabel }}</label>{{ form.module|ctl }}</div>
+  <div class="field"><label for="{{ form.action_type.id_for_label }}">{{ form.action_type|flabel }}</label>{{ form.action_type|ctl }}</div>
+  <div class="field"><label for="{{ form.date_from.id_for_label }}">{{ form.date_from|flabel }}</label>{{ form.date_from|ctl }}</div>
+  <div class="field"><label for="{{ form.date_to.id_for_label }}">{{ form.date_to|flabel }}</label>{{ form.date_to|ctl }}</div>
+  <button class="btn-app" type="submit"><i class="bi bi-funnel"></i>Filtrer</button>
+  {% if request.GET.user or request.GET.module or request.GET.action_type or request.GET.date_from or request.GET.date_to %}<a class="btn-app btn-link-app" href="{% url 'core:audit' %}">Réinitialiser</a>{% endif %}
+</form>
+<div class="card-app flush">
+  {% if page.object_list %}
+  <div class="table-wrap"><table class="table-app">
+    <thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Module</th><th>Objet</th><th>Détail</th></tr></thead>
+    <tbody>{% for e in page.object_list %}<tr>
+      <td class="mono">{{ e.timestamp|date:"d/m/Y H:i:s" }}</td>
+      <td>{{ e.user.username|default:"—" }}</td>
+      <td><span class="chip">{{ e.get_action_type_display|fr }}</span></td>
+      <td>{{ e.module }}</td>
+      <td>{{ e.entity_type }}{% if e.entity_reference %} <span class="mono">{{ e.entity_reference }}</span>{% endif %}</td>
+      <td>{% if e.detail_json %}<details><summary>Voir</summary><pre class="mono mb-0" style="white-space:pre-wrap;font-size:11px">{{ e.detail_json|pretty_json }}</pre></details>{% else %}<span class="muted">—</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% include "partials/pagination.html" %}
+  {% else %}{% include "partials/empty.html" with icon="bi-journal-text" title="Aucune entrée" hint="Aucune action ne correspond à ces filtres." %}{% endif %}
+</div>
+{% endblock %}

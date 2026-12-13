@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static planning_filters %}
+{# Shared shell of the report pages (DS §4.1): data in col-xl-9, filters in col-xl-3. Children fill report_data, report_filters and, for charts, report_js. #}
+{% block nav_active %}{% block report_nav %}reports{% endblock %}{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block page_subtitle %}{% block report_subtitle %}{% endblock %}{% endblock %}
+{% block content %}
+<ul class="nav-tabs-app mb-3" aria-label="Rapports">
+  {% for key, label, icon in report_links %}
+  <li><a class="{% if key == name %}active{% endif %}" href="{% url 'planning:report' key %}"{% if key == name %} aria-current="page"{% endif %}><i class="bi {{ icon }}"></i>{{ label }}</a></li>
+  {% endfor %}
+</ul>
+<div class="row g-3">
+  <div class="col-xl-9">{% block report_data %}{% endblock %}</div>
+  <div class="col-xl-3">
+    <form class="card-app" method="get" aria-label="Filtres">
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-funnel"></i>Filtres</h2></div>
+      {% block report_filters %}<p class="muted mb-0">Ce rapport n'a pas de filtre.</p>{% endblock %}
+      {% if filters is not None %}
+      <div class="form-actions mt-3">
+        <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-funnel"></i>Appliquer</button>
+        {% if filters %}<a class="btn-app" href="{% url 'planning:report' name %}">Réinitialiser</a>{% endif %}
+      </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}{% block report_js %}{% endblock %}{% endblock %}

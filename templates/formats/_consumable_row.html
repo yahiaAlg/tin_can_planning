@@ -1,0 +1,8 @@
+{% load planning_filters %}
+<tr class="consumable-row">
+  <td>{% for h in form.hidden_fields %}{{ h }}{% endfor %}{{ form.material|ctl }}{% for e in form.material.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</td>
+  <td>{{ form.rate_per_can|ctl }}{% for e in form.rate_per_can.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</td>
+  <td>{{ form.source|ctl }}</td>
+  <td>{{ form.model_error_pct|ctl }}</td>
+  <td class="actions">{% if form.DELETE %}<label class="check-row mb-0"><span class="form-check-input-wrap">{{ form.DELETE|ctl }}</span><span class="muted">Supprimer</span></label>{% endif %}</td>
+</tr>

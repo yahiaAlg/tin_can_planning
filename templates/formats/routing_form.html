@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load planning_filters %}
+{% block nav_active %}formats{% endblock %}
+{% block page_title %}Gamme — {{ format.code }} <span class="chip mono align-middle">v{{ format.version }}</span>{% endblock %}
+{% block page_subtitle %}Sept phases dans un ordre fixe. Pour chaque phase se choisissent la machine et son profil de cadence par défaut ; l'ordre d'un lot peut en choisir un autre.{% endblock %}
+{% block content %}
+<form method="post" novalidate class="row g-3">
+  {% csrf_token %}{{ formset.management_form }}
+  <div class="col-xl-8">
+    <div class="card-app flush">
+      {% if formset.non_form_errors %}<div class="alert-app alert-err m-3" role="alert"><i class="bi bi-x-octagon" aria-hidden="true"></i><div>{{ formset.non_form_errors }}</div></div>{% endif %}
+      <div class="table-wrap"><table class="table-app">
+        <thead><tr><th class="num">#</th><th>Phase</th><th>Machine</th><th>Profil de cadence par défaut</th></tr></thead>
+        <tbody>{% for form in formset %}<tr>
+          <td class="num mono">{{ form.instance.seq }}</td>
+          <td><i class="bi {{ form.instance.stage|stage_icon }} me-2 ic-teal" aria-hidden="true"></i>{{ form.instance.get_stage_display|fr }}</td>
+          <td>{% for h in form.hidden_fields %}{{ h }}{% endfor %}{{ form.machine|ctl }}{% for e in form.machine.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</td>
+          <td>{{ form.rate_profile|ctl }}{% for e in form.rate_profile.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</td>
+        </tr>{% endfor %}</tbody></table></div>
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="card-app">
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-speedometer2"></i>Cadences</h2></div>
+      <div class="help-text">La phase 1 (Hengli) est sautée par un ordre en fardeaux. Les phases 2 et 3 partagent la MetalStar 4. La découpe des flans (SGS.120) prend ses coups par minute des colonnes de flans de la feuille, sauf profil à nombre de coups fixe.</div>
+    </div>
+  </div>
+  <div class="col-12 form-actions">
+    <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>Enregistrer</button>
+    <a class="btn-app" href="{% url 'formats:detail' format.pk %}">Annuler</a>
+  </div>
+</form>
+{% endblock %}

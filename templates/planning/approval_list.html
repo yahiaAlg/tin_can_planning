@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load planning_filters %}
+{% block nav_active %}approvals{% endblock %}
+{% block page_title %}Approbations{% endblock %}
+{% block page_subtitle %}Ordres en attente de la décision de la direction.{% endblock %}
+{% block content %}
+<div class="kpi-grid">
+  <div class="kpi"><span class="kpi-icon ic-amber"><i class="bi bi-hourglass-split"></i></span><div>
+    <div class="kpi-label">En attente</div><div class="kpi-value">{{ rows|length }}</div><div class="kpi-note">ordre{{ rows|length|pluralize }} à décider</div></div></div>
+  <div class="kpi"><span class="kpi-icon ic-slate"><i class="bi bi-sliders"></i></span><div>
+    <div class="kpi-label">Seuil d'approbation</div><div class="kpi-value">{{ threshold|pct2 }}</div>
+    <div class="kpi-note">{% if threshold is None %}non défini : aucune approbation requise{% elif perms_map.manage_system %}<a href="{% url 'core:settings' %}">Modifier dans les paramètres</a>{% else %}tolérance ou rebut acier au-dessus{% endif %}</div></div></div>
+</div>
+<div class="card-app flush">
+  {% if rows %}
+  <div class="table-wrap"><table class="table-app">
+    <thead><tr><th>Ordre</th><th>Format</th><th class="num">Quantité</th><th class="num">Tolérance</th><th class="num">Rebut acier</th><th>Motif</th><th>Demandeur</th><th></th></tr></thead>
+    <tbody>
+    {% for r in rows %}{% with o=r.approval.production_order s=r.summary %}
+      <tr class="row-warning">
+        <td class="mono"><a href="{% url 'planning:order_detail' o.pk %}">{{ o.reference }}</a></td>
+        <td><span class="mono">{{ o.can_format.code }}</span> <span class="muted">v{{ o.format_version }}</span></td>
+        <td class="num">{{ o.quantity|qty }}</td>
+        <td class="num">{{ o.scrap_tolerance_pct|pct2 }}</td>
+        <td class="num">{{ s.scrap_pct|pct2 }}</td>
+        <td>{% for reason in s.approval_reasons %}<span class="chip">{% if reason == 'tolerance' %}Tolérance{% else %}Rebut acier{% endif %}</span> {% empty %}—{% endfor %}</td>
+        <td>{{ r.approval.requested_by.get_username|default:"—" }}</td>
+        <td class="actions"><a class="btn-app btn-sm-app btn-primary-app" href="{% url 'planning:approval_decide' r.approval.pk %}"><i class="bi bi-patch-check"></i>Examiner</a></td>
+      </tr>
+    {% endwith %}{% endfor %}
+    </tbody></table></div>
+  {% else %}{% include "partials/empty.html" with icon="bi-patch-check" title="Aucune approbation en attente" hint="Les ordres dont la tolérance ou le rebut dépasse le seuil apparaissent ici." %}{% endif %}
+</div>
+{% endblock %}

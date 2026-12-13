@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static planning_filters %}
+{% block nav_active %}ends{% endblock %}
+{% block page_title %}Fonds et couvercles{% endblock %}
+{% block page_subtitle %}Fonds, couvercles et flans DRD avec leur feuille, leur compound et la comparaison des dispositions{% endblock %}
+{% block page_actions %}{% if perms_map.manage_catalog %}<a class="btn-app btn-primary-app" href="{% url 'catalog:end_create' %}"><i class="bi bi-plus-lg"></i>Nouveau fond</a>{% endif %}{% endblock %}
+{% block content %}
+<div class="card-app flush">
+  {% if ends %}
+  <div class="table-wrap"><table class="table-app">
+    <thead><tr><th>Référence</th><th>Type</th><th class="num">Ø (mm)</th><th>Désignation</th><th>Feuille</th>
+      <th class="num">Pièces / feuille</th><th>Disposition</th><th class="num">Compound (g/pièce)</th><th>Origine</th><th>Vernis</th><th></th></tr></thead>
+    <tbody>
+    {% for e in ends %}<tr>
+      <td class="mono">{{ e.reference }}</td><td>{{ e.get_end_type_display }}</td><td class="num">{{ e.diameter_mm|dn }}</td>
+      <td>{{ e.designation|default:"—" }}</td><td class="mono">{{ e.sheet.code }}</td>
+      <td class="num">{{ e.pieces_per_sheet_cal|qty }}</td><td>{{ e.get_layout_display|fr }}</td>
+      <td class="num">{{ e.joint_compound_g_per_pc|dn }}</td>
+      <td>{{ e.get_source_display|fr }}</td>
+      <td>{% if e.source == 'stamped' %}{% for c in e.end_coatings.all %}<span class="mono">{{ c.code }}</span>{% if not forloop.last %}, {% endif %}{% empty %}<span class="badge-app badge-avertissement" title="W-END-COATING">Aucun</span>{% endfor %}{% else %}—{% endif %}</td>
+      <td class="actions">{% if perms_map.manage_catalog %}<a class="btn-app btn-sm-app" href="{% url 'catalog:end_edit' e.pk %}"><i class="bi bi-pencil"></i>Modifier</a>{% endif %}</td>
+    </tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}{% include "partials/empty.html" with icon="bi-record-circle" title="Aucun fond" hint="Ajoutez les fonds et couvercles utilisés par vos formats." %}{% endif %}
+</div>
+
+{% if layout_comparison %}
+<div class="card-app" id="layout-panel">
+  <div class="card-head">
+    <h2 class="card-title"><i class="bi bi-grid-3x3-gap"></i>Comparaison des dispositions</h2>
+    <select id="layout-end" class="form-select" style="max-inline-size:280px" aria-label="Fond à comparer">
+      {% for c in layout_comparison %}<option value="{{ forloop.counter0 }}">{{ c.reference }}</option>{% endfor %}
+    </select>
+  </div>
+  {% for c in layout_comparison %}
+  <section class="layout-section" data-index="{{ forloop.counter0 }}" {% if not forloop.first %}hidden{% endif %}>
+    <div class="row g-3 align-items-start">
+      <div class="col-md-5">
+        <div class="metric-label mb-1">Droite</div>
+        <div class="nesting-canvas" style="min-block-size:220px"><div class="layout-svg" data-end="{{ forloop.counter0 }}" data-layout="straight"></div></div>
+        <div class="d-flex gap-4 mt-2">
+          <div><div class="metric">{{ c.n_straight|qty }}</div><div class="metric-label">pièces par feuille</div></div>
+          <div><div class="metric">{{ c.util_straight|pct2 }}</div><div class="metric-label">surface utilisée</div></div>
+          <div><div class="metric">{{ c.kg_per_1000_straight|qty:'kg3' }}</div><div class="metric-label">kg par 1 000 pièces</div></div>
+        </div>
+      </div>
+      <div class="col-md-2 text-center pt-5">
+        {% if c.saving_kg_per_1000 and c.saving_kg_per_1000 > 0 %}
+        <span class="chip save"><i class="bi bi-arrow-down" aria-hidden="true"></i>{{ c.saving_kg_per_1000|num:2 }} kg par 1 000 pièces</span>
+        <div class="metric-label mt-2">{{ c.saving_pct|pct2 }} d'acier en moins en quinconce</div>
+        {% else %}<span class="chip">Aucun gain en quinconce</span>{% endif %}
+      </div>
+      <div class="col-md-5">
+        <div class="metric-label mb-1">Quinconce</div>
+        <div class="nesting-canvas" style="min-block-size:220px"><div class="layout-svg" data-end="{{ forloop.counter0 }}" data-layout="hex"></div></div>
+        <div class="d-flex gap-4 mt-2">
+          <div><div class="metric">{{ c.n_hex|qty }}</div><div class="metric-label">pièces par feuille</div></div>
+          <div><div class="metric">{{ c.util_hex|pct2 }}</div><div class="metric-label">surface utilisée</div></div>
+          <div><div class="metric">{{ c.kg_per_1000_hex|qty:'kg3' }}</div><div class="metric-label">kg par 1 000 pièces</div></div>
+        </div>
+      </div>
+    </div>
+    {% if c.n_cal %}<div class="muted mt-2">Valeur du classeur : {{ c.n_cal|qty }} pièces par feuille.</div>{% endif %}
+  </section>
+  {% endfor %}
+  <div class="legend mt-3">
+    <span><i class="sw net"></i>Disque</span><span><i class="sw skeleton"></i>Squelette</span><span><i class="sw trim"></i>Marge</span>
+    <span><i class="sw" style="border:1px dashed var(--geo-diff)"></i>Présent dans une seule disposition</span>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+{{ geometries|json_script:"layout-data" }}
+<script src="{% static 'js/layout_panel.js' %}"></script>
+{% endblock %}

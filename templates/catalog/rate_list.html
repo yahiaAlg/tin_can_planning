@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load planning_filters %}
+{% block nav_active %}rates{% endblock %}
+{% block page_title %}Taux et matières{% endblock %}
+{% block page_subtitle %}Chaque changement crée une nouvelle version ; les ordres émis gardent la version utilisée.{% endblock %}
+{% block page_actions %}{% if perms_map.manage_rates %}<a class="btn-app btn-primary-app" href="{% url 'catalog:rate_create' %}"><i class="bi bi-plus-lg"></i>Nouveau taux</a>{% endif %}{% endblock %}
+{% block content %}
+{% for category, rates in groups.items %}
+<div class="card-app flush">
+  <div class="card-head"><h2 class="card-title"><i class="bi bi-droplet-half"></i>{{ category|fr }}</h2></div>
+  <div class="table-wrap"><table class="table-app">
+    <thead><tr><th>Code</th><th>Désignation</th><th class="num">Taux</th><th>Unité</th>
+      <th class="num">Prix unitaire{% if not perms_map.view_prices %} <i class="bi bi-lock price-lock" title="Réservé aux achats et à l'administration"></i>{% endif %}</th>
+      <th>Début</th><th>Fin</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+    {% for r in rates %}
+      <tr {% if r.status == 'superseded' %}class="muted"{% endif %}>
+        <td class="mono">{{ r.code }}</td><td>{{ r.designation }}</td>
+        <td class="num">{{ r.rate_value|dn }}</td><td>{{ r.get_rate_unit_display|fr }}</td>
+        <td class="num">{% if perms_map.view_prices %}{% if r.unit_price is None %}<span class="muted" title="Prix non saisi">—</span>{% else %}{{ r.unit_price|da_format:r.currency }}{% endif %}
+          {% else %}<i class="bi bi-lock price-lock" title="Réservé aux achats et à l'administration"></i>{% endif %}</td>
+        <td>{{ r.effective_from|date:"d/m/Y" }}</td><td>{{ r.effective_to|date:"d/m/Y"|default:"—" }}</td>
+        <td>{% status_badge 'rate' r.status %}</td>
+        <td class="actions">
+          {% if perms_map.manage_rates %}<a class="btn-app btn-sm-app" href="{% url 'catalog:rate_edit' r.pk %}"><i class="bi bi-pencil"></i>Modifier</a>{% endif %}
+          {% if perms_map.enter_prices and r.status == 'active' %}<a class="btn-app btn-sm-app" href="{% url 'catalog:rate_price' r.pk %}"><i class="bi bi-cash-stack"></i>Nouveau prix</a>{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody></table></div>
+</div>
+{% empty %}
+<div class="card-app">{% include "partials/empty.html" with icon="bi-droplet-half" title="Aucun taux" hint="Les taux de vernis, de consommables et d'emballage apparaissent ici." %}</div>
+{% endfor %}
+{% endblock %}

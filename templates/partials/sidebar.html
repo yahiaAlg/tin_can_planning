@@ -1,0 +1,35 @@
+{% load static %}
+<nav class="sidebar" aria-label="Navigation principale">
+  <a class="brand" href="{% url 'core:dashboard' %}" style="text-decoration:none">
+    <span class="brand-mark"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
+    <span><span class="brand-name d-block">{{ app_name }}</span><span class="brand-sub">{% if company %}{{ company.name }}{% else %}Boîtes métalliques{% endif %}</span></span>
+  </a>
+  <div class="nav-section">Pilotage</div>
+  <a class="nav-link-app" data-nav-key="dashboard" href="{% url 'core:dashboard' %}"><i class="bi bi-speedometer2"></i>Tableau de bord</a>
+  <a class="nav-link-app" data-nav-key="orders" href="{% url 'planning:order_list' %}"><i class="bi bi-clipboard-check"></i>Ordres de fabrication</a>
+  {% if perms_map.approve_orders %}
+  <a class="nav-link-app" data-nav-key="approvals" href="{% url 'planning:approval_list' %}"><i class="bi bi-patch-check"></i>Approbations{% if pending_approvals_count %}<span class="nav-count">{{ pending_approvals_count }}</span>{% endif %}</a>
+  {% endif %}
+
+  <div class="nav-section">Référentiels</div>
+  <a class="nav-link-app" data-nav-key="formats" href="{% url 'formats:list' %}"><i class="bi bi-box-seam"></i>Formats de boîte</a>
+  <a class="nav-link-app" data-nav-key="sheets" href="{% url 'catalog:sheet_list' %}"><i class="bi bi-layers"></i>Feuilles d'acier</a>
+  <a class="nav-link-app" data-nav-key="ends" href="{% url 'catalog:end_list' %}"><i class="bi bi-record-circle"></i>Fonds et couvercles</a>
+  <a class="nav-link-app" data-nav-key="rates" href="{% url 'catalog:rate_list' %}"><i class="bi bi-droplet-half"></i>Taux et matières</a>
+  <a class="nav-link-app" data-nav-key="psf" href="{% url 'catalog:psf_list' %}"><i class="bi bi-upc-scan"></i>Codes PSF</a>
+  <a class="nav-link-app" data-nav-key="printspecs" href="{% url 'planning:printspec_list' %}"><i class="bi bi-printer"></i>Spécifications d'impression</a>
+  <a class="nav-link-app" data-nav-key="machines" href="{% url 'catalog:machine_list' %}"><i class="bi bi-gear-wide-connected"></i>Machines</a>
+
+  <div class="nav-section">Analyse</div>
+  <a class="nav-link-app" data-nav-key="calibration" href="{% url 'formats:calibration_report' %}"><i class="bi bi-rulers"></i>Étalonnage</a>
+  <a class="nav-link-app" data-nav-key="reports" href="{% url 'planning:report' 'scrap-breakdown' %}"><i class="bi bi-bar-chart-line"></i>Rapports</a>
+  {% if perms_map.view_costs %}
+  <a class="nav-link-app" data-nav-key="costs" href="{% url 'planning:report' 'cost-summary' %}"><i class="bi bi-cash-stack"></i>Coûts</a>
+  {% endif %}
+
+  {% if perms_map.view_audit or perms_map.manage_system %}
+  <div class="nav-section">Administration</div>
+  {% if perms_map.view_audit %}<a class="nav-link-app" data-nav-key="audit" href="{% url 'core:audit' %}"><i class="bi bi-journal-text"></i>Journal d'audit</a>{% endif %}
+  {% if perms_map.manage_system %}<a class="nav-link-app" data-nav-key="settings" href="{% url 'core:settings' %}"><i class="bi bi-sliders"></i>Paramètres</a>{% endif %}
+  {% endif %}
+</nav>

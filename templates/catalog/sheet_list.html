@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load planning_filters %}
+{% block nav_active %}sheets{% endblock %}
+{% block page_title %}Feuilles d'acier{% endblock %}
+{% block page_subtitle %}Codes de dimension PSF 01 à 20. La masse suit la masse volumique des paramètres.{% endblock %}
+{% block page_actions %}{% if perms_map.manage_catalog %}<a class="btn-app btn-primary-app" href="{% url 'catalog:sheet_create' %}"><i class="bi bi-plus-lg"></i>Nouvelle feuille</a>{% endif %}{% endblock %}
+{% block content %}
+<div class="card-app flush">
+  {% if sheets %}
+  <div class="table-wrap"><table class="table-app">
+    <thead><tr><th>Code</th><th>Nature</th><th>Qualité</th><th class="num">Épaisseur (mm)</th><th class="num">Largeur (mm)</th>
+      <th class="num">Longueur (mm)</th><th class="num">Masse (kg)</th><th>Appro.</th><th class="num">Marge bobine (mm)</th><th class="num">Rebut bobine (%)</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+    {% for s in sheets %}
+      <tr {% if not s.is_active %}class="muted"{% endif %}>
+        <td class="mono">{{ s.code }}</td>
+        <td>{{ s.get_nature_display|fr }}</td>
+        <td>{{ s.grade|default:"—" }}</td>
+        <td class="num">{{ s.thickness_mm|dn }}</td><td class="num">{{ s.width_mm|dn }}</td><td class="num">{{ s.length_mm|dn }}</td>
+        <td class="num">{{ s.mass_kg|qty:'kg3' }}</td>
+        <td>{{ s.get_default_supply_display|fr }}</td><td class="num">{% if s.default_supply == 'coil' %}{{ s.coil_trim_mm|dn }}{% else %}—{% endif %}</td><td class="num">{% if s.default_supply == 'coil' and s.coil_scrap_pct is not None %}{{ s.coil_scrap_pct|dn }}{% else %}—{% endif %}</td>
+        <td>{% if s.is_active %}{% status_badge 'rate' 'active' 'Active' %}{% else %}{% status_badge 'rate' 'superseded' 'Inactive' %}{% endif %}
+          {% if s.is_duplicate %}<span class="badge-app badge-avertissement" title="Mêmes dimensions qu'une autre feuille"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>W-DUP-DIM</span>{% endif %}</td>
+        <td class="actions">{% if perms_map.manage_catalog %}<a class="btn-app btn-sm-app" href="{% url 'catalog:sheet_edit' s.pk %}"><i class="bi bi-pencil"></i>Modifier</a>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody></table></div>
+  {% else %}{% include "partials/empty.html" with icon="bi-layers" title="Aucune feuille" hint="Ajoutez les feuilles du référentiel PSF pour pouvoir créer des formats." %}{% endif %}
+</div>
+{% endblock %}

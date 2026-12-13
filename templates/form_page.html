@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{# Shared shell of every create / edit page. Children set nav_active, page_title, cancel_url, optionally form_extra. #}
+{% block content %}
+<div class="row"><div class="col-xl-8">
+  {% block form_extra %}{% endblock %}
+  <form method="post" class="card-app" novalidate{% if form.is_multipart %} enctype="multipart/form-data"{% endif %}>
+    {% csrf_token %}
+    {% include "partials/form.html" %}
+    <div class="form-actions">
+      <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>{% block submit_label %}Enregistrer{% endblock %}</button>
+      <a class="btn-app" href="{% block cancel_url %}{% url 'core:dashboard' %}{% endblock %}">Annuler</a>
+    </div>
+  </form>
+</div></div>
+{% endblock %}

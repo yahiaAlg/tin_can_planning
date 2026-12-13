@@ -1,0 +1,70 @@
+from django.contrib import admin
+
+from core.admin_utils import ValidationSafeAdmin
+
+from . import utils
+from .models import (CalibrationRecord, CanFormat, FormatConsumable, RoutingStep, SupplierConfirmation)
+
+
+class ConsumableInline(admin.TabularInline):
+    model = FormatConsumable
+    extra = 0
+
+
+class RoutingInline(admin.TabularInline):
+    model = RoutingStep
+    extra = 0
+    max_num = 7
+
+
+class ConfirmationInline(admin.TabularInline):
+    model = SupplierConfirmation
+    extra = 0
+
+
+class CalibrationInline(admin.StackedInline):
+    model = CalibrationRecord
+    extra = 0
+    readonly_fields = ("differences", "last_run_at", "result")
+
+
+@admin.register(CanFormat)
+class CanFormatAdmin(ValidationSafeAdmin, admin.ModelAdmin):
+    list_display = ("code", "version", "diameter_mm", "height_mm", "sheet", "status", "created_at")
+    list_filter = ("status", "consumable_mode")
+    search_fields = ("code", "designation")
+    inlines = [ConsumableInline, RoutingInline, ConfirmationInline, CalibrationInline]
+    actions = ["run_calibration", "release", "archive"]
+    readonly_fields = ("version", "previous_version", "created_at")
+
+    @admin.action(description="Run the calibration check")
+    def run_calibration(self, request, queryset):
+        for fmt in queryset:
+            if hasattr(fmt, "calibration"):
+                record = utils.run_calibration(fmt, request.user)
+                self.message_user(request, f"{fmt}: {record.result}")
+            else:
+                self.message_user(request, f"{fmt}: no calibration record.", level="warning")
+
+    @admin.action(description="Release the selected formats")
+    def release(self, request, queryset):
+        from django.core.exceptions import ValidationError
+        for fmt in queryset:
+            try:
+                utils.release_format(fmt, request.user)
+                self.message_user(request, f"{fmt} released.")
+            except ValidationError as exc:
+                self.message_user(request, f"{fmt}: {' '.join(exc.messages)}", level="error")
+
+    @admin.action(description="Archive the selected formats")
+    def archive(self, request, queryset):
+        for fmt in queryset:
+            fmt.status = CanFormat.Status.ARCHIVED
+            fmt.save()
+
+
+@admin.register(CalibrationRecord)
+class CalibrationRecordAdmin(admin.ModelAdmin):
+    list_display = ("can_format", "reference_quantity", "result", "last_run_at")
+    list_filter = ("result",)
+    readonly_fields = ("differences", "last_run_at", "result")

@@ -1,0 +1,14 @@
+{% extends "form_page.html" %}
+{% block nav_active %}machines{% endblock %}
+{% block page_title %}{% if object.pk %}Profil {{ object.label }}{% else %}Nouveau profil{% endif %}{% endblock %}
+{% block page_subtitle %}<span class="mono">{{ machine.code }}</span> — {{ machine.name }}{% endblock %}
+{% block cancel_url %}{% url 'catalog:machine_list' %}{% endblock %}
+{% block form_extra %}
+<div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i><div>
+  La cadence retenue est la plus lente des limites renseignées : feuilles par heure, coups par minute ÷ coups par feuille, vitesse de ligne ÷ longueur de feuille.
+  Laissez vide une limite que la machine n'a pas.</div></div>
+{% if form.locked %}
+<div class="alert-app alert-warn"><i class="bi bi-lock" aria-hidden="true"></i><div>
+  Ce profil est utilisé par un ordre émis : ses valeurs sont figées. Archivez-le et créez-en un nouveau pour changer une cadence.</div></div>
+{% endif %}
+{% endblock %}

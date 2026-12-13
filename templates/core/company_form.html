@@ -1,0 +1,10 @@
+{% extends "form_page.html" %}
+{% block nav_active %}settings{% endblock %}
+{% block page_title %}Informations de la société{% endblock %}
+{% block page_subtitle %}Entête de la Mise au Mille, des exports et des rapports{% endblock %}
+{% block page_actions %}<a class="btn-app" href="{% url 'core:settings' %}"><i class="bi bi-sliders"></i>Paramètres</a>{% endblock %}
+{% block cancel_url %}{% url 'core:settings' %}{% endblock %}
+{% block form_extra %}
+{% if object.logo %}<div class="card-app d-flex align-items-center gap-3"><img src="{{ object.logo.url }}" alt="Logo de {{ object.name }}" style="max-block-size:48px">
+  <span class="muted">Logo actuel : choisissez un fichier pour le remplacer.</span></div>{% endif %}
+{% endblock %}

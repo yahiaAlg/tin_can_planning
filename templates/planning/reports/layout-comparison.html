@@ -1,0 +1,30 @@
+{% extends "planning/reports/_report.html" %}
+{% load planning_filters %}
+{% block report_subtitle %}Pièces par feuille et acier par 1 000 pièces, disposition droite et quinconce{% endblock %}
+{% block report_data %}
+{% if rows %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card-app" style="block-size:320px;display:flex;flex-direction:column">
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-grid-3x3-gap"></i>Pièces par feuille</h2></div>
+    <div style="flex:1;min-block-size:0"><canvas id="piecesChart" role="img" aria-label="Pièces par feuille, droite et quinconce"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card-app" style="block-size:320px;display:flex;flex-direction:column">
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-layers"></i>Acier pour 1 000 pièces</h2></div>
+    <div style="flex:1;min-block-size:0"><canvas id="massChart" role="img" aria-label="Acier pour 1 000 pièces, droite et quinconce"></canvas></div></div></div>
+</div>
+<div class="card-app flush">
+  <div class="card-head"><h2 class="card-title"><i class="bi bi-table"></i>Fonds et couvercles</h2></div>
+  <div class="table-wrap"><table class="table-app">
+    <thead><tr><th>Pièce</th><th class="num">Droite</th><th class="num">Quinconce</th><th class="num">Étalonné</th>
+      <th class="num">kg / 1 000 droite</th><th class="num">kg / 1 000 quinconce</th><th class="num">Utilisation droite</th><th class="num">Utilisation quinconce</th><th class="num">Gain</th></tr></thead>
+    <tbody>{% for r in rows %}<tr>
+      <td>{{ r.reference }}</td><td class="num">{{ r.n_straight|qty }}</td><td class="num">{{ r.n_hex|qty }}</td><td class="num">{{ r.n_cal|qty }}</td>
+      <td class="num">{{ r.kg_per_1000_straight|qty:'kg3' }}</td><td class="num">{{ r.kg_per_1000_hex|qty:'kg3' }}</td>
+      <td class="num">{{ r.util_straight|pct2 }}</td><td class="num">{{ r.util_hex|pct2 }}</td>
+      <td class="num">{{ r.saving_kg_per_1000|qty:'kg3' }} kg · {{ r.saving_pct|pct2 }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% else %}
+<div class="card-app">{% include "partials/empty.html" with icon="bi-grid-3x3-gap" title="Aucun fond ni couvercle" hint="Les pièces du catalogue apparaissent ici avec leurs deux dispositions." %}</div>
+{% endif %}
+{% endblock %}
+{% block report_js %}{% if rows %}{% include "planning/reports/_charts_js.html" with chart_data=rows %}{% endif %}{% endblock %}

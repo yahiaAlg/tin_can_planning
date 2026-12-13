@@ -1,0 +1,128 @@
+{% load static planning_filters %}<!DOCTYPE html>
+{# Standalone print page (DS §8): never extends base.html. Black and white grid, no icons, no colour. #}
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if purchasing %}Nomenclature achats{% else %}Mise au Mille{% endif %} {{ order.reference }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 16mm 18mm; @bottom-left { content: "Généré par le système de planification"; font: 7.5pt Inter, sans-serif; color: #94a3b8; }
+            @bottom-right { content: "Page " counter(page) " / " counter(pages); font: 7.5pt Inter, sans-serif; color: #94a3b8; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 9.5pt/1.35 Inter, Arial, sans-serif; color: #000; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet { max-width: 174mm; margin: 0 auto; padding: 10mm 0; }
+    .toolbar { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 8mm; font: 500 10pt Inter, sans-serif; }
+    .toolbar a, .toolbar button { border: 1px solid #000; background: #fff; color: #000; padding: 4px 12px; border-radius: 3px; text-decoration: none; cursor: pointer; font: inherit; }
+    .head { display: flex; justify-content: space-between; align-items: flex-start; font: 600 10.5pt "Plus Jakarta Sans", sans-serif; }
+    .head small { display: block; font: 400 9pt Inter, sans-serif; }
+    .head .right { text-align: right; }
+    h1 { font: 800 14pt "Plus Jakarta Sans", sans-serif; text-align: center; margin: 8mm 0 2mm; text-transform: uppercase; }
+    .version { display: flex; justify-content: space-between; font: 500 9.5pt Inter, sans-serif; margin-bottom: 5mm; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 4mm; }
+    th, td { border: .5pt solid #000; padding: 2.2mm 2.5mm; vertical-align: top; }
+    th { font: 700 9.5pt "Plus Jakarta Sans", sans-serif; text-align: left; }
+    caption { caption-side: top; text-align: left; font: 700 10.5pt "Plus Jakarta Sans", sans-serif; border: .5pt solid #000; border-bottom: 0; padding: 2.2mm 2.5mm; }
+    td.num, th.num { text-align: right; font: 600 9.5pt "Plus Jakarta Sans", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.sub { padding-left: 8mm; }
+    .est { font: 400 7.5pt Inter, sans-serif; margin-left: 2mm; }
+    tr { break-inside: avoid; }
+    .notes { font-size: 8.5pt; margin-bottom: 4mm; }
+    .notes p { margin: 0 0 1mm; }
+    .foot { border-top: .5pt solid #000; padding-top: 2mm; font: 400 7.5pt Inter, sans-serif; color: #475569; }
+    .foot p { margin: 0 0 1mm; }
+    .drawings { break-before: page; }
+    .drawing { break-inside: avoid; margin-bottom: 8mm; }
+    .drawing h2 { font: 700 10.5pt "Plus Jakarta Sans", sans-serif; margin: 0 0 1mm; }
+    .drawing p { margin: 0 0 2mm; font-size: 8.5pt; }
+    .drawing svg { width: 100%; max-height: 105mm; border: .5pt solid #000; }
+    .legend svg { width: 120mm; border: 0; max-height: 6mm; }
+    .loss td, .loss th { font-size: 8.5pt; }
+    @media print { .toolbar { display: none; } .sheet { padding: 0; max-width: none; } }
+  </style>
+</head>
+<body>
+<div class="sheet">
+  <div class="toolbar">
+    {% if purchasing %}<a href="{% url 'planning:order_print' order.pk %}">Mise au Mille</a>{% else %}<a href="{% url 'planning:order_print' order.pk %}?variant=purchasing">Version achats</a>{% endif %}
+    <a href="{% url 'planning:order_detail' order.pk %}">Retour à l'ordre</a>
+    <button type="button" onclick="window.print()">Imprimer</button>
+  </div>
+
+  <div class="head">
+    <div>{{ company.name }}<small>{{ company.department_name }}</small></div>
+    <div class="right">{{ company.city }}&nbsp;&nbsp;{{ today|date:"d/m/Y" }}</div>
+  </div>
+  <h1>{% if purchasing %}Nomenclature de consommation — achats{% else %}Mise au Mille de consommation de matières premières{% endif %}</h1>
+  <div class="version"><span>Version : {{ order.reference }} · format {{ order.can_format.code }} v{{ order.format_version }}</span><span>Pour {{ order.quantity|qty }} boîtes</span></div>
+
+  <table>
+    <caption>Pour produire {{ order.quantity|qty }} boîtes {{ order.can_format.code }} dia {{ order.can_format.diameter_mm|dn }} x {{ order.can_format.height_mm|dn }}</caption>
+    <thead>
+      {% if purchasing %}
+      <tr><th>Désignation</th><th class="num">Théorique</th><th class="num">Perte</th><th class="num">Total</th><th>Unité</th>
+        {% if show_prices %}<th class="num">Prix unitaire</th>{% endif %}{% if show_amounts %}<th class="num">Montant</th>{% endif %}</tr>
+      {% else %}
+      <tr><th>Désignation</th><th class="num">1</th><th class="num">{{ order.quantity|qty }}</th></tr>
+      {% endif %}
+    </thead>
+    <tbody>
+    {% for r in rows %}{% with l=r.line %}
+      <tr>
+        <td{% if r.sub %} class="sub"{% endif %}>{{ r.name }}</td>
+        {% if purchasing %}
+          <td class="num">{{ l.theoretical_qty|qty:l.unit }}</td><td class="num">{{ l.loss_qty|qty:l.unit }}</td>
+          <td class="num">{{ l.total_qty|qty:l.unit }}{% if r.estimated %}<span class="est">(est. ± 10 %)</span>{% endif %}</td>
+          <td>{{ l.get_unit_display|fr }}</td>
+          {% if show_prices %}<td class="num">{% if l.unit_price is not None %}{{ l.unit_price|da_format }}{% endif %}</td>{% endif %}
+          {% if show_amounts %}<td class="num">{% if l.amount is not None %}{{ l.amount|da_format }}{% endif %}</td>{% endif %}
+        {% else %}
+          <td class="num">{{ r.ratio }}</td>
+          <td class="num">{{ l.total_qty|qty:l.unit }} {{ l.get_unit_display|fr }}{% if r.estimated %}<span class="est">(est. ± 10 %)</span>{% endif %}</td>
+        {% endif %}
+      </tr>
+    {% endwith %}{% endfor %}
+    {% if purchasing and cost %}
+      {% for f in cost_rows %}<tr><td colspan="{% if show_prices %}6{% else %}5{% endif %}">{{ f.label }}</td><td class="num">{{ f.amount|da_format }}</td></tr>{% endfor %}
+      <tr><th colspan="{% if show_prices %}6{% else %}5{% endif %}">Coût total</th><td class="num">{{ cost.total|da_format }}</td></tr>
+      <tr><td colspan="{% if show_prices %}6{% else %}5{% endif %}">Pour 1 000 boîtes</td><td class="num">{{ cost.per_1000|da_format }}</td></tr>
+    {% endif %}
+    </tbody>
+  </table>
+
+  {% if foot.coats or foot.jc %}
+  <div class="notes">
+    {% if foot.coats %}<p>Taux de revêtement : {% for c in foot.coats %}{{ c.label }} {{ c.rate }} g/m²{% if not forloop.last %} · {% endif %}{% endfor %}.</p>{% endif %}
+    {% if foot.jc %}<p>Compound de joint par pièce : fond {{ foot.jc.bottom }} g · couvercle {{ foot.jc.top }} g.</p>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if purchasing and losses %}
+  <table class="loss">
+    <caption>Perte d'acier par pièce</caption>
+    <thead><tr><th>Pièce</th><th class="num">Net (kg)</th><th class="num">Recouvrement (kg)</th><th class="num">Squelette (kg)</th><th class="num">Chute / rognure (kg)</th></tr></thead>
+    <tbody>{% for x in losses %}<tr><td>{{ x.get_part_display|fr }}</td><td class="num">{{ x.net_kg|qty:'kg' }}</td><td class="num">{{ x.seam_kg|qty:'kg' }}</td>
+      <td class="num">{{ x.skeleton_kg|qty:'kg' }}</td><td class="num">{{ x.margin_kg|add:x.trim_kg|qty:'kg' }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+
+  <div class="foot">
+    <p>Mode : {{ order.get_rounding_mode_display|fr }} · Tolérance : {{ order.scrap_tolerance_pct|dn }} % · Disposition : {{ order.get_nesting_layout_display|fr }}{% if order.print_spec %} · Impression : {{ order.print_spec.reference }}{% endif %}</p>
+    <p>Taux{% for g in rate_footer %}{% if forloop.first %} :{% else %} ;{% endif %} en vigueur du {{ g.since }} ({{ g.codes }}){% empty %} : non enregistrés{% endfor %}.</p>
+    {% if estimated %}<p>(est. ± 10 %) : valeur estimée, non mesurée sur la ligne.</p>{% endif %}
+    {% if summary %}<p>Feuilles : {{ summary.sheets|qty }} · pièces par feuille : {{ summary.pieces_per_sheet }} · chute d'acier : {{ summary.scrap_pct|pct2 }}.</p>{% endif %}
+  </div>
+
+  {% if drawings %}
+  <div class="drawings">
+    <h1 style="text-align:left;font-size:11pt">Plans de découpe — {{ order.reference }}</h1>
+    {% for d in drawings %}
+    <div class="drawing"><h2>{{ d.title }}</h2><p>Feuille {{ d.caption }} · {{ d.pieces }} pièce{{ d.pieces|pluralize }} par feuille</p>{{ d.svg }}</div>
+    {% endfor %}
+    <div class="legend">{{ legend }}</div>
+  </div>
+  {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load planning_filters %}
+{% block nav_active %}orders{% endblock %}
+{% block page_title %}Annuler {{ order.reference }}{% endblock %}
+{% block page_subtitle %}{% status_badge 'order' order.status %} <span class="chip ms-1 mono">{{ order.can_format.code }} v{{ order.format_version }}</span> · {{ order.quantity|qty }} boîtes{% endblock %}
+{% block content %}
+<div class="row"><div class="col-xl-8">
+  {% if order.is_frozen %}
+  <div class="alert-app alert-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div><strong>Ordre émis.</strong> Son annulation exige un motif. Les entrées, la nomenclature et les versions de taux figées sont conservées ; l'annulation est inscrite au journal d'audit.</div></div>
+  {% else %}
+  <div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i><div>L'ordre n'est pas encore émis : le motif est facultatif.</div></div>
+  {% endif %}
+  <form method="post" class="card-app" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert-app alert-err" role="alert"><i class="bi bi-x-octagon" aria-hidden="true"></i><div>{% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}</div></div>{% endif %}
+    <label class="form-label-app" for="{{ form.reason.id_for_label }}">Motif{% if form.reason.field.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+    {{ form.reason|ctl }}
+    {% for e in form.reason.errors %}<div class="field-error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ e }}</div>{% endfor %}
+    <div class="form-actions">
+      <button class="btn-app btn-danger-app" type="submit"><i class="bi bi-x-circle"></i>Annuler l'ordre</button>
+      <a class="btn-app" href="{% url 'planning:order_detail' order.pk %}">Retour à l'ordre</a>
+    </div>
+  </form>
+</div></div>
+{% endblock %}

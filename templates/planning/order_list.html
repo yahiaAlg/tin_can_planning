@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load planning_filters %}
+{% block nav_active %}orders{% endblock %}
+{% block page_title %}Ordres de fabrication{% endblock %}
+{% block page_subtitle %}Chaque ordre fige ses entrées, ses résultats et les versions de taux à l'émission.{% endblock %}
+{% block page_actions %}{% if perms_map.edit_orders %}<a class="btn-app btn-primary-app" href="{% url 'planning:order_create' %}"><i class="bi bi-plus-lg"></i>Nouvel ordre</a>{% endif %}{% endblock %}
+{% block content %}
+<form class="filter-bar" method="get">
+  <div class="field"><label for="{{ form.q.id_for_label }}">Recherche</label>{{ form.q|ctl }}</div>
+  <div class="field"><label for="{{ form.status.id_for_label }}">Statut</label>{{ form.status|ctl }}</div>
+  <div class="field"><label for="{{ form.can_format.id_for_label }}">Code du format</label>{{ form.can_format|ctl }}</div>
+  <button class="btn-app" type="submit"><i class="bi bi-funnel"></i>Filtrer</button>
+  {% if request.GET.q or request.GET.status or request.GET.can_format %}<a class="btn-app btn-link-app" href="{% url 'planning:order_list' %}">Réinitialiser</a>{% endif %}
+</form>
+<div class="card-app flush">
+  {% if page.object_list %}
+  <div class="table-wrap"><table class="table-app">
+    <thead><tr><th>Référence</th><th>Format</th><th class="num">Quantité</th><th class="num">Tolérance</th><th>Disposition</th>
+      <th class="num">Rebut acier</th><th>Statut</th><th>Créé le</th><th></th></tr></thead>
+    <tbody>
+    {% for o in page.object_list %}
+      <tr {% if o.frozen_results.summary.requires_approval and o.status != 'cancelled' %}class="row-warning"{% endif %}>
+        <td class="mono"><a href="{% url 'planning:order_detail' o.pk %}">{{ o.reference }}</a></td>
+        <td><span class="mono">{{ o.can_format.code }}</span> <span class="muted">v{{ o.format_version }}</span></td>
+        <td class="num">{{ o.quantity|qty }}</td>
+        <td class="num">{{ o.scrap_tolerance_pct|pct2 }}</td>
+        <td>{{ o.get_nesting_layout_display|fr }}</td>
+        <td class="num">{{ o.frozen_results.summary.scrap_pct|pct2 }}</td>
+        <td>{% status_badge 'order' o.status %}</td>
+        <td>{{ o.created_at|date:"d/m/Y" }}</td>
+        <td class="actions"><a class="btn-app btn-sm-app" href="{% url 'planning:order_detail' o.pk %}"><i class="bi bi-eye"></i>Ouvrir</a></td>
+      </tr>
+    {% endfor %}
+    </tbody></table></div>
+  {% include "partials/pagination.html" %}
+  {% else %}{% url 'planning:order_create' as new_url %}
+    {% if perms_map.edit_orders %}{% include "partials/empty.html" with icon="bi-clipboard-check" title="Aucun ordre de fabrication" hint="Créez un ordre à partir d'un format validé pour calculer la nomenclature." action_url=new_url action_label="Nouvel ordre" %}
+    {% else %}{% include "partials/empty.html" with icon="bi-clipboard-check" title="Aucun ordre de fabrication" hint="Aucun ordre ne correspond." %}{% endif %}{% endif %}
+</div>
+{% endblock %}

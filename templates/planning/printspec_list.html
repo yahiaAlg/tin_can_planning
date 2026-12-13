@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load planning_filters %}
+{% block nav_active %}printspecs{% endblock %}
+{% block page_title %}Spécifications d'impression{% endblock %}
+{% block page_subtitle %}Encres, vernis sur impression, zone non imprimée et pertes. Aucune valeur n'est préinstallée : un champ vide reste vide.{% endblock %}
+{% block page_actions %}{% if perms_map.edit_orders %}<a class="btn-app btn-primary-app" href="{% url 'planning:printspec_create' %}"><i class="bi bi-plus-lg"></i>Nouvelle spécification</a>{% endif %}{% endblock %}
+{% block content %}
+<div class="card-app flush">
+  {% if specs %}
+  <div class="table-wrap"><table class="table-app">
+    <thead><tr><th>Référence</th><th>Client</th><th>Visuel</th><th class="num">Encres</th><th class="num">Taux d'encre (g/m²)</th><th>Vernis sur impression</th>
+      <th class="num">Zone non imprimée (mm)</th><th class="num">Pertes int. / ext. / encre / vernis (%)</th><th></th></tr></thead>
+    <tbody>{% for s in specs %}<tr>
+      <td class="mono">{{ s.reference }}</td><td>{{ s.customer|default:"—" }}</td><td>{{ s.artwork_ref|default:"—" }}</td>
+      <td class="num">{{ s.ink_count }}</td><td class="num">{% if s.ink_rate_g_per_m2 is None %}—{% else %}{{ s.ink_rate_g_per_m2|dn }}{% endif %}</td>
+      <td>{% if s.has_overprint %}Oui{% else %}Non{% endif %}</td><td class="num">{{ s.seam_exclusion_mm|dn }}</td>
+      <td class="num">{{ s.waste_internal_pct|dn }} / {{ s.waste_external_pct|dn }} / {{ s.waste_ink_pct|dn }} / {{ s.waste_overprint_pct|dn }}</td>
+      <td class="actions">{% if perms_map.edit_orders %}<a class="btn-app btn-sm-app" href="{% url 'planning:printspec_edit' s.pk %}"><i class="bi bi-pencil"></i>Modifier</a>{% endif %}</td>
+    </tr>{% endfor %}</tbody></table></div>
+  {% else %}{% url 'planning:printspec_create' as new_url %}
+    {% if perms_map.edit_orders %}{% include "partials/empty.html" with icon="bi-printer" title="Aucune spécification d'impression" hint="Sans spécification, l'ordre calcule les vernis sans encre ni zone non imprimée." action_url=new_url action_label="Nouvelle spécification" %}
+    {% else %}{% include "partials/empty.html" with icon="bi-printer" title="Aucune spécification d'impression" hint="Sans spécification, l'ordre calcule les vernis sans encre ni zone non imprimée." %}{% endif %}{% endif %}
+</div>
+{% endblock %}

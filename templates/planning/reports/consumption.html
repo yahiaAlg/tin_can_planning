@@ -1,0 +1,22 @@
+{% extends "planning/reports/_report.html" %}
+{% load planning_filters %}
+{% block report_subtitle %}Taux par boîte et par million de boîtes, dernière version de chaque format{% endblock %}
+{% block report_data %}
+<div class="card-app flush">
+  {% if rows %}<div class="table-wrap"><table class="table-app">
+    <thead><tr><th>Format</th><th>Article</th><th class="num">Par boîte</th><th class="num">Par million</th><th>Unité</th><th>Source</th><th class="num">Écart du modèle</th></tr></thead>
+    <tbody>{% for r in rows %}<tr>
+      <td class="mono">{{ r.format }} <span class="muted">v{{ r.version }}</span></td><td>{{ r.item|bom_name:r.item }}</td>
+      <td class="num">{{ r.per_can|dn }}</td><td class="num">{{ r.per_million|dn }}</td>
+      <td>{% if r.unit == 'l' %}L{% else %}{{ r.unit }}{% endif %}</td>
+      <td>{% if r.source == 'estimated' %}Estimé (± 10 %){% else %}Mesuré{% endif %}</td><td class="num">{{ r.model_error_pct|pct2 }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}{% include "partials/empty.html" with icon="bi-droplet-half" title="Aucune consommation" hint="Les consommations d'un format apparaissent après la saisie de ses taux." %}{% endif %}
+</div>
+{% endblock %}
+{% block report_filters %}{% include "planning/reports/_format_filter.html" %}
+<div><label class="form-label-app" for="f-source">Source du taux</label>
+  <select class="form-select" id="f-source" name="source"><option value="">Toutes</option>
+    <option value="measured"{% if filters.source == 'measured' %} selected{% endif %}>Mesuré</option>
+    <option value="estimated"{% if filters.source == 'estimated' %} selected{% endif %}>Estimé (± 10 %)</option></select></div>
+{% endblock %}

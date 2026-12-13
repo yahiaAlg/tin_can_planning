@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load planning_filters %}
+{% block nav_active %}formats{% endblock %}
+{% block page_title %}Formats de boîte{% endblock %}
+{% block page_subtitle %}Identité technique de chaque boîte. Un format validé est figé : toute modification crée une nouvelle version.{% endblock %}
+{% block page_actions %}{% if perms_map.manage_catalog %}<a class="btn-app btn-primary-app" href="{% url 'formats:create' %}"><i class="bi bi-plus-lg"></i>Nouveau format</a>{% endif %}{% endblock %}
+{% block content %}
+<form class="filter-bar" method="get">
+  <div class="field"><label for="{{ form.q.id_for_label }}">Recherche</label>{{ form.q|ctl }}</div>
+  <div class="field"><label for="{{ form.status.id_for_label }}">Statut</label>{{ form.status|ctl }}</div>
+  <button class="btn-app" type="submit"><i class="bi bi-funnel"></i>Filtrer</button>
+  {% if request.GET.q or request.GET.status %}<a class="btn-app btn-link-app" href="{% url 'formats:list' %}">Réinitialiser</a>{% endif %}
+</form>
+<div class="card-app flush">
+  {% if page.object_list %}
+  <div class="table-wrap"><table class="table-app">
+    <thead><tr><th>Code</th><th>Désignation</th><th class="num">Ø × H (mm)</th><th>Feuille</th><th class="num">Flans / feuille</th>
+      <th>Étalonnage</th><th>Version</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+    {% for f in page.object_list %}
+      <tr {% if f.calibration.result == 'fail' %}class="row-critical"{% endif %}>
+        <td class="mono"><a href="{% url 'formats:detail' f.pk %}">{{ f.code }}</a></td>
+        <td>{{ f.designation|default:"—" }}</td>
+        <td class="num">{{ f.diameter_mm|dn }} × {{ f.height_mm|dn }}</td>
+        <td class="mono">{{ f.sheet.code }}</td>
+        <td class="num">{{ f.calibrated_flans_per_sheet|qty }}</td>
+        <td>{% status_badge 'calibration' f.calibration.result %}</td>
+        <td class="mono">v{{ f.version }}</td>
+        <td>{% status_badge 'format' f.status %}</td>
+        <td class="actions"><a class="btn-app btn-sm-app" href="{% url 'formats:detail' f.pk %}"><i class="bi bi-eye"></i>Ouvrir</a></td>
+      </tr>
+    {% endfor %}
+    </tbody></table></div>
+  {% include "partials/pagination.html" %}
+  {% else %}{% include "partials/empty.html" with icon="bi-box-seam" title="Aucun format" hint="Créez un format pour pouvoir lancer des ordres de fabrication." %}{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "form_page.html" %}
+{% block nav_active %}printspecs{% endblock %}
+{% block page_title %}{% if object.pk %}{{ object.reference }}{% else %}Nouvelle spécification d'impression{% endif %}{% endblock %}
+{% block page_subtitle %}Attachée à un ordre au moment de sa saisie ; l'ordre émis en garde une copie figée.{% endblock %}
+{% block cancel_url %}{% url 'planning:printspec_list' %}{% endblock %}
+{% block form_extra %}
+<div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i>
+  <div>La zone non imprimée (mm) ne s'applique qu'aux cases cochées « zone non imprimée ». Laissez le taux d'encre vide tant qu'il n'est pas connu : l'encre n'apparaît alors pas dans la nomenclature.</div></div>
+{% endblock %}

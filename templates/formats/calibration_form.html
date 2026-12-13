@@ -1,0 +1,10 @@
+{% extends "form_page.html" %}
+{% block nav_active %}formats{% endblock %}
+{% block page_title %}Valeurs imprimées — {{ format.code }} <span class="chip mono align-middle">v{{ format.version }}</span>{% endblock %}
+{% block page_subtitle %}Valeurs de la Mise au Mille imprimée, par poste de nomenclature, avec leur tolérance.{% endblock %}
+{% block cancel_url %}{% url 'formats:detail' format.pk %}{% endblock %}
+{% block form_extra %}
+<div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i><div>
+  Objets JSON indexés par code de nomenclature, par exemple <span class="mono">{"SHEETS": 41667, "PALLET": 290}</span> ; tolérance <span class="mono">{"PALLET": 1}</span> pour accepter ±1.
+  La quantité de référence est celle de la Mise au Mille imprimée (1 000 000 par défaut).</div></div>
+{% endblock %}

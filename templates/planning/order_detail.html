@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+{% load static l10n planning_filters %}
+{% block nav_active %}orders{% endblock %}
+{% block page_title %}{{ order.reference }} <span class="chip mono align-middle">{{ order.can_format.code }} v{{ order.format_version }}</span>{% endblock %}
+{% block page_subtitle %}{% status_badge 'order' order.status %}
+  <span class="chip ms-1"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>{% if order.rounding_mode == 'purchasing' %}Achat{% else %}Étalonnage{% endif %}</span>
+  {% if order.issued_at %}<span class="chip ms-1"><i class="bi bi-lock" aria-hidden="true"></i>Figé le {{ order.issued_at|date:"d/m/Y H:i" }}</span>{% endif %}{% endblock %}
+{% block page_actions %}
+{% if can_edit %}
+  <a class="btn-app" href="{% url 'planning:order_edit' order.pk %}"><i class="bi bi-pencil"></i>Modifier</a>
+  <form method="post" action="{% url 'planning:order_calculate' order.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app btn-calculate" type="submit"><i class="bi bi-calculator"></i>Calculer</button></form>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if order.status == 'cancelled' and order.cancel_reason %}
+<div class="alert-app alert-err"><i class="bi bi-x-circle" aria-hidden="true"></i><div><strong>Ordre annulé</strong><br>{{ order.cancel_reason }}</div></div>
+{% endif %}
+<div class="order-layout">
+  <aside aria-label="Paramètres de l'ordre"><div class="order-inputs">
+    <div class="card-app">
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-sliders"></i>Paramètres</h2></div>
+      <dl class="dl-grid">
+        <div><dt>Format</dt><dd><a class="mono" href="{% url 'formats:detail' order.can_format.pk %}">{{ order.can_format.code }} v{{ order.format_version }}</a></dd></div>
+        <div><dt>Quantité Q</dt><dd>{{ order.quantity|qty }}</dd></div>
+        <div><dt>Tolérance de rebut</dt><dd>{{ order.scrap_tolerance_pct|pct2 }}</dd></div>
+        <div><dt>Disposition des fonds</dt><dd>{{ order.get_nesting_layout_display|fr }}</dd></div>
+        <div><dt>Mode d'arrondi</dt><dd>{{ order.get_rounding_mode_display|fr }}</dd></div>
+        <div><dt>Feuille</dt><dd class="mono">{{ order.can_format.sheet.code }} · {{ order.can_format.sheet.width_mm|dn }} × {{ order.can_format.sheet.length_mm|dn }} mm</dd></div>
+        <div><dt>Spécification d'impression</dt><dd>{{ order.print_spec.reference|default:"—" }}</dd></div>
+        {% if summary %}
+        <div><dt>Approvisionnement</dt><dd>{% if summary.supply_form == 'bundle' %}Fardeaux (découpe de bobine sautée){% else %}Bobine{% if summary.coil_width_mm %} · {{ summary.coil_width_mm|dn }} mm{% endif %}{% endif %}</dd></div>
+        {% if summary.supply_form == 'coil' %}<div><dt>Marge / rebut de bobine</dt><dd>{{ summary.coil_trim_mm|dn }} mm · {{ summary.coil_scrap_pct|dn }} %</dd></div>{% endif %}
+        <div><dt>Fond / couvercle</dt><dd>{% if summary.end_sources.bottom_end == 'stamped' %}Embouti{% else %}Acheté{% endif %} / {% if summary.end_sources.top_lid == 'stamped' %}Embouti{% else %}Acheté{% endif %}</dd></div>
+        {% endif %}
+        <div><dt>Créé</dt><dd>{{ order.created_at|date:"d/m/Y" }}{% if order.created_by %} · {{ order.created_by.get_username }}{% endif %}</dd></div>
+      </dl>
+    </div>
+    {% if rate_versions %}
+    <div class="card-app">
+      <details class="diff-block"><summary><i class="bi bi-droplet-half text-secondary me-1"></i>Versions de taux ({{ rate_versions|length }})</summary>
+        <div class="table-wrap"><table class="table-app">
+          <thead><tr><th>Taux</th><th>Version</th><th>Depuis le</th></tr></thead>
+          <tbody>{% for v in rate_versions %}<tr><td class="mono">{{ v.code }}</td><td class="mono">#{{ v.id }}</td><td>{{ v.since|default:"—" }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+        <div class="muted mt-2">{% if order.issued_at %}Figées à l'émission.{% else %}Mises à jour à chaque calcul ; figées à l'émission.{% endif %}</div>
+      </details>
+    </div>
+    {% endif %}
+    {% if approvals %}
+    <div class="card-app">
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-patch-check"></i>Approbation</h2></div>
+      <ul class="list-unstyled mb-0">
+      {% for a in approvals %}<li class="py-2 {% if not forloop.last %}border-bottom{% endif %}">
+        <div class="d-flex justify-content-between align-items-center">{% status_badge 'approval' a.decision %}<span class="muted">{% if a.decided_at %}{{ a.decided_at|date:"d/m/Y H:i" }}{% else %}demandée par {{ a.requested_by.get_username|default:"—" }}{% endif %}</span></div>
+        {% if a.approved_by %}<div class="mt-1">{{ a.approved_by.get_username }}</div>{% endif %}
+        {% if a.comment %}<div class="secondary mt-1">{{ a.comment }}</div>{% endif %}
+      </li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div></aside>
+
+  <div>
+    {% for a in alerts %}<div class="alert-app {{ a.css }}" role="{% if a.level == 'error' %}alert{% else %}status{% endif %}"><i class="bi {{ a.icon }}" aria-hidden="true"></i><div><strong class="mono">{{ a.code }}</strong>{% if a.code %} · {% endif %}{{ a.text }}</div></div>{% endfor %}
+
+    {% if not lines %}
+    <div class="card-app">{% if can_edit %}
+      {% include "partials/empty.html" with icon="bi-calculator" title="Aucun calcul pour l'instant" hint="Lancez le calcul pour obtenir l'imbrication, le contrôle de ligne et la nomenclature (Mise au Mille)." %}
+      <form method="post" action="{% url 'planning:order_calculate' order.pk %}" class="text-center">{% csrf_token %}<button class="btn-app btn-calculate" type="submit"><i class="bi bi-calculator"></i>Calculer</button></form>
+    {% else %}{% include "partials/empty.html" with icon="bi-calculator" title="Aucun calcul enregistré" hint="Cet ordre n'a pas de nomenclature." %}{% endif %}</div>
+    {% else %}
+
+    <section class="card-app" id="nesting-card" data-api="{% url 'planning:api_nesting' order.pk %}"
+             data-sheet-w="{{ order.can_format.sheet.width_mm|unlocalize }}" data-sheet-l="{{ order.can_format.sheet.length_mm|unlocalize }}" data-ref="{{ order.reference }}">
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-grid-3x3-gap"></i>Aperçu de l'imbrication</h2>
+        <div class="d-flex gap-2 align-items-center">
+          <div class="seg-toggle" role="radiogroup" aria-label="Pièce affichée">
+            <input type="radio" name="nv-part" id="nv-part-body" value="body" checked><label for="nv-part-body">Corps</label>
+            <input type="radio" name="nv-part" id="nv-part-bottom_end" value="bottom_end"><label for="nv-part-bottom_end">Fond</label>
+            <input type="radio" name="nv-part" id="nv-part-top_lid" value="top_lid"><label for="nv-part-top_lid">Couvercle</label>
+          </div>
+          <button class="btn-app btn-icon" type="button" data-export="svg" title="Exporter en SVG" aria-label="Exporter en SVG"><i class="bi bi-download"></i></button>
+          <button class="btn-app btn-icon" type="button" data-export="png" title="Exporter en PNG" aria-label="Exporter en PNG"><i class="bi bi-image"></i></button>
+        </div>
+      </div>
+      <div class="muted mb-2" id="nv-caption" aria-live="polite">Chargement du dessin…</div>
+      <div class="nesting-panel">
+        <div class="nesting-canvas" id="nv-canvas" tabindex="0" aria-label="Dessin de la feuille : molette pour zoomer, glisser pour déplacer, double-clic pour réinitialiser"></div>
+        <div class="nesting-side">
+          <div><div class="metric" data-out="pieces">—</div><div class="metric-label">pièces par feuille</div></div>
+          <div data-row="net"><div class="metric" data-out="net">—</div><div class="metric-label">matière nette</div></div>
+          <div data-row="seam"><div class="metric" data-out="seam">—</div><div class="metric-label">recouvrement</div></div>
+          <div data-row="skeleton"><div class="metric" data-out="skeleton">—</div><div class="metric-label">squelette</div></div>
+          <div data-row="trim"><div class="metric" data-out="trim">—</div><div class="metric-label">rognure / chute</div></div>
+          <div data-row="scrap"><div class="metric" data-out="scrap">—</div><div class="metric-label">chute par feuille (kg)</div></div>
+          <div class="check-row" id="nv-diff-wrap" hidden><input class="form-check-input" type="checkbox" id="nv-diff"><label class="form-label-app mb-0" for="nv-diff">Montrer le rendement géométrique</label></div>
+        </div>
+      </div>
+      <div class="legend mt-3" aria-label="Légende du dessin">
+        <span><i class="sw net"></i>Matière nette</span><span><i class="sw seam"></i>Recouvrement soudure</span>
+        <span><i class="sw skeleton"></i>Squelette</span><span><i class="sw trim"></i>Chute / rognure</span>
+        <span><i class="sw unprinted"></i>Zone non imprimée</span>
+      </div>
+    </section>
+
+    <section class="card-app" id="line-check">
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-gear-wide-connected"></i>Contrôle de ligne</h2>
+        {% if line_cards.has_warning %}{% status_badge 'linecheck' 'warning' %}{% elif line_cards.machines %}{% status_badge 'linecheck' 'ok' %}{% endif %}</div>
+      {% if stepper %}
+      <div class="stepper mb-3" role="list">
+        {% for s in stepper %}<div class="step{% if s.warning %} has-warning{% endif %}{% if s.skipped %} is-skipped{% endif %}" role="listitem"{% if s.skipped %} title="Sautée : approvisionnement en fardeaux"{% endif %}><div class="step-icon"><i class="bi {{ s.step.stage|stage_icon }}" aria-hidden="true"></i></div>
+          <div class="step-label">{{ s.step.get_stage_display|fr }}</div><div class="step-machine">{{ s.step|stage_caption }}{% if s.profile and not s.skipped %}<span class="step-profile muted d-block">{{ s.profile }}</span>{% endif %}{% if s.warning %} <span class="visually-hidden">(avertissement)</span>{% endif %}</div></div>{% endfor %}
+      </div>
+      {% endif %}
+      {% for m in line_cards.machines %}
+      <div class="line-row">
+        <div class="line-machine">{{ m.machine.name }}<div class="muted mono">{{ m.machine.code }}{% if m.profile %} · {{ m.profile }}{% endif %}</div></div>
+        {% if m.status == 'confirmed' %}<span class="badge-app badge-brouillon"><i class="bi bi-patch-check" aria-hidden="true"></i>Confirmé</span>
+        {% else %}{% status_badge 'linecheck' m.status %}{% endif %}
+        <div class="line-text">
+          {% if m.words %}{% for w in m.words %}{{ w }}{% if not forloop.last %} ; {% endif %}{% endfor %}
+          {% elif m.status == 'confirmed' %}{% for c in m.confirmations %}{{ c }}{% if not forloop.last %} ; {% endif %}{% endfor %}
+          {% else %}Toutes les limites sont respectées.{% endif %}
+        </div>
+        <div class="line-hours" title="Heures machine à vitesse maximale">{{ m.hours|hours }}</div>
+      </div>
+      {% endfor %}
+      {% if line_cards.machines %}
+      <details class="diff-block"><summary>Détail des limites</summary>
+        <div class="table-wrap"><table class="table-app">
+          <thead><tr><th>Machine</th><th>Contrôle</th><th>Dimension</th><th class="num">Valeur</th><th class="num">Minimum</th><th class="num">Maximum</th></tr></thead>
+          <tbody>{% for m in line_cards.machines %}{% for c in m.checks %}{% for d in c.dimensions %}<tr>
+            <td class="mono">{{ m.machine.code }}</td><td>{{ c.title }}</td><td>{{ d.label }}</td>
+            <td class="num {% if d.out %}delta-alert{% endif %}">{{ d.value|dn }}</td><td class="num">{{ d.min|dn }}</td><td class="num">{{ d.max|dn }}</td></tr>{% endfor %}{% endfor %}{% endfor %}</tbody>
+        </table></div>
+      </details>
+      {% endif %}
+      {% if line_cards.balance.slower %}
+      <div class="alert-app alert-info mt-2"><i class="bi bi-info-circle" aria-hidden="true"></i><div>{{ line_cards.balance.slowest_name|default:"Une machine" }} limite la ligne{% if line_cards.balance.utilisation_pct %} à {{ line_cards.balance.utilisation_pct|dn }} % de la vitesse de la presse{% endif %}.</div></div>
+      {% endif %}
+      {% if line_cards.has_warning and perms_map.manage_machines and not order.issued_at %}
+      <div class="mt-2"><a class="btn-app btn-sm-app" href="{% url 'formats:confirmation' order.can_format.pk %}"><i class="bi bi-building-check"></i>Enregistrer une confirmation fournisseur</a>
+        <span class="muted ms-2">Recalculez ensuite l'ordre pour la prendre en compte.</span></div>
+      {% endif %}
+      {% if not line_cards.machines %}<div class="muted">Aucune machine configurée : aucun contrôle de limite n'a été exécuté.</div>{% endif %}
+    </section>
+
+    <section class="card-app flush" id="bom">
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-list-columns-reverse"></i>Nomenclature (Mise au Mille)</h2>
+        <div class="d-flex gap-2 align-items-center">
+          {% if not perms_map.view_prices %}<span class="chip price-lock" title="Réservé aux achats et à l'administration"><i class="bi bi-lock" aria-hidden="true"></i>Prix masqués</span>{% endif %}
+          <span class="chip"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Mode {% if order.rounding_mode == 'purchasing' %}Achat{% else %}Étalonnage{% endif %}</span>
+        </div>
+      </div>
+      {% if loss_bars %}
+      <div class="px-4 pb-3" aria-label="Répartition de l'acier par pièce">
+        <div class="metric-label mb-2">Répartition de la surface de feuille</div>
+        {% for b in loss_bars %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <strong>{{ b.label }}</strong>
+            <span class="d-flex gap-2 align-items-center">{% if b.n_cal %}{% status_badge 'flag' b.flag %}{% endif %}
+              <span class="sum-check{% if not b.balanced %} bad{% endif %}">{% if b.balanced %}Σ = 100 %{% else %}Σ ≠ 100 %{% endif %}</span></span>
+          </div>
+          <div class="loss-bar" role="img" aria-label="Répartition de la feuille — {{ b.label }}">{% for s in b.segments %}<span class="seg-{{ s.key }}" style="inline-size:{{ s.pct|unlocalize }}%"></span>{% endfor %}</div>
+          <div class="legend mt-1">{% for s in b.segments %}<span><i class="sw {{ s.key }}"></i>{{ s.label }} {{ s.pct|pct2 }} · {{ s.kg|qty:'kg' }} kg</span>{% endfor %}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="table-wrap"><table class="table-app bom-table">
+        <thead><tr><th>N°</th><th>Désignation</th><th class="num">Théorique minimum</th><th class="num">Perte géométrique / process</th><th class="num">Total à acheter</th><th>Unité</th>
+          {% if perms_map.view_prices %}<th class="num">Prix unitaire</th>{% endif %}{% if perms_map.view_costs %}<th class="num">Montant</th>{% endif %}</tr></thead>
+        <tbody>
+        {% for l in lines %}
+          <tr id="bom-{{ l.line_no }}" {% if l.code == 'STEEL_NET' or l.code == 'STEEL_SEAM' or l.code == 'STEEL_TRIM' or l.code == 'STEEL_COIL' %}class="bom-sub" data-steel-sub hidden{% elif l.code|slice:":6" == 'HOURS_' %}class="bom-info"{% endif %}>
+            <td class="mono">{{ l.line_no }}</td>
+            <td>
+              {% if l.code == 'STEEL' %}<button type="button" class="btn-link-app me-1" data-steel-toggle aria-expanded="false" aria-label="Afficher le détail de l'acier"><i class="bi bi-chevron-right"></i></button>{% endif %}
+              {% if l.code == 'STEEL_NET' %}<i class="bom-dot net"></i>{% elif l.code == 'STEEL_SEAM' %}<i class="bom-dot seam"></i>{% elif l.code == 'STEEL_TRIM' %}<i class="bom-dot trim"></i>{% elif l.code == 'STEEL_COIL' %}<i class="bom-dot trim"></i>{% endif %}
+              {{ l.designation|bom_name:l.code }}
+              {% if l.trail.source == 'estimated' %}<span class="badge-estimate ms-1"><i class="bi bi-info-circle" aria-hidden="true"></i>± 10 %</span>{% endif %}
+              {% if l.code in round_codes %}<i class="bi bi-arrow-left-right muted ms-1" title="Quantité différente selon le mode d'arrondi" aria-label="Quantité différente selon le mode d'arrondi"></i>{% endif %}
+            </td>
+            <td class="col-qty"><button type="button" class="trail-btn" data-trail="trail-{{ l.line_no }}" aria-label="Détail du calcul de la ligne {{ l.line_no }}">{{ l.theoretical_qty|qty:l.unit }}</button></td>
+            <td class="col-loss{% if l.loss_qty > 0 %} has-loss{% endif %}"><button type="button" class="trail-btn" data-trail="trail-{{ l.line_no }}" aria-label="Détail du calcul de la ligne {{ l.line_no }}">{{ l.loss_qty|qty:l.unit }}</button></td>
+            <td class="col-total"><button type="button" class="trail-btn" data-trail="trail-{{ l.line_no }}" aria-label="Détail du calcul de la ligne {{ l.line_no }}">{{ l.total_qty|qty:l.unit }}</button></td>
+            <td>{{ l.get_unit_display|fr }}</td>
+            {% if perms_map.view_prices %}<td class="num">{% if l.code in priced_codes and l.trail.end_source != 'stamped' or l.amount is not None %}{% if l.unit_price is None %}<span class="muted" title="Prix non saisi">—</span>{% else %}{{ l.unit_price|da_format }}{% endif %}{% endif %}</td>{% endif %}
+            {% if perms_map.view_costs %}<td class="num">{% if l.code in priced_codes and l.trail.end_source != 'stamped' or l.amount is not None %}{% if l.amount is None %}<span class="muted" title="Prix non saisi">—</span>{% else %}{{ l.amount|da_format }}{% endif %}{% endif %}</td>{% endif %}
+          </tr>
+        {% endfor %}
+        </tbody></table></div>
+      {% if perms_map.view_costs %}
+      <div class="fin-row"><span>Coût total <strong class="ms-2">{{ cost.total|da_format }}</strong></span><span>Pour 1 000 boîtes <strong class="ms-2">{{ cost.per_1000|da_format }}</strong></span></div>
+      {% endif %}
+      {% for l in lines %}{% with t=trails|getitem:l.line_no %}
+      <template id="trail-{{ l.line_no }}">
+        <div class="trail-pop">
+          <div class="d-flex justify-content-between gap-3"><span class="mono">{{ t.formula_id|default:"—" }}</span><span class="muted">{{ l.designation|bom_name:l.code }}</span></div>
+          {% if t.expression %}<div class="trail mt-2">{{ t.expression }}</div>{% endif %}
+          <div class="mt-2">Théorique {{ l.theoretical_qty|qty:l.unit }} + perte {{ l.loss_qty|qty:l.unit }} → <strong>{{ l.total_qty|qty:l.unit }} {{ l.get_unit_display|fr }}</strong></div>
+          {% if t.inputs %}<dl class="trail-inputs">{% for i in t.inputs %}<dt>{{ i.label }}</dt><dd>{{ i.value }}</dd>{% endfor %}</dl>{% endif %}
+          {% if t.version %}<div class="muted mt-1">Version de taux #{{ t.version.id }}{% if t.version.since %} · depuis le {{ t.version.since }}{% endif %}</div>{% endif %}
+        </div>
+      </template>{% endwith %}{% endfor %}
+    </section>
+
+    {% if variance %}
+    <section class="card-app flush">
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-flag"></i>Consommation réelle et prévue</h2></div>
+      <div class="table-wrap"><table class="table-app">
+        <thead><tr><th>Désignation</th><th class="num">Prévu</th><th class="num">Réel</th><th class="num">Écart</th><th class="num">Écart %</th><th>Unité</th></tr></thead>
+        <tbody>{% for v in variance %}<tr><td>{{ v.designation }}</td><td class="num">{{ v.planned|qty:v.unit }}</td><td class="num">{{ v.actual|qty:v.unit }}</td>
+          <td class="num {{ v.css }}">{{ v.variance|qty:v.unit }}</td><td class="num {{ v.css }}">{{ v.pct|pct2 }}</td><td>{{ v.unit|fr }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+    {% endif %}
+    {% endif %}
+  </div>
+</div>
+
+<div class="action-bar" role="toolbar" aria-label="Actions de l'ordre">
+  {% if summary %}
+  <div class="d-flex gap-4 flex-wrap">
+    {% if perms_map.view_costs and cost %}<div><div class="metric">{{ cost.total|da_format }}</div><div class="metric-label">coût total</div></div>
+    <div><div class="metric">{{ cost.per_1000|da_format }}</div><div class="metric-label">pour 1 000 boîtes</div></div>{% endif %}
+    <div><div class="metric">{{ summary.sheets|qty:'sheets' }}</div><div class="metric-label">feuilles</div></div>
+    <div><div class="metric">{{ summary.steel_kg.gross|qty:'kg' }}</div><div class="metric-label">acier brut (kg)</div></div>
+    <div><div class="metric">{{ summary.scrap_pct|pct2 }}</div><div class="metric-label">rebut acier</div></div>
+  </div>
+  {% else %}<div class="muted">Aucun résultat : lancez le calcul.</div>{% endif %}
+  <span class="spacer"></span>
+  {% if can_export %}
+    <a class="btn-app" href="{% url 'planning:order_bom_csv' order.pk %}"><i class="bi bi-download"></i>Export CSV</a>
+    <a class="btn-app" href="{% url 'planning:order_print' order.pk %}" target="_blank" rel="noopener"><i class="bi bi-printer"></i>Imprimer</a>
+    <a class="btn-app" href="{% url 'planning:order_print' order.pk %}?variant=purchasing" target="_blank" rel="noopener"><i class="bi bi-cart3"></i>Version achats</a>
+  {% endif %}
+  {% if can_cancel %}<a class="btn-app btn-danger-app" href="{% url 'planning:order_cancel' order.pk %}"><i class="bi bi-x-circle"></i>Annuler l'ordre</a>{% endif %}
+  {% if can_close %}<a class="btn-app" href="{% url 'planning:order_close' order.pk %}"><i class="bi bi-flag"></i>Clôturer</a>{% endif %}
+  {% if can_issue %}
+  <form method="post" action="{% url 'planning:order_issue' order.pk %}" class="d-inline">{% csrf_token %}
+    <span {% if issue.reason %}title="{{ issue.reason }}"{% endif %}><button class="btn-app btn-primary-app" type="submit" {% if not issue.enabled %}disabled aria-disabled="true"{% endif %}><i class="bi bi-check-circle"></i>{{ issue.label }}</button></span>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}{% if lines %}<script src="{% static 'js/nesting_view.js' %}"></script><script src="{% static 'js/order_detail.js' %}"></script>{% endif %}{% endblock %}

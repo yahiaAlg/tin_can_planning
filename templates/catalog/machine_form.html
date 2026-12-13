@@ -1,0 +1,12 @@
+{% extends "form_page.html" %}
+{% block nav_active %}machines{% endblock %}
+{% block page_title %}{% if object.pk %}{{ object.code }}{% else %}Nouvelle machine{% endif %}{% endblock %}
+{% block page_subtitle %}Les limites sont des plages [min, max] ; le contrôle de ligne les lit par leur nom.{% endblock %}
+{% block cancel_url %}{% url 'catalog:machine_list' %}{% endblock %}
+{% block form_extra %}
+<div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i><div>
+  <strong>HL1200</strong> (découpe de bobine) : coil_width_mm, sheet_length_mm, thickness_mm.<br>
+  <strong>MS4</strong> (vernissage / impression) : piece_short_mm, piece_long_mm, thickness_mm, print_area_mm.<br>
+  <strong>SGS120</strong> (découpe des flans) : sheet_width_mm, sheet_length_mm, thickness_mm, diameter_mm, blank_height_mm, strips.<br>
+  Les cadences ne se saisissent plus ici : elles sont dans les profils de cadence de la machine.</div></div>
+{% endblock %}

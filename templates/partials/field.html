@@ -1,0 +1,14 @@
+{% load planning_filters %}
+<div class="{% if field.widget_type == 'textarea' or field.name == 'limits' or field.name == 'rate_per_min' or field.name == 'expected' or field.name == 'tolerance' %}wide{% endif %}">
+  {% if field|is_checkbox %}
+    <div class="check-row">
+      {{ field|ctl }}
+      <label class="form-label-app mb-0" for="{{ field.id_for_label }}">{{ field|flabel }}</label>
+    </div>
+  {% else %}
+    <label class="form-label-app" for="{{ field.id_for_label }}">{{ field|flabel }}{% if field.field.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+    {{ field|ctl }}
+  {% endif %}
+  {% if field.help_text %}<div class="help-text">{{ field.help_text }}</div>{% endif %}
+  {% for error in field.errors %}<div class="field-error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ error }}</div>{% endfor %}
+</div>
