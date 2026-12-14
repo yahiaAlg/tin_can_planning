@@ -1,10 +1,11 @@
-{% load static planning_filters %}<!DOCTYPE html>
+{% load static i18n planning_filters %}<!DOCTYPE html>
 {# Standalone print page (DS §8): never extends base.html. Black and white grid, no icons, no colour. #}
-<html lang="fr">
+{% get_current_language as CUR_LANG %}<html lang="{{ CUR_LANG }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if purchasing %}Nomenclature achats{% else %}Mise au Mille{% endif %} {{ order.reference }}</title>
+{% if CUR_LANG == 'en' %}<script src="{% static 'js/i18n_en.js' %}"></script><script src="{% static 'js/i18n.js' %}"></script>{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>

@@ -123,3 +123,12 @@ company logo) are lost on redeploy. The logo is also not served with `DJANGO_DEB
   cells; the flans show the two uncoated soldering margins (w / 2 each side, 5 + 5 mm for w = 10).
 - **Shell**: mobile-first off-canvas sidebar with a hamburger button (Esc, backdrop and link close it, focus is kept inside).
 - After pulling these changes run `python manage.py migrate` (creates `ReferenceValue` and seeds the lists).
+
+
+## English interface
+
+The templates are written in French. When the interface language is English (FR / EN switch in the top bar), `static/js/i18n.js`
+translates the page in the browser using the dictionary `static/js/i18n_en.js` (one line per text: `"français": "English"`).
+It covers server-rendered text, placeholders / titles / aria labels and what the other scripts add later. A sentence that is only
+partly in the dictionary is left in French rather than shown half translated. To find missing texts, open the browser console in
+English and run `Object.keys(I18N_MISSING)`; then add them to the dictionary. Pop-up messages are translated server-side (`core/i18n.py`).
