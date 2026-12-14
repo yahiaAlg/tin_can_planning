@@ -128,12 +128,15 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
-if (
-    not DEBUG
-):  # WhiteNoise serves the hashed + compressed files built by `collectstatic` (see build.sh)
-    MIDDLEWARE.insert(
-        1, "whitenoise.middleware.WhiteNoiseMiddleware"
-    )  # right after SecurityMiddleware
+# WhiteNoise serves static files under gunicorn (runserver is not used on Render), so it must be
+# active in both modes. Right after SecurityMiddleware.
+MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+if DEBUG:
+    WHITENOISE_USE_FINDERS = (
+        True  # serve straight from static/ and app dirs, no collectstatic needed
+    )
+    WHITENOISE_AUTOREFRESH = True
+else:  # hashed + compressed files built by `collectstatic` (see build.sh)
     STORAGES = {
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
         "staticfiles": {
