@@ -7,8 +7,12 @@ On Render, RENDER and RENDER_EXTERNAL_HOSTNAME are set by the platform.
 
 import os
 from pathlib import Path
-
+from dotenv import load_dotenv
 import dj_database_url
+
+load_dotenv(
+    override=True
+)  # .env file overrides system environment variables (for local dev)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
