@@ -25,7 +25,9 @@ def guard_format(sender, instance, raw=False, **kwargs):
     old = None if instance._state.adding else CanFormat.objects.filter(pk=instance.pk).first()
 
     if old is not None:
-        if old.status == S.ARCHIVED and instance.status != S.ARCHIVED:
+        # Only an administrator (flag set by the admin, see CanFormatAdmin) may reactivate an archived format.
+        if (old.status == S.ARCHIVED and instance.status != S.ARCHIVED
+                and not getattr(instance, "_admin_override", False)):
             raise ValidationError("An archived format cannot be reactivated.")
         if old.status == S.RELEASED:
             if instance.status == S.DRAFT:

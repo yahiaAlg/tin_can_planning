@@ -40,6 +40,8 @@ FR = {
     "Audit log rows cannot be deleted.": "Les lignes du journal d'audit ne peuvent pas être supprimées.",
     "Another active rate with the same code overlaps this period.": "Un autre taux actif de même code chevauche cette période.",
     "An archived format cannot be reactivated.": "Un format archivé ne peut pas être réactivé.",
+    "Only an administrator can reactivate a format.": "Seul un administrateur peut réactiver un format.",
+    "Reactivate the selected archived formats (back to draft)": "Réactiver les formats archivés sélectionnés (retour en brouillon)",
     "A released format cannot return to draft; create a new version.": "Un format validé ne peut pas redevenir brouillon ; créez une nouvelle version.",
     "This format code already exists; to change a released format create a new version.": "Ce code de format existe déjà ; pour modifier un format validé, créez une nouvelle version.",
     "The order has no approved decision; it cannot be issued.": "L'ordre n'a pas de décision d'approbation ; il ne peut pas être émis.",

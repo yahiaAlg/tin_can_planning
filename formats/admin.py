@@ -34,8 +34,13 @@ class CanFormatAdmin(ValidationSafeAdmin, admin.ModelAdmin):
     list_filter = ("status", "consumable_mode")
     search_fields = ("code", "designation")
     inlines = [ConsumableInline, RoutingInline, ConfirmationInline, CalibrationInline]
-    actions = ["run_calibration", "release", "archive"]
+    actions = ["run_calibration", "release", "archive", "reactivate"]
     readonly_fields = ("version", "previous_version", "created_at")
+
+    def save_model(self, request, obj, form, change):
+        # Administrators (superusers) may change the status of an archived format.
+        obj._admin_override = request.user.is_superuser
+        super().save_model(request, obj, form, change)
 
     @admin.action(description="Run the calibration check")
     def run_calibration(self, request, queryset):
@@ -61,6 +66,17 @@ class CanFormatAdmin(ValidationSafeAdmin, admin.ModelAdmin):
         for fmt in queryset:
             fmt.status = CanFormat.Status.ARCHIVED
             fmt.save()
+
+    @admin.action(description="Reactivate the selected archived formats (back to draft)")
+    def reactivate(self, request, queryset):
+        if not request.user.is_superuser:
+            self.message_user(request, "Only an administrator can reactivate a format.", level="error")
+            return
+        for fmt in queryset.filter(status=CanFormat.Status.ARCHIVED):
+            fmt.status = CanFormat.Status.DRAFT
+            fmt._admin_override = True
+            fmt.save()
+            self.message_user(request, f"{fmt} reactivated as draft.")
 
 
 @admin.register(CalibrationRecord)
