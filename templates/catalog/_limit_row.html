@@ -1,0 +1,13 @@
+{% load planning_filters %}
+<tr class="line-row{% if lf.errors %} row-has-error{% endif %}" data-row-index="{{ index }}">
+  <td data-label="Paramètre">{{ lf.parameter|ctl }}{% for e in lf.parameter.errors %}<div class="line-field-error">{{ e }}</div>{% endfor %}</td>
+  <td data-label="Type">{{ lf.kind|ctl }}{% for e in lf.kind.errors %}<div class="line-field-error">{{ e }}</div>{% endfor %}</td>
+  <td data-label="Min" class="cell-range">{{ lf.min_value|ctl }}{% for e in lf.min_value.errors %}<div class="line-field-error">{{ e }}</div>{% endfor %}</td>
+  <td data-label="Max" class="cell-range">{{ lf.max_value|ctl }}{% for e in lf.max_value.errors %}<div class="line-field-error">{{ e }}</div>{% endfor %}</td>
+  <td data-label="Valeur" class="cell-value">{{ lf.value|ctl }}{% for e in lf.value.errors %}<div class="line-field-error">{{ e }}</div>{% endfor %}</td>
+  <td data-label="Unité" class="limit-unit secondary"></td>
+  <td class="delete-col">
+    <div style="display:none">{{ lf.DELETE }}</div>
+    <button type="button" class="btn-app btn-icon btn-remove-line" title="Supprimer la ligne" aria-label="Supprimer la ligne"><i class="bi bi-trash"></i></button>
+  </td>
+</tr>

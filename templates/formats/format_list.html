@@ -14,7 +14,7 @@
 <div class="card-app flush">
   {% if page.object_list %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>Code</th><th>Désignation</th><th class="num">Ø × H (mm)</th><th>Feuille</th><th class="num">Flans / feuille</th>
+    <thead><tr><th>Code</th><th>Désignation</th><th class="num">Ø × H (mm)</th><th>Feuille</th><th class="num">Épaisseur (mm)</th><th class="num">Flans / feuille</th>
       <th>Étalonnage</th><th>Version</th><th>Statut</th><th></th></tr></thead>
     <tbody>
     {% for f in page.object_list %}
@@ -23,6 +23,7 @@
         <td>{{ f.designation|default:"—" }}</td>
         <td class="num">{{ f.diameter_mm|dn }} × {{ f.height_mm|dn }}</td>
         <td class="mono">{{ f.sheet.code }}</td>
+        <td class="num">{{ f.sheet.thickness_mm|dn }}</td>
         <td class="num">{{ f.calibrated_flans_per_sheet|qty }}</td>
         <td>{% status_badge 'calibration' f.calibration.result %}</td>
         <td class="mono">v{{ f.version }}</td>

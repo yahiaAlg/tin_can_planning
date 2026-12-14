@@ -19,6 +19,17 @@
     return o;
   };
   var rectPath = function (x, y, w, h) { return 'M' + x + ' ' + y + 'h' + w + 'v' + h + 'h' + (-w) + 'z'; };
+  var DEG = Math.PI / 180;
+  /* hexagonal cell around a circle: circumradius R, `angle` 0 = pointy-top, 30 = flat-top (from the server) */
+  var hexPath = function (cx, cy, R, angle) {
+    var d = '';
+    for (var k = 0; k < 6; k++) {
+      var t = (angle + 30 + 60 * k) * DEG;
+      d += (k ? 'L' : 'M') + (cx + R * Math.cos(t)).toFixed(2) + ' ' + (cy + R * Math.sin(t)).toFixed(2);
+    }
+    return d + 'z';
+  };
+  var squareCell = function (cx, cy, p) { return rectPath(cx - p / 2, cy - p / 2, p, p); };
   var circlePath = function (cx, cy, r) { return 'M' + (cx - r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0z'; };
 
   function View(host, opts) {
@@ -78,21 +89,40 @@
                             ow: p.overlap ? f(p.overlap.w) : 0, uw: p.unprinted ? f(p.unprinted.w) : 0 });
     });
     this.shapes = shapes;
-    if (round && shapes.length) {                                   // skeleton zone: web between the blanks, drawn from the same coordinates
-      var x0 = Math.min.apply(null, shapes.map(function (s) { return s.cx - s.r; })), x1 = Math.max.apply(null, shapes.map(function (s) { return s.cx + s.r; }));
-      var y0 = Math.min.apply(null, shapes.map(function (s) { return s.cy - s.r; })), y1 = Math.max.apply(null, shapes.map(function (s) { return s.cy + s.r; }));
-      el('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: '#fff' }, svg);
-      el('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: 'url(#' + id + '-skel)' }, svg);
+    var cell = geo.cell;
+    if (!cell && round && shapes.length) {                         // result frozen before the cell shape was stored: web = 0 assumed
+      var r2 = shapes[0].r * 2;
+      cell = /staggered/.test(geo.layout || '') ? { shape: 'hexagon', circumradius: r2 / Math.sqrt(3), angle: 0 } : { shape: 'square', pitch: r2 };
+    }
+    if (round && shapes.length && cell) {                       // geometric loss: the cell of every circle (hexagon when staggered, square when straight)
+      var clip = el('clipPath', { id: id + '-clip' }, defs), cells = '';
+      el('rect', { x: 0, y: 0, width: W, height: L }, clip);
+      var spare = (geo.spare || []).map(function (p) { return { cx: f(p.cx), cy: f(p.cy), r: f(p.r) }; });
+      shapes.concat(spare).forEach(function (s) {
+        cells += cell.shape === 'hexagon' ? hexPath(s.cx, s.cy, f(cell.circumradius), f(cell.angle || 0)) : squareCell(s.cx, s.cy, f(cell.pitch));
+      });
+      var cg = el('g', { 'clip-path': 'url(#' + id + '-clip)' }, svg);
+      el('path', { d: cells, fill: '#fff' }, cg);
+      el('path', { d: cells, fill: 'url(#' + id + '-skel)' }, cg);
+      el('path', stroke(C.skeleton, 1, { d: cells, fill: 'none' }), cg);
+      if (spare.length) {                                           // positions that fit geometrically but are not used by the calibrated count
+        var sp = ''; spare.forEach(function (s) { sp += circlePath(s.cx, s.cy, s.r); });
+        el('path', stroke(C.skeleton, 1, { d: sp, fill: '#fff', 'stroke-dasharray': '3 3' }), svg);
+      }
     }
     var net = '', seam = '', unp = '';
     shapes.forEach(function (s) {                                   // one <path> per category: scales to hundreds of pieces (N-5)
       if (s.kind === 'c') { net += circlePath(s.cx, s.cy, s.r); return; }
       net += rectPath(s.x, s.y, s.w, s.h);
-      if (s.ow) seam += s.rot ? rectPath(s.x, s.y + s.h - s.ow, s.w, s.ow) : rectPath(s.x + s.w - s.ow, s.y, s.ow, s.h);
+      if (s.ow) {                                                   // soldering stripe: uncoated, ow/2 on each of the two weld edges (5 + 5 mm for w = 10)
+        var e = s.ow / 2;
+        seam += s.rot ? rectPath(s.x, s.y, s.w, e) + rectPath(s.x, s.y + s.h - e, s.w, e)
+                      : rectPath(s.x, s.y, e, s.h) + rectPath(s.x + s.w - e, s.y, e, s.h);
+      }
       if (s.uw) unp += s.rot ? rectPath(s.x, s.y + s.h - s.uw, s.w, s.uw) : rectPath(s.x + s.w - s.uw, s.y, s.uw, s.h);
     });
     if (net) { el('path', { d: net, fill: '#fff' }, svg); el('path', stroke(C.net, 1, { d: net, fill: C.netFill }), svg); }   // opaque base: the trim hatch must not show through pieces
-    if (seam) el('path', { d: seam, fill: C.seam, 'fill-opacity': 0.85 }, svg);
+    if (seam) el('path', { d: seam, fill: C.seam, 'fill-opacity': 0.8 }, svg);
     if (unp) el('path', stroke(C.unprinted, 1, { d: unp, fill: 'none', 'stroke-dasharray': '2 3' }), svg);
     if (opts.bands !== false && !round && (geo.slits || []).length) {   // slitter lines between the bands (FS §7.5), dashed over the pieces
       var sl = ''; geo.slits.forEach(function (l) { sl += 'M' + f(l.x1) + ' ' + f(l.y1) + 'L' + f(l.x2) + ' ' + f(l.y2); });
@@ -106,7 +136,7 @@
     el('rect', stroke(C.sheet, 2, { x: 0, y: 0, width: W, height: L, fill: 'none' }), svg);
     this.dimensions(svg, W, L);
     this.hl = el('g', { 'pointer-events': 'none' }, svg);
-    svg.setAttribute('aria-label', 'Dessin de la feuille ' + fmt(W, 0) + ' × ' + fmt(L, 0) + ' mm, ' + shapes.length + ' pièces');
+    svg.setAttribute('aria-label', (cell ? (cell.shape === 'hexagon' ? 'Disposition en quinconce (cellules hexagonales). ' : 'Disposition droite (cellules carrées). ') : '') + 'Dessin de la feuille ' + fmt(W, 0) + ' × ' + fmt(L, 0) + ' mm, ' + shapes.length + ' pièces');
     return shapes.length;
   };
 

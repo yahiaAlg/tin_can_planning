@@ -1,6 +1,9 @@
 {% load planning_filters %}
 <header class="topbar">
-  <span class="secondary">{% if company %}{{ company.department_name }}{% endif %}</span>
+  <button type="button" class="btn-app btn-icon nav-toggle" id="nav-toggle" aria-controls="sidebar" aria-expanded="false"
+          data-label-open="{% if language == 'en' %}Open the menu{% else %}Ouvrir le menu{% endif %}" data-label-close="{% if language == 'en' %}Close the menu{% else %}Fermer le menu{% endif %}"
+          aria-label="{% if language == 'en' %}Open the menu{% else %}Ouvrir le menu{% endif %}"><i class="bi bi-list" aria-hidden="true"></i></button>
+  <span class="secondary dept">{% if company %}{{ company.department_name }}{% endif %}</span>
   <span class="spacer"></span>
   <form class="inline" action="{% url 'set_language' %}" method="post">{% csrf_token %}
     <input type="hidden" name="next" value="{{ request.get_full_path }}">
@@ -12,7 +15,7 @@
   {% if request.user.is_authenticated %}
   <span class="user-chip" title="{{ request.user.get_username }}">
     <i class="bi {{ user_role|role_icon }}" aria-hidden="true"></i>
-    <span>{{ request.user.get_full_name|default:request.user.get_username }}</span>
+    <span class="user-name">{{ request.user.get_full_name|default:request.user.get_username }}</span>
     <small>{{ user_role|role_label }}</small>
   </span>
   <form class="inline" action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}

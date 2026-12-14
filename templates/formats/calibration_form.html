@@ -1,10 +1,34 @@
-{% extends "form_page.html" %}
+{% extends "base.html" %}
+{% load static planning_filters %}
 {% block nav_active %}formats{% endblock %}
 {% block page_title %}Valeurs imprimées — {{ format.code }} <span class="chip mono align-middle">v{{ format.version }}</span>{% endblock %}
 {% block page_subtitle %}Valeurs de la Mise au Mille imprimée, par poste de nomenclature, avec leur tolérance.{% endblock %}
-{% block cancel_url %}{% url 'formats:detail' format.pk %}{% endblock %}
-{% block form_extra %}
-<div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i><div>
-  Objets JSON indexés par code de nomenclature, par exemple <span class="mono">{"SHEETS": 41667, "PALLET": 290}</span> ; tolérance <span class="mono">{"PALLET": 1}</span> pour accepter ±1.
-  La quantité de référence est celle de la Mise au Mille imprimée (1 000 000 par défaut).</div></div>
+{% block content %}
+<form method="post" novalidate>
+  {% csrf_token %}
+  <div class="row"><div class="col-xl-8">
+    <div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i><div>
+      Une ligne par poste de la Mise au Mille imprimée : choisissez le poste, saisissez la valeur imprimée et, si besoin, une tolérance (± la valeur indiquée, par exemple 1 pour accepter ±1 palette).
+      La quantité de référence est celle de la Mise au Mille imprimée (1 000 000 par défaut).</div></div>
+    <div class="card-app">
+      {% include "partials/form.html" %}
+    </div>
+    <div class="card-app flush">
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-rulers"></i>Postes imprimés</h2></div>
+      {{ formset.management_form }}
+      {% if formset.non_form_errors %}<div class="alert-app alert-err mx-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><div>{% for e in formset.non_form_errors %}<div>{{ e }}</div>{% endfor %}</div></div>{% endif %}
+      <div class="table-wrap"><table class="table-app limits-table">
+        <thead><tr><th>Poste de nomenclature</th><th>Valeur imprimée</th><th>Tolérance (±)</th><th class="delete-col"><span class="visually-hidden">Supprimer</span></th></tr></thead>
+        <tbody id="cal-tbody">{% for lf in formset %}{% include "formats/_calibration_row.html" with lf=lf index=forloop.counter0 %}{% endfor %}</tbody>
+      </table></div>
+      <template id="cal-empty-row">{% include "formats/_calibration_row.html" with lf=formset.empty_form index="__prefix__" %}</template>
+      <div class="p-3"><button type="button" class="add-line-btn" id="add-cal"><i class="bi bi-plus-circle me-1"></i>Ajouter un poste</button></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>Enregistrer</button>
+      <a class="btn-app" href="{% url 'formats:detail' format.pk %}">Annuler</a>
+    </div>
+  </div></div>
+</form>
 {% endblock %}
+{% block extra_js %}<script src="{% static 'js/calibration_lines.js' %}"></script>{% endblock %}

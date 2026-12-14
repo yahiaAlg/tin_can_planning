@@ -14,6 +14,7 @@ CAPABILITIES = {
     "release_format": {R.ADMIN, R.METHODS},
     "manage_rates": {R.ADMIN, R.METHODS},         # rates and PSF codes
     "manage_machines": {R.ADMIN, R.METHODS},      # machines, routing, limit confirmations
+    "manage_lists": {R.ADMIN, R.METHODS},         # value lists feeding the selects (PSF segments, grades, units...)
     "enter_prices": {R.ADMIN, R.PURCHASING},
     "view_prices": {R.ADMIN, R.PURCHASING},       # rule 13.3.2
     "view_costs": {R.ADMIN, R.PURCHASING, R.MANAGER},  # amounts derived from prices (interpretation)

@@ -21,9 +21,21 @@
     node('path', { d: 'M0 0L6 6M6 0L0 6', stroke: '#ea580c', 'stroke-width': 1 }, tr);
     var id = kind + host.dataset.end;
     node('rect', { x: 0, y: 0, width: W, height: L, fill: 'url(#tr-' + id + ')' }, svg);
-    var bb = geo['bbox_' + (kind === 'hex' ? 'hex' : 'straight')];
-    if (bb) node('rect', { x: f(bb.x), y: f(bb.y), width: f(bb.w), height: f(bb.h), fill: '#fff' }, svg),
-            node('rect', { x: f(bb.x), y: f(bb.y), width: f(bb.w), height: f(bb.h), fill: 'url(#sk-' + id + ')' }, svg);
+    var cell = geo['cell_' + (kind === 'hex' ? 'hex' : 'straight')], list = geo[kind], d = '';
+    if (cell) {                                                    // cell of every circle: hexagon (quinconce) or square (droite), clipped to the sheet
+      var clip = node('clipPath', { id: 'cl-' + id }, defs); node('rect', { x: 0, y: 0, width: W, height: L }, clip);
+      list.forEach(function (c) {
+        var cx = f(c.cx), cy = f(c.cy);
+        if (cell.shape === 'hexagon') {
+          var R = f(cell.circumradius), a = f(cell.angle || 0);
+          for (var k = 0; k < 6; k++) { var t = (a + 30 + 60 * k) * Math.PI / 180; d += (k ? 'L' : 'M') + (cx + R * Math.cos(t)).toFixed(2) + ' ' + (cy + R * Math.sin(t)).toFixed(2); }
+          d += 'z';
+        } else { var p = f(cell.pitch); d += 'M' + (cx - p / 2) + ' ' + (cy - p / 2) + 'h' + p + 'v' + p + 'h' + (-p) + 'z'; }
+      });
+      var g = node('g', { 'clip-path': 'url(#cl-' + id + ')' }, svg);
+      node('path', { d: d, fill: '#fff' }, g); node('path', { d: d, fill: 'url(#sk-' + id + ')' }, g);
+      node('path', { d: d, fill: 'none', stroke: '#64748b', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, g);
+    }
     geo[kind].forEach(function (c) {
       node('circle', { cx: f(c.cx), cy: f(c.cy), r: f(r), fill: 'rgba(15,118,110,.16)', stroke: c.diff ? '#1d4ed8' : '#0f766e',
         'stroke-width': 1, 'stroke-dasharray': c.diff ? '4 3' : 'none', 'vector-effect': 'non-scaling-stroke' }, svg);

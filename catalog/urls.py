@@ -23,6 +23,14 @@ urlpatterns = [
     path("profiles/<int:pk>/", views.profile_edit, name="profile_edit"),
     path("profiles/<int:pk>/archive/", views.profile_archive, name="profile_archive"),
     path("profiles/<int:pk>/delete/", views.profile_delete, name="profile_delete"),
+    # value lists
+    path("lists/", views.list_index, name="list_index"),
+    path("lists/<str:key>/", views.list_values, name="list_values"),
+    path("lists/<str:key>/new/", views.list_create, name="list_create"),
+    path("lists/<str:key>/<int:pk>/", views.list_edit, name="list_edit"),
+    path("lists/<str:key>/<int:pk>/toggle/", views.list_toggle, name="list_toggle"),
+    path("lists/<str:key>/<int:pk>/delete/", views.list_delete, name="list_delete"),
     # fetch / XHR
     path("api/psf/", views.api_psf_builder, name="api_psf"),
+    path("api/lists/<str:key>/", views.api_list_create, name="api_list_create"),
 ]

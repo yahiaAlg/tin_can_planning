@@ -79,7 +79,15 @@
           <div><div class="metric" data-out="scrap"></div><div class="metric-label">rebut acier</div></div>
           <div><div class="metric" data-out="hours"></div><div class="metric-label">heures Hengli / MetalStar 4 / SGS.120</div></div>
         </div>
-        <div class="nesting-canvas mb-3" id="op-nesting" style="block-size:240px"></div>
+        <div class="seg-toggle mb-2" role="radiogroup" aria-label="Pièce dessinée" id="op-tabs">
+          <input type="radio" name="op-view" id="op-view-body" value="body" checked><label for="op-view-body">Corps (flans)</label>
+          <input type="radio" name="op-view" id="op-view-bottom_end" value="bottom_end"><label for="op-view-bottom_end">Fond</label>
+          <input type="radio" name="op-view" id="op-view-top_lid" value="top_lid"><label for="op-view-top_lid">Couvercle</label>
+        </div>
+        <div class="nesting-canvas mb-2 op-canvas" id="op-nesting"></div>
+        <div class="secondary mb-2" id="op-caption" aria-live="polite"></div>
+        <div class="legend mb-2" id="op-legend"></div>
+        <div class="mb-3" id="op-inset"></div>
         <div id="op-warnings"></div>
       </div>
     </div>

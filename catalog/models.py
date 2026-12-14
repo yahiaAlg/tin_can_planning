@@ -8,8 +8,95 @@ from django.db.models import Q
 from core.common import DEFAULT_STEEL_DENSITY, Currency, dec, gt_zero, gte_zero
 from core.models import SystemSetting
 
+from . import references as refs
+
 CODE_01_20 = RegexValidator(r"^(0[1-9]|1\d|20)$", "Dimension code must be 01 to 20.")
 TWO_DIGITS = RegexValidator(r"^\d{2}$", "Two digits required.")
+
+
+class ReferenceValue(models.Model):
+    """One value of an admin-editable list (see catalog/references.py): a PSF family, a phase, a steel grade, a
+    currency... Records store the *code* of the value (never a foreign key), so lists can grow without touching
+    the engine; a value in use can neither be deleted nor change its code."""
+
+    list_key = models.CharField(max_length=30, db_index=True)
+    code = models.CharField(max_length=40)
+    label = models.CharField(max_length=150, help_text="French label shown in the selects")
+    label_en = models.CharField(max_length=150, blank=True, help_text="English label (optional)")
+    parent = models.ForeignKey("self", null=True, blank=True, on_delete=models.PROTECT, related_name="children")
+    group = models.CharField(max_length=40, blank=True)
+    extra = models.CharField(max_length=60, blank=True)
+    sort_order = models.PositiveIntegerField(default=0)
+    is_system = models.BooleanField(default=False, help_text="Used by the calculation: cannot be deleted or archived")
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["list_key", "sort_order", "code"]
+        constraints = [
+            models.UniqueConstraint(fields=["list_key", "parent", "code"], name="refvalue_list_parent_code_uniq",
+                                    condition=Q(parent__isnull=False)),
+            models.UniqueConstraint(fields=["list_key", "code"], name="refvalue_list_code_uniq",
+                                    condition=Q(parent__isnull=True)),
+        ]
+
+    def __str__(self):
+        return f"{self.list_key}:{self.code} — {self.label}"
+
+    @property
+    def list_def(self):
+        return refs.get_list(self.list_key)
+
+    def usage_count(self):
+        return self.list_def.usage(self) + self.children.count()
+
+    def delete(self, *args, **kwargs):
+        """Checked before Django's collector runs (a protected child would otherwise raise ProtectedError)."""
+        if self.is_system:
+            raise ValidationError("Une valeur système (utilisée par le calcul) ne peut pas être supprimée.")
+        if self.usage_count():
+            raise ValidationError("Cette valeur est utilisée : archivez-la au lieu de la supprimer.")
+        return super().delete(*args, **kwargs)
+
+    def clean(self):
+        super().clean()
+        if self.list_key not in refs.LISTS:
+            raise ValidationError({"list_key": "Unknown value list."})
+        d = self.list_def
+        try:
+            self.code = refs.validate_code(d, self.code)
+        except ValueError as exc:
+            raise ValidationError({"code": str(exc)})
+        if d.has_parent:
+            if not self.parent_id:
+                raise ValidationError({"parent": f"{d.parent_label} obligatoire."})
+            if self.parent.list_key != d.parent:
+                raise ValidationError({"parent": "Ce parent n'appartient pas à la bonne liste."})
+        elif self.parent_id:
+            raise ValidationError({"parent": "Cette liste n'a pas de parent."})
+        if d.extra_label and d.extra_regex:
+            if self.extra and not __import__("re").match(d.extra_regex, self.extra):
+                raise ValidationError({"extra": f"{d.extra_label} : format invalide."})
+            if d.extra_required and not self.extra:
+                raise ValidationError({"extra": f"{d.extra_label} obligatoire."})
+        if self.list_key == "steel_nature" and self.extra:     # the PSF digit identifies a nature: unique
+            clash = ReferenceValue.objects.filter(list_key="steel_nature", extra=self.extra).exclude(pk=self.pk)
+            if clash.exists():
+                raise ValidationError({"extra": "Ce chiffre PSF est déjà utilisé par une autre nature."})
+        if self.list_key == "psf_cut":                         # a cut code identifies one cut whatever its type
+            clash = ReferenceValue.objects.filter(list_key="psf_cut", code=self.code).exclude(pk=self.pk)
+            if clash.exists():
+                raise ValidationError({"code": "Ce code de coupe existe déjà."})
+        if self.list_key == "machine_limit" and self.group and self.group not in ("range", "value"):
+            raise ValidationError({"group": "range ou value."})
+        dup = ReferenceValue.objects.filter(list_key=self.list_key, code=self.code, parent=self.parent)
+        if self.pk:
+            dup = dup.exclude(pk=self.pk)
+        if dup.exists():
+            raise ValidationError({"code": "Ce code existe déjà dans cette liste."})
+        if self.pk:
+            old = ReferenceValue.objects.filter(pk=self.pk).first()
+            if old and old.code != self.code and (old.is_system or old.usage_count()):
+                raise ValidationError({"code": "Ce code est utilisé : il ne peut plus changer (archivez la valeur et créez-en une nouvelle)."})
 
 
 class SteelSheet(models.Model):
@@ -24,8 +111,8 @@ class SteelSheet(models.Model):
         BUNDLE = "bundle", "Sheet bundles (fardeaux)"
 
     code = models.CharField(max_length=2, unique=True, validators=[CODE_01_20])
-    nature = models.CharField(max_length=10, choices=Nature.choices)
-    grade = models.CharField(max_length=20, blank=True, help_text="e.g. TH550, TH580, TH435-CA")
+    nature = models.CharField(max_length=10)      # code of the list `steel_nature`
+    grade = models.CharField(max_length=20, blank=True, help_text="Qualité (liste « Qualités d'acier »)")
     thickness_mm = dec()
     width_mm = dec()
     length_mm = dec()
@@ -56,6 +143,15 @@ class SteelSheet(models.Model):
     def __str__(self):
         n = lambda v: f"{Decimal(v).normalize():f}"
         return f"{self.code} — {n(self.thickness_mm)} × {n(self.width_mm)} × {n(self.length_mm)}"
+
+    def get_nature_display(self):
+        return refs.label("steel_nature", self.nature, default=self.Nature(self.nature).label
+                          if self.nature in self.Nature.values else self.nature)
+
+    def clean(self):
+        super().clean()
+        if self.nature and not refs.exists("steel_nature", self.nature, active_only=self._state.adding):
+            raise ValidationError({"nature": "Nature inconnue : elle doit figurer dans la liste « Natures d'acier »."})
 
     def compute_mass(self, density=None):
         """m = t·W·L·ρ / 10^9 kg (FS §8.2)."""
@@ -98,9 +194,9 @@ class EndSpec(models.Model):
         STAMPED = "stamped", "Stamped in the plant"
 
     reference = models.CharField(max_length=60, unique=True)
-    end_type = models.CharField(max_length=5, choices=EndType.choices)
+    end_type = models.CharField(max_length=5)      # code of the list `end_type`
     diameter_mm = dec()
-    designation = models.CharField(max_length=20, blank=True, help_text="e.g. 401, 211, 202, 300")
+    designation = models.CharField(max_length=20, blank=True, help_text="401, 211, 202, 300… (liste « Désignations de fond »)")
     blank_diameter_mm = dec(null=True, blank=True)
     sheet = models.ForeignKey(SteelSheet, on_delete=models.PROTECT, related_name="end_specs")
     pieces_per_sheet_cal = models.PositiveIntegerField(null=True, blank=True)
@@ -123,6 +219,10 @@ class EndSpec(models.Model):
 
     def __str__(self):
         return self.reference
+
+    def get_end_type_display(self):
+        return refs.label("end_type", self.end_type, default=self.EndType(self.end_type).label
+                          if self.end_type in self.EndType.values else self.end_type)
 
 
 class MaterialRate(models.Model):
@@ -155,12 +255,12 @@ class MaterialRate(models.Model):
         SUPERSEDED = "superseded", "Superseded"
 
     code = models.CharField(max_length=40)
-    category = models.CharField(max_length=12, choices=Category.choices)
+    category = models.CharField(max_length=12)         # code of the list `rate_category`
     designation = models.CharField(max_length=150)
     rate_value = dec(null=True, blank=True)
-    rate_unit = models.CharField(max_length=15, choices=RateUnit.choices)
+    rate_unit = models.CharField(max_length=15)        # code of the list `rate_unit`
     unit_price = dec(null=True, blank=True)
-    currency = models.CharField(max_length=3, choices=Currency.choices, default=Currency.DZD)
+    currency = models.CharField(max_length=3, default=Currency.DZD)      # code of the list `currency`
     effective_from = models.DateField()
     effective_to = models.DateField(null=True, blank=True)
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.ACTIVE)
@@ -180,8 +280,22 @@ class MaterialRate(models.Model):
     def __str__(self):
         return f"{self.code} (from {self.effective_from})"
 
+    def get_category_display(self):
+        return refs.label("rate_category", self.category, default=self.Category(self.category).label
+                          if self.category in self.Category.values else self.category)
+
+    def get_rate_unit_display(self):
+        return refs.label("rate_unit", self.rate_unit, default=self.RateUnit(self.rate_unit).label
+                          if self.rate_unit in self.RateUnit.values else self.rate_unit)
+
     def clean(self):
         super().clean()
+        adding = self._state.adding
+        for field, key, text in (("category", "rate_category", "Catégorie"), ("rate_unit", "rate_unit", "Unité"),
+                                 ("currency", "currency", "Devise")):
+            value = getattr(self, field)
+            if value and not refs.exists(key, value, active_only=adding):
+                raise ValidationError({field: f"{text} inconnue : elle doit figurer dans les listes de valeurs."})
         if self.status != self.Status.ACTIVE or not self.effective_from:
             return
         # Two active rates of the same code must not overlap (FS §18.2.2, Req. §13.3.1).
@@ -198,14 +312,8 @@ class MaterialRate(models.Model):
             raise ValidationError("Another active rate with the same code overlaps this period.")
 
 
-# PSF structure (FS §4.4, §4.5): allowed phases / executions per family.
-PSF_RULES = {
-    "D": {"phase": {"1"}, "execution": {"1", "2"}},
-    "V": {"phase": {"1", "2", "3"}, "execution": {"1", "2", "3"}},
-    "I": {"phase": {"1", "2"}, "execution": {"1", "2"}},
-}
-PSF_CUT_RANGES = {"1": range(1, 11), "2": range(20, 50)}  # flans 01-10; discs: DRD 20-29, END 30-39, EOE 40-49
-
+# PSF structure (FS §4.4, §4.5): the allowed families, natures, reference types, cut codes, phases and executions
+# are the value lists `psf_*` / `steel_nature` (catalog/references.py), edited by the Methods Engineer.
 
 class PSFCode(models.Model):
     """Semi-finished product code: {family}{dim 2}{nature}{ref_type}{cut 2}{phase}{execution}."""
@@ -219,10 +327,10 @@ class PSFCode(models.Model):
         FLAN = "1", "Flan"
         DISC = "2", "Disc"
 
-    family = models.CharField(max_length=1, choices=Family.choices)
+    family = models.CharField(max_length=1)          # code of the list `psf_family`
     sheet = models.ForeignKey(SteelSheet, on_delete=models.PROTECT, related_name="psf_codes")
-    nature = models.CharField(max_length=1, choices=[("1", "Tinplate"), ("2", "ECCS / TFS")])
-    ref_type = models.CharField(max_length=1, choices=RefType.choices)
+    nature = models.CharField(max_length=1)          # PSF digit of the list `steel_nature`
+    ref_type = models.CharField(max_length=1)        # code of the list `psf_ref_type`
     cut_code = models.CharField(max_length=2, validators=[TWO_DIGITS])
     phase = models.CharField(max_length=1)
     execution = models.CharField(max_length=1)
@@ -238,19 +346,32 @@ class PSFCode(models.Model):
     def build_code(self):
         return f"{self.family}{self.sheet.code}{self.nature}{self.ref_type}{self.cut_code}{self.phase}{self.execution}"
 
+    def get_family_display(self):
+        return refs.label("psf_family", self.family)
+
+    def get_ref_type_display(self):
+        return refs.label("psf_ref_type", self.ref_type)
+
+    def get_nature_display(self):
+        return refs.label("steel_nature", refs.nature_code(self.nature), default=self.nature)
+
     def clean(self):
         super().clean()
-        rules = PSF_RULES.get(self.family)
-        if rules:
-            if self.phase not in rules["phase"]:
-                raise ValidationError({"phase": f"Invalid phase for family {self.family}."})
-            if self.execution not in rules["execution"]:
-                raise ValidationError({"execution": f"Invalid execution for family {self.family}."})
-        if self.cut_code.isdigit() and self.ref_type in PSF_CUT_RANGES:
-            if int(self.cut_code) not in PSF_CUT_RANGES[self.ref_type]:
-                raise ValidationError({"cut_code": "Cut code outside the range of this reference type "
-                                                   "(flans 01–10; discs 20–49: DRD 20–29, END 30–39, EOE 40–49)."})
-        if self.sheet_id and self.sheet.nature != {"1": "tinplate", "2": "eccs"}.get(self.nature):
+        active = self._state.adding
+        if not refs.exists("psf_family", self.family, active_only=active):
+            raise ValidationError({"family": "Famille inconnue : elle doit figurer dans la liste des familles PSF."})
+        if not refs.nature_code(self.nature):
+            raise ValidationError({"nature": "Nature inconnue : elle doit figurer dans la liste des natures d'acier."})
+        if not refs.exists("psf_ref_type", self.ref_type, active_only=active):
+            raise ValidationError({"ref_type": "Type de référence inconnu."})
+        if not refs.exists("psf_cut", self.cut_code, parent_code=self.ref_type, active_only=active):
+            raise ValidationError({"cut_code": "Invalid cut code for this reference type: pick one of the cut codes "
+                                               "defined for flans (01–10) or discs (DRD 20–29, END 30–39, EOE 40–49)."})
+        if not refs.exists("psf_phase", self.phase, parent_code=self.family, active_only=active):
+            raise ValidationError({"phase": f"Invalid phase for family {self.family}."})
+        if not refs.exists("psf_execution", self.execution, parent_code=self.family, active_only=active):
+            raise ValidationError({"execution": f"Invalid execution for family {self.family}."})
+        if self.sheet_id and self.sheet.nature != refs.nature_code(self.nature):
             raise ValidationError({"nature": "Nature does not match the sheet's nature."})
 
     def save(self, *args, **kwargs):

@@ -1,0 +1,8 @@
+{% load planning_filters %}
+<tr class="line-row{% if lf.errors %} row-has-error{% endif %}" data-row-index="{{ index }}">
+  <td data-label="Poste">{{ lf.code|ctl }}{% for e in lf.code.errors %}<div class="line-field-error">{{ e }}</div>{% endfor %}</td>
+  <td data-label="Valeur imprimée">{{ lf.expected|ctl }}{% for e in lf.expected.errors %}<div class="line-field-error">{{ e }}</div>{% endfor %}</td>
+  <td data-label="Tolérance (±)">{{ lf.tolerance|ctl }}{% for e in lf.tolerance.errors %}<div class="line-field-error">{{ e }}</div>{% endfor %}</td>
+  <td class="delete-col"><div style="display:none">{{ lf.DELETE }}</div>
+    <button type="button" class="btn-app btn-icon btn-remove-line" title="Supprimer la ligne" aria-label="Supprimer la ligne"><i class="bi bi-trash"></i></button></td>
+</tr>

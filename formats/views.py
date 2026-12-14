@@ -9,7 +9,7 @@ from accounts.permissions import capability_required
 from catalog.models import SteelSheet
 from core.http import api_view, dec, edit_object, error_messages, json_body, json_response, paginate, run_action
 
-from . import utils
+from . import forms, utils
 from .forms import (CalibrationRecordForm, CanFormatForm, ConsumableFormSet, FormatFilterForm,
                     RoutingFormSet, SupplierConfirmationForm, YieldConfirmationForm)
 from .models import CalibrationRecord, CanFormat
@@ -137,11 +137,28 @@ def supplier_confirmation(request, pk):
 # ---- Calibration and release (11.1, 11.4) ---------------------------------------------------------
 @capability_required("release_format")
 def calibration_edit(request, pk):
+    """Printed Mise au Mille values as line items (BOM code, value, tolerance): the server builds the two dicts."""
     fmt = get_object_or_404(CanFormat, pk=pk)
     record = getattr(fmt, "calibration", None) or CalibrationRecord(can_format=fmt)
-    return edit_object(request, CalibrationRecordForm, "formats/calibration_form.html",
-                       lambda o: ("formats:detail", fmt.pk), instance=record,
-                       success="Calibration record saved.", context={"format": fmt})
+    lines = forms.calibration_lines(record)
+    current = [l["code"] for l in lines]
+    form = forms.CalibrationRecordForm(request.POST or None, instance=record)
+    formset = forms.CalibrationLineFormSet(request.POST or None, initial=None if request.method == "POST" else lines,
+                                           prefix="lines", current_codes=current)
+    if request.method == "POST" and form.is_valid() & formset.is_valid():
+        try:
+            with transaction.atomic():
+                obj = form.save(commit=False)
+                obj.expected, obj.tolerance = formset.to_dicts()
+                obj.full_clean()
+                obj.save()
+        except ValidationError as exc:
+            for msg in error_messages(exc):
+                form.add_error(None, msg)
+        else:
+            messages.success(request, "Calibration record saved.")
+            return redirect("formats:detail", fmt.pk)
+    return render(request, "formats/calibration_form.html", {"form": form, "formset": formset, "format": fmt})
 
 
 @require_POST

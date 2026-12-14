@@ -12,7 +12,7 @@ from formats.models import CanFormat
 ROLES = ("admin", "methods", "planner", "purchasing", "manager", "viewer")
 
 
-class FormatPages(TestCase):
+class FormatFixtures(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("seed_initial_data", stdout=io.StringIO())
@@ -36,6 +36,8 @@ class FormatPages(TestCase):
         r = c.post(f"/formats/{self.released.pk}/new-version/", follow=True)
         return CanFormat.objects.get(code=self.released.code, version=2), r
 
+
+class FormatPages(FormatFixtures):
     # -- list ----------------------------------------------------------------------------------
     def test_list_renders_for_every_role_with_actions_by_role(self):
         for role in ROLES:
@@ -168,7 +170,7 @@ class FormatPages(TestCase):
         draft, _ = self.draft()
         checks = {
             "confirmation": ("Confirmation fournisseur", "Machine", "Date de confirmation", "Enregistrer"),
-            "calibration": ("Valeurs imprimées", "Quantité de référence", "Tolérances (JSON)"),
+            "calibration": ("Valeurs imprimées", "Quantité de référence", "Tolérance (±)"),
             "confirm-yield": ("Confirmer le rendement géométrique", "Confirmer"),
         }
         for slug, texts in checks.items():
@@ -193,3 +195,65 @@ class FormatPages(TestCase):
             self.assertContains(r, text)
         self.assertRegex(r.content.decode(), r"delta-(ok|minor|alert)")
         self.assertContains(r, "badge-conforme")
+
+
+class FormatThickness(FormatFixtures):
+    """The sheet thickness is visible in the format form, list and detail (it comes from the sheet)."""
+
+    def test_form_shows_a_read_only_thickness_and_feeds_it_from_the_sheet_options(self):
+        html = self.get("methods", "/formats/new/").content.decode()
+        self.assertIn("Épaisseur (mm)", html)
+        self.assertRegex(html, r'<input[^>]*name="sheet_thickness"[^>]*readonly')
+        self.assertRegex(html, r'<option value="\d+"[^>]*data-thickness="0\.16"')
+        self.assertIn("ép. 0,16 mm", html)
+        self.assertIn('data-manage-url="/sheets/"', html)
+        self.assertIn('data-manage-url="/ends/"', html)
+
+    def test_edit_form_prefills_the_thickness(self):
+        draft = CanFormat.objects.filter(status="draft").first()
+        if draft is None:
+            self.skipTest("no draft format in the seed")
+        html = self.get("methods", f"/formats/{draft.pk}/edit/").content.decode()
+        self.assertIn(f'value="{draft.sheet.thickness_mm.normalize():f}"', html)
+
+    def test_thickness_is_not_an_editable_field_of_the_format(self):
+        self.assertNotIn("sheet_thickness", [f.name for f in CanFormat._meta.get_fields()])
+
+    def test_list_and_detail_show_the_thickness(self):
+        lst = self.get("viewer", "/formats/")
+        self.assertContains(lst, "Épaisseur (mm)")
+        detail = self.get("viewer", f"/formats/{self.released.pk}/")
+        self.assertContains(detail, "Épaisseur")
+        self.assertContains(detail, f"{self.released.sheet.thickness_mm.normalize():f}".replace(".", ","))
+
+
+class CalibrationLines(FormatFixtures):
+    """Printed values are line items (BOM code, value, tolerance), not two JSON boxes."""
+
+    def post(self, lines, role="admin"):
+        body = {"reference_quantity": 1000000, "lines-TOTAL_FORMS": len(lines), "lines-INITIAL_FORMS": 0,
+                "lines-MIN_NUM_FORMS": 0, "lines-MAX_NUM_FORMS": 1000}
+        for i, (code, expected, tol) in enumerate(lines):
+            body.update({f"lines-{i}-code": code, f"lines-{i}-expected": expected, f"lines-{i}-tolerance": tol})
+        draft = CanFormat.objects.filter(status="draft").first() or self.released
+        return draft, self.client_for(role).post(f"/formats/{draft.pk}/calibration/", body)
+
+    def test_form_shows_lines_not_json(self):
+        html = self.get("admin", f"/formats/{self.released.pk}/calibration/").content.decode()
+        self.assertNotIn('name="expected"', html)
+        self.assertIn("lines-TOTAL_FORMS", html)
+        self.assertIn("cal-empty-row", html)
+        self.assertIn("SHEETS — Feuilles de fer blanc", html)
+
+    def test_post_builds_expected_and_tolerance(self):
+        fmt, r = self.post([("SHEETS", "41667", ""), ("PALLET", "290", "1")])
+        self.assertEqual(r.status_code, 302, r.content[:200])
+        rec = CanFormat.objects.get(pk=fmt.pk).calibration
+        self.assertEqual(rec.expected, {"SHEETS": 41667, "PALLET": 290})
+        self.assertEqual(rec.tolerance, {"PALLET": 1})
+
+    def test_errors(self):
+        _, r = self.post([("SHEETS", "1", ""), ("SHEETS", "2", "")])
+        self.assertContains(r, "deux fois")
+        _, r = self.post([("N2", "", "")])
+        self.assertContains(r, "obligatoire")

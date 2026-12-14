@@ -1,27 +1,13 @@
 from datetime import timedelta
 
 from django.core.exceptions import ValidationError
-from django.db.models.signals import m2m_changed, post_save, pre_delete, pre_save
+from django.db.models.signals import m2m_changed, post_delete, post_save, pre_delete, pre_save
 from django.dispatch import receiver
 
 from core.models import SystemSetting
 
-from .models import EndSpec, MachineRateProfile, MaterialRate, PSFCode, SteelSheet
-
-FAMILY = {"D": "Cutting", "V": "Varnishing", "I": "Printing"}
-PHASE = {
-    "D": {"1": "Cutting"},
-    "V": {"1": "Internal varnish, 1st coat", "2": "Internal varnish, 2nd coat", "3": "External varnish"},
-    "I": {"1": "Printing, 1st pass", "2": "Printing, 2nd pass"},
-}
-EXECUTION = {
-    "D": {"1": "Straight cut", "2": "Staggered zig-zag cut"},
-    "V": {"1": "Transparent", "2": "Gold", "3": "White coat"},
-    "I": {"1": "Printing without varnish", "2": "Printing with varnish"},
-}
-NATURE = {"1": "Tinplate", "2": "ECCS / TFS"}
-REF_TYPE = {"1": "Flan", "2": "Disc"}
-
+from . import references as refs
+from .models import EndSpec, MachineRateProfile, MaterialRate, PSFCode, ReferenceValue, SteelSheet
 
 def _n(value):
     """Decimal without trailing zeros: 0.160000 -> 0.16, 952.000000 -> 952."""
@@ -29,15 +15,17 @@ def _n(value):
 
 
 def describe_psf(instance):
-    """Human description built from the six PSF segments (also used by the code builder)."""
+    """Human description built from the six PSF segments (also used by the code builder). The wording of every
+    segment is the label of its value in the lists, so a new phase or cut code describes itself."""
     s = instance.sheet
-    return (
-        f"{FAMILY.get(instance.family, instance.family)} — "
-        f"{PHASE.get(instance.family, {}).get(instance.phase, instance.phase)} — "
-        f"{EXECUTION.get(instance.family, {}).get(instance.execution, instance.execution)} — "
-        f"{REF_TYPE.get(instance.ref_type, '')} cut {instance.cut_code} — "
-        f"{NATURE.get(instance.nature, '')} {_n(s.thickness_mm)} × {_n(s.width_mm)} × {_n(s.length_mm)} mm"
-    )[:255]
+    nature = refs.label("steel_nature", refs.nature_code(instance.nature), default="")
+    family = refs.label("psf_family", instance.family)
+    phase = refs.label("psf_phase", instance.phase, parent_code=instance.family)
+    parts = [family] + ([phase] if phase != family else []) + [
+        refs.label("psf_execution", instance.execution, parent_code=instance.family),
+        f"{refs.label('psf_ref_type', instance.ref_type)} {refs.label('psf_cut', instance.cut_code, parent_code=instance.ref_type)}",
+        f"{nature} {_n(s.thickness_mm)} × {_n(s.width_mm)} × {_n(s.length_mm)} mm"]
+    return " — ".join(parts)[:255]
 
 
 @receiver(pre_save, sender=PSFCode, dispatch_uid="catalog_psf_description")
@@ -119,3 +107,31 @@ def validate_end_coatings(sender, instance, action, reverse, pk_set, **kwargs):
                                             status=MaterialRate.Status.ACTIVE).values_list("pk", flat=True))
     if valid != set(pk_set):
         raise ValidationError("Only active rates of category coating can be selected as end varnish.")
+
+
+# ---- Value lists (catalog/references.py) --------------------------------------------------------
+@receiver(post_save, sender=ReferenceValue, dispatch_uid="catalog_refvalue_cache_save")
+@receiver(post_delete, sender=ReferenceValue, dispatch_uid="catalog_refvalue_cache_delete")
+def refresh_reference_cache(sender, **kwargs):
+    refs.clear_cache()
+
+
+@receiver(pre_delete, sender=ReferenceValue, dispatch_uid="catalog_refvalue_nodelete")
+def forbid_used_value_delete(sender, instance, **kwargs):
+    if instance.is_system:
+        raise ValidationError("Une valeur système (utilisée par le calcul) ne peut pas être supprimée.")
+    if instance.usage_count():
+        raise ValidationError("Cette valeur est utilisée : archivez-la au lieu de la supprimer.")
+
+
+@receiver(pre_save, sender=ReferenceValue, dispatch_uid="catalog_refvalue_system_guard")
+def guard_system_value(sender, instance, raw=False, **kwargs):
+    """A system value keeps its code and stays active: the calculation reads it by name."""
+    if raw or instance._state.adding:
+        return
+    old = ReferenceValue.objects.filter(pk=instance.pk).first()
+    if old and old.is_system:
+        if not instance.is_system:
+            raise ValidationError("Le caractère système d'une valeur ne se modifie pas.")
+        if old.is_active and not instance.is_active:
+            raise ValidationError("Une valeur système ne peut pas être archivée.")

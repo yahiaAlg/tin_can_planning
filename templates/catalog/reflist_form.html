@@ -1,0 +1,9 @@
+{% extends "form_page.html" %}
+{% block nav_active %}lists{% endblock %}
+{% block page_title %}{% if object.pk %}{{ list.title }} · {{ object.code }}{% else %}Nouvelle valeur — {{ list.title }}{% endif %}{% endblock %}
+{% block breadcrumb %}<div class="breadcrumb-app"><a href="{% url 'catalog:list_index' %}">Listes de valeurs</a><i class="bi bi-chevron-right" aria-hidden="true"></i><a href="{% url 'catalog:list_values' list.key %}">{{ list.title }}</a></div>{% endblock %}
+{% block page_subtitle %}{{ list.description }}{% endblock %}
+{% block cancel_url %}{% url 'catalog:list_values' list.key %}{% endblock %}
+{% block form_extra %}
+{% if form.group_options %}<datalist id="group-options">{% for g in form.group_options %}<option value="{{ g }}">{% endfor %}</datalist>{% endif %}
+{% endblock %}

@@ -107,3 +107,19 @@ An existing account is never changed. A custom domain goes in `DJANGO_ALLOWED_HO
 
 Free plan limits: the database expires 30 days after creation, the service sleeps when idle, and uploaded files (the
 company logo) are lost on redeploy. The logo is also not served with `DJANGO_DEBUG=0`.
+
+
+## Value lists, line-item builders and responsive shell (Dec 2026)
+
+- **Listes de valeurs** (`/lists/`, sidebar « Référentiels »): every select that holds data is fed by an editable list —
+  PSF families / natures / reference types / cut codes / phases / executions, steel natures and grades, end types and
+  designations, currencies, rate categories and units, machine-limit parameters. Admin and Methods may add, edit, archive
+  and delete (Purchasing also edits currencies). A value in use keeps its code and cannot be deleted (archive it);
+  system values read by the calculation are protected. Next to each select, the **+** button adds a value without leaving the
+  form and the gear opens the list in a new tab. Code: `catalog/references.py`, `catalog/reference_defaults.py`.
+- **Machine limits** are line items (parameter, plage / valeur, min, max) validated on the server; the same builder edits the
+  printed values of the calibration record. Pattern: management form + empty-form template + add / delete, as in the ERP.
+- **Order preview**: tabs Corps / Fond / Couvercle; Quinconce draws hexagonal cells with the circles inside, Droite square
+  cells; the flans show the two uncoated soldering margins (w / 2 each side, 5 + 5 mm for w = 10).
+- **Shell**: mobile-first off-canvas sidebar with a hamburger button (Esc, backdrop and link close it, focus is kept inside).
+- After pulling these changes run `python manage.py migrate` (creates `ReferenceValue` and seeds the lists).

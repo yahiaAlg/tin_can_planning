@@ -17,8 +17,8 @@
     <tbody>
     {% for c in page.object_list %}<tr>
       <td><span style="font:600 14px var(--font-mono);letter-spacing:.12em">{{ c.code }}</span></td>
-      <td><i class="bi {% if c.family == 'D' %}bi-scissors{% elif c.family == 'V' %}bi-paint-bucket{% else %}bi-printer{% endif %} me-1" aria-hidden="true"></i>{{ c.get_family_display|fr }}</td>
-      <td class="mono">{{ c.sheet.code }}</td><td>{% if c.nature == '1' %}Fer blanc{% else %}Fer chromé{% endif %}</td>
+      <td><i class="bi {% if c.family == 'D' %}bi-scissors{% elif c.family == 'V' %}bi-paint-bucket{% elif c.family == 'I' %}bi-printer{% else %}bi-upc{% endif %} me-1" aria-hidden="true"></i>{{ c.get_family_display|fr }}</td>
+      <td class="mono">{{ c.sheet.code }}</td><td>{{ c.get_nature_display|fr }}</td>
       <td>{{ c.get_ref_type_display|fr }}</td><td class="mono">{{ c.cut_code }}</td><td class="mono">{{ c.phase }}</td><td class="mono">{{ c.execution }}</td>
       <td class="secondary">{{ c.description }}</td>
     </tr>{% endfor %}

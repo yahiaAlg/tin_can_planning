@@ -2,6 +2,9 @@ from django import forms
 from django.core.exceptions import ValidationError
 from django.forms import inlineformset_factory
 
+from django.urls import reverse
+
+from catalog.forms import style_sheet_field
 from catalog.models import EndSpec, MachineRateProfile, MachineSpec, MaterialRate, SteelSheet
 
 from .models import CalibrationRecord, CanFormat, FormatConsumable, RoutingStep, SupplierConfirmation
@@ -24,10 +27,26 @@ class CanFormatForm(forms.ModelForm):
                   "calibrated_flans_per_sheet", "cans_per_pallet", "pads_per_pallet",
                   "bottom_end", "top_lid", "consumable_mode")
 
+    # The thickness is a property of the sheet: shown read-only right under the sheet select and refreshed on change.
+    sheet_thickness = forms.CharField(
+        label="Épaisseur (mm)", required=False,
+        widget=forms.TextInput(attrs={"readonly": True, "class": "computed", "data-sheet-thickness": "1"}),
+        help_text="Fixée par la feuille choisie ; elle se modifie dans Feuilles d'acier.")
+    field_order = ["code", "designation", "diameter_mm", "height_mm", "sheet", "sheet_thickness", "seam_overlap_mm",
+                   "web_mm", "calibrated_flans_per_sheet", "cans_per_pallet", "pads_per_pallet", "bottom_end",
+                   "top_lid", "consumable_mode"]
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["sheet"].queryset = SteelSheet.objects.filter(is_active=True)
+        style_sheet_field(self.fields["sheet"])
+        self.fields["sheet"].widget.attrs["data-manage-url"] = reverse("catalog:sheet_list")
         self.fields["bottom_end"].queryset = self.fields["top_lid"].queryset = EndSpec.objects.all()
+        for name in ("bottom_end", "top_lid"):
+            self.fields[name].widget.attrs["data-manage-url"] = reverse("catalog:end_list")
+        sheet = self.instance.sheet if self.instance.pk and self.instance.sheet_id else None
+        if sheet:
+            self.fields["sheet_thickness"].initial = f"{sheet.thickness_mm.normalize():f}"
 
     def clean_code(self):
         code = self.cleaned_data["code"].strip()
@@ -76,23 +95,93 @@ RoutingFormSet = inlineformset_factory(CanFormat, RoutingStep, form=RoutingStepF
 
 
 class CalibrationRecordForm(forms.ModelForm):
+    """Reference quantity of the printed Mise au Mille. The printed values and tolerances are edited as line items
+    (`CalibrationLineFormSet`): one BOM code, its printed value and an optional tolerance per line."""
+
     class Meta:
         model = CalibrationRecord
-        fields = ("reference_quantity", "expected", "tolerance")
+        fields = ("reference_quantity",)
+
+
+def bom_choices(include=()):
+    from core import ui
+    names = {**ui.BOM_NAMES_FR, **ui.BOM_ENDS_FR}
+    codes = list(names) + [c for c in include if c and c not in names]
+    return [("", "— choisir —")] + [(c, f"{c} — {names.get(c, c)}") for c in codes]
+
+
+class CalibrationLineForm(forms.Form):
+    code = forms.ChoiceField(choices=[], required=False, label="Poste de nomenclature")
+    expected = forms.DecimalField(required=False, max_digits=18, decimal_places=6, label="Valeur imprimée")
+    tolerance = forms.DecimalField(required=False, max_digits=18, decimal_places=6, min_value=0,
+                                   label="Tolérance (±)", help_text="Vide = valeur exacte")
+
+    def __init__(self, *args, current_codes=(), **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["code"].choices = bom_choices(current_codes)
+        for name in ("expected", "tolerance"):
+            self.fields[name].widget.attrs.update({"step": "any", "inputmode": "decimal"})
 
     def clean(self):
         data = super().clean()
-        for key in ("expected", "tolerance"):
-            value = data.get(key)
-            if value is not None and not isinstance(value, dict):
-                self.add_error(key, "Expected a JSON object {BOM code: value}.")
-            elif value:
-                for code, v in value.items():
-                    try:
-                        float(v)
-                    except (TypeError, ValueError):
-                        self.add_error(key, f"{code}: not a number.")
+        code, expected, tol = data.get("code"), data.get("expected"), data.get("tolerance")
+        if not code:
+            if expected is not None or tol is not None:
+                self.add_error("code", "Choisissez le poste de nomenclature de cette ligne.")
+        elif expected is None:
+            self.add_error("expected", "La valeur imprimée est obligatoire.")
         return data
+
+
+class BaseCalibrationFormSet(forms.BaseFormSet):
+    def __init__(self, *args, current_codes=(), **kwargs):
+        self.current_codes = tuple(current_codes)
+        super().__init__(*args, **kwargs)
+
+    def get_form_kwargs(self, index):
+        return {**super().get_form_kwargs(index), "current_codes": self.current_codes}
+
+    @property
+    def empty_form(self):
+        form = self.form(auto_id=self.auto_id, prefix=self.add_prefix("__prefix__"), empty_permitted=True,
+                         use_required_attribute=False, current_codes=self.current_codes)
+        self.add_fields(form, None)
+        return form
+
+    def clean(self):
+        super().clean()
+        seen = set()
+        for form in self.forms:
+            if self.can_delete and self._should_delete_form(form):
+                continue
+            code = getattr(form, "cleaned_data", {}).get("code")
+            if code and code in seen:
+                raise ValidationError(f"Le poste « {code} » est saisi deux fois.")
+            seen.add(code)
+
+    def to_dicts(self):
+        """(expected, tolerance) dicts keyed by BOM code; whole numbers stay integers."""
+        num = lambda v: int(v) if v == v.to_integral_value() else float(v)
+        expected, tolerance = {}, {}
+        for form in self.forms:
+            if self.can_delete and self._should_delete_form(form):
+                continue
+            d = getattr(form, "cleaned_data", {})
+            if d.get("code"):
+                expected[d["code"]] = num(d["expected"])
+                if d.get("tolerance") is not None:
+                    tolerance[d["code"]] = num(d["tolerance"])
+        return expected, tolerance
+
+
+CalibrationLineFormSet = forms.formset_factory(CalibrationLineForm, formset=BaseCalibrationFormSet, extra=0, can_delete=True)
+
+
+def calibration_lines(record):
+    """Initial lines from a stored record: expected values with their tolerance."""
+    tol = record.tolerance or {}
+    return [{"code": c, "expected": v, "tolerance": tol.get(c)} for c, v in (record.expected or {}).items()
+            if isinstance(v, (int, float))]
 
 
 class YieldConfirmationForm(forms.Form):

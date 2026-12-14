@@ -5,7 +5,8 @@
   var ids = ['family', 'sheet', 'nature', 'ref_type', 'cut_code', 'phase', 'execution'];
   var field = function (n) { return document.getElementById('id_' + n); };
   var cells = box.querySelectorAll('[data-cell]'), desc = document.getElementById('psf-description'), msgs = document.getElementById('psf-messages');
-  var timer;
+  var timer, descField = field('description'), descTouched = !!(descField && descField.value);
+  if (descField) descField.addEventListener('input', function () { descTouched = descField.value !== ''; });
   function show(code) {
     for (var i = 0; i < cells.length; i++) cells[i].textContent = code && code[i] ? code[i] : '·';
   }
@@ -21,13 +22,14 @@
       msgs.innerHTML = '';
       if (j.error) { message('err', 'bi-x-octagon', j.error); show(''); return; }
       show(j.code); desc.textContent = j.description;
+      if (descField && !descTouched) descField.value = j.description;
       j.errors.forEach(function (e) { message('err', 'bi-x-octagon', e); });
       if (j.exists) message('warn', 'bi-exclamation-triangle', 'Le code ' + j.code + ' existe déjà.');
     });
   }
   ids.forEach(function (n) {
     var el = field(n); if (!el) return;
-    el.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(refresh, 150); });
+    ['input', 'change'].forEach(function (ev) { el.addEventListener(ev, function () { clearTimeout(timer); timer = setTimeout(refresh, 150); }); });
     el.addEventListener('focus', function () {
       box.querySelectorAll('.psf-group').forEach(function (g) { g.classList.toggle('active', g.dataset.field.split(' ').indexOf(n) >= 0); });
     });

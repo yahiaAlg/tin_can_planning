@@ -32,16 +32,23 @@ def best_count(W, L, Dm, s, layout):
     return max(hexa, straight)
 
 
-def circle_positions(W, L, Dm, s, layout):
-    """List of (cx, cy) centres in the sheet frame (x along W, y along L)."""
+def circle_layout(W, L, Dm, s, layout):
+    """Centres of the circles and the shape of the cell around each one, in the sheet frame (x along W, y along L).
+
+    Returns (points, cell): `cell` = {"shape": "square", "pitch": Dm+s} for the straight grid, or
+    {"shape": "hexagon", "pitch": Dm+s, "circumradius": pitch/sqrt(3), "angle": 0|30} for the staggered one, where
+    `angle` 0 = pointy-top hexagons (rows along x) and 30 = flat-top (rows along y, when the sheet is transposed).
+    The hexagon is the Voronoi cell of the circle: a staggered layout that falls back to the straight grid
+    (when the straight count is higher, rule 18.1.7) is drawn with square cells."""
+    px = Dm + s
+    square = {"shape": "square", "pitch": px}
     n = best_count(W, L, Dm, s, layout)
     if n == 0:
-        return []
-    px = Dm + s
+        return [], square
     r = Dm / 2
     straight = [(r + i * px, r + j * px) for i in range(ifloor((W + s) / px)) for j in range(ifloor((L + s) / px))]
     if layout != "staggered" or len(straight) >= n:
-        return straight
+        return straight, square
     for swap, (A, B) in ((False, (W, L)), (True, (L, W))):
         if hex_count(A, B, Dm, s) == n:
             py = SQRT3 / 2 * px
@@ -51,8 +58,13 @@ def circle_positions(W, L, Dm, s, layout):
                 for col in range(max(ifloor((A - Dm - (px / 2 if row % 2 else 0)) / px) + 1, 0)):
                     a, b = off + col * px, r + row * py
                     pts.append((b, a) if swap else (a, b))
-            return pts
-    return straight
+            return pts, {"shape": "hexagon", "pitch": px, "circumradius": px / SQRT3, "angle": 30 if swap else 0}
+    return straight, square
+
+
+def circle_positions(W, L, Dm, s, layout):
+    """List of (cx, cy) centres in the sheet frame (x along W, y along L)."""
+    return circle_layout(W, L, Dm, s, layout)[0]
 
 
 def circle_split(N, Dm, s, layout, sheet_area):

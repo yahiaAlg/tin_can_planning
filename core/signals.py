@@ -12,7 +12,7 @@ AUDITED_MODELS = [
     "core.CompanyInformation", "core.SystemSetting",
     "accounts.UserProfile",
     "catalog.SteelSheet", "catalog.EndSpec", "catalog.MaterialRate", "catalog.PSFCode", "catalog.MachineSpec",
-    "catalog.MachineRateProfile",
+    "catalog.MachineRateProfile", "catalog.ReferenceValue",
     "formats.CanFormat", "formats.FormatConsumable", "formats.CalibrationRecord",
     "formats.RoutingStep", "formats.SupplierConfirmation",
     "planning.PrintSpec", "planning.ProductionOrder", "planning.OrderApproval",

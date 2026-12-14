@@ -53,3 +53,80 @@ Remaining: D5 presenters / printing / reports / ui labels ; E templates + JS ; F
 - [x] WhiteNoise, gunicorn, DATABASE_URL, proxy / host / CSRF settings ; render.yaml ; build.sh
 - [x] admin account created by seed_initial_data (--if-empty keeps edited reference data on redeploy)
 - [ ] company logo: needs persistent media storage and serving in production
+
+---------------------------------------------------------------------------------------------------------
+## I. UX / referential fixes (Dec 2026 review) — detailed plan, implemented in this order
+
+### I1. Value lists (referentials) that feed every business select  — "full CRUD for every select"
+Decision: only enumerations that are *data* become admin-editable. Enumerations that carry engine / permission
+semantics (machine role, rounding mode, supply form, stroke mode, order and format statuses, user roles...) stay
+fixed in code and are shown as "system values" on the lists index (they cannot be extended without engine work).
+- [x] I1.1 `catalog.ReferenceValue` (list_key, code, label FR/EN, parent FK, group, extra, sort_order, is_system, is_active)
+      + constraints + migration `0002` (schema) and `0003` (data: PSF workbook values, natures, grades, end designations,
+      currencies, rate categories/units, machine-limit parameters).
+- [x] I1.2 `catalog/references.py`: registry of the lists (key, title, parent list, code rule, who may edit, usage check),
+      helpers `choices(key)`, `label(key, code)`, request-scoped label cache, `ref_label` template filter.
+- [x] I1.3 New capability `manage_lists` (admin + methods engineer); currency list also editable by purchasing.
+- [x] I1.4 Generic views + urls + templates: index of lists, list view (filter, archived toggle), create, edit, archive/restore,
+      delete (only when unused), `api/lists/<key>/` quick-add (JSON) ; sidebar entry "Listes de valeurs" ; audit + i18n.
+- [x] I1.5 Guard rails: code immutable once used, system rows cannot be deleted/archived, unique code per (list, parent),
+      format of the code per list (1 letter, 1 digit, 2 digits...), in-use counts shown, archived values hidden from selects
+      but still displayed on existing records.
+- [x] I1.6 `ReferenceSelect` widget (option `data-parent`, `<optgroup>` by group, `data-ref-list`) + `static/js/ref_select.js`:
+      dependent filtering (phase/execution by family, cut code by reference type) and the "+" quick-add modal
+      (shown only to roles that may edit the list) so a new option appears in the select immediately.
+- [x] I1.7 Wire the lists into the existing models/forms:
+      PSFCode (family, nature, ref_type, cut_code, phase, execution), SteelSheet (nature, grade), EndSpec (end_type,
+      designation), MaterialRate (category, rate_unit, currency), RatePriceForm currency, PSF filter form.
+      Remove the hard-coded PSF_RULES / PSF_CUT_RANGES (validation reads the lists), keep `get_X_display()` helpers.
+
+### I2. PSF code builder: every segment is a select
+- [x] I2.1 Famille, Nature, Type de référence, Code de coupe, Phase, Exécution = `<select>` fed by the lists
+      (Code de coupe grouped Flan / DRD / END / EOE; Phase and Exécution depend on the Famille; Code de coupe on the Type de référence).
+- [x] I2.2 Nature follows the chosen sheet (Dimension) automatically.
+- [x] I2.3 Description is generated live from the six labels (editable override, left empty = generated server side).
+- [x] I2.4 `/api/psf/` and `describe_psf` read labels from the lists; filter form on the list page uses the lists too.
+
+### I3. Format form: thickness
+- [x] I3.1 Read-only "Épaisseur (mm)" next to the sheet select + sheet summary line (W × L, nature, grade, mass), updated on change.
+- [x] I3.2 Thickness column on the format list and in the format detail header; sheet option label shows `t × W × L` with units.
+- [x] I3.3 "Gérer" links next to the FK selects (sheet, bottom end, lid) toward their own list/edit pages.
+
+### I4. Machine limits: dynamic line items instead of a JSON text box
+- [x] I4.1 `machine_limit` list = the parameters (key, French label, unit, default kind range / value).
+- [x] I4.2 Django formset (`MachineLimitFormSet`) — parameter select, kind (plage / valeur), min, max / value, delete — built on the
+      factory ERP formulation pattern (management form, empty-form template, add button, re-indexing, delete toggle).
+- [x] I4.3 Server builds and validates the `limits` dict (min ≤ max, numbers, no duplicate parameter); legacy keys are kept and shown.
+- [x] I4.4 Live read-only JSON preview under the table ; machine form page explains each machine's expected parameters.
+- [x] I4.5 (stretch) same builder for the calibration record `expected` / `tolerance` JSON boxes.
+
+### I5. Order form preview: layouts
+- [x] I5.1 Engine: `circle_layout()` returns the real orientation and cell shape; end geometry carries `cell` (hexagon / square, pitch, angle).
+- [x] I5.2 Engine: body geometry carries the uncoated soldering margins — w/2 on each side of the flan (default w = 10 mm → 5 + 5).
+- [x] I5.3 `nesting_view.js`: draw hexagonal cells (hatched geometric loss) with the circles inside for **Quinconce**, square cells for
+      **Droite**; draw the two uncoated margins on every flan; legend; tabs Corps / Fond / Couvercle.
+- [x] I5.4 Order form: switching the layout toggle selects the matching tab (Quinconce → Fond hexagons, Droite → Corps margins);
+      same drawing on the end layout panel (`layout_panel.js`) and on the order detail page.
+- [x] I5.5 Tests on the geometry payload (hex orientation, margins, straight fallback).
+
+### I6. Mobile-first shell
+- [x] I6.1 Sidebar becomes an off-canvas drawer below 992 px + hamburger button in the top bar, backdrop, ESC / link / backdrop close,
+      focus handling, `aria-expanded`, scroll lock ; sticky sidebar from 992 px.
+- [x] I6.2 Top bar: truncating department name, compact language switch, user chip reduced to the icon on phones, no horizontal overflow.
+- [x] I6.3 Responsive pass: form grids `minmax(min(260px,100%),1fr)`, page padding, KPI grid, tables in scroll wrappers,
+      sticky previews become static on small screens, toast width.
+
+### I7. Tests, docs, packaging
+- [x] I7.1 Tests: lists CRUD + permissions + protection, PSF selects + dependent validation, format thickness, machine formset,
+      geometry payload, hamburger markup. Existing tests adapted. Full suite green.
+- [x] I7.2 README + TODO ticked, `makemigrations --check`, zip re-packaged.
+
+### Notes on the implementation (Dec 2026)
+- Description of a PSF code stays a text input: it is *composed* from the six labels, so it is pre-filled live and can be
+  overridden; left empty the server generates it.
+- Fixed enumerations (machine role, rounding mode, supply form, layout, statuses, user roles) are listed read-only on
+  « Listes de valeurs » because the engine / permissions branch on them.
+- The nesting preview showed identical drawings for Droite and Quinconce because the layout only affects the *ends* while the
+  preview drew the body only; it now has Corps / Fond / Couvercle tabs, the layout toggle selects the matching tab.
+- Positions that fit on the end sheet but are not used by the calibrated count are sent as `spare` and drawn faded.
+- Value lists are seeded by migration `catalog.0003` and by `seed_initial_data` (idempotent, edits are kept).

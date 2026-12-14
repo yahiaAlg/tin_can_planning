@@ -2,7 +2,7 @@
 from decimal import Decimal as D
 
 from .geometry import PI, area_to_kg, sheet_mass
-from .nesting import best_count, circle_positions
+from .nesting import best_count, circle_layout
 
 
 def joint_compound_kg(Q, bottom_g, top_g):
@@ -48,12 +48,12 @@ def layout_comparison(end, web, rho, with_geometry=False):
     }
     if with_geometry and n_s and n_h:
         r = end.blank / 2
-        sp = circle_positions(sh.W, sh.L, end.blank, web, "straight")
-        hp = circle_positions(sh.W, sh.L, end.blank, web, "staggered")
+        sp, cell_s = circle_layout(sh.W, sh.L, end.blank, web, "straight")
+        hp, cell_h = circle_layout(sh.W, sh.L, end.blank, web, "staggered")
         plain = lambda pts: [{"cx": x, "cy": y, "diff": False} for x, y in pts]
         out["geometry"] = {
             "sheet": {"W": sh.W, "L": sh.L}, "r": r,
             "straight": _with_diff(sp, hp, r) if len(sp) > len(hp) else plain(sp),
             "hex": _with_diff(hp, sp, r) if len(hp) > len(sp) else plain(hp),
-            "bbox_straight": _bbox(sp, r), "bbox_hex": _bbox(hp, r)}
+            "bbox_straight": _bbox(sp, r), "bbox_hex": _bbox(hp, r), "cell_straight": cell_s, "cell_hex": cell_h}
     return out

@@ -44,6 +44,7 @@
   }
   function render(data) {
     show('body'); draw(data);
+    out('thickness').textContent = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 3 }).format(Number(data.sheet.t));
     out('flan').textContent = fmt(data.flan_width_mm, 1) + ' × ' + fmt(data.flan_height_mm, 1);
     out('n_geo').textContent = fmt(data.n_geo, 0);
     out('layout').textContent = data.cols + ' × ' + data.rows;
@@ -75,6 +76,22 @@
       })
       .catch(function () { if (mine === seq) { $('pv-error-text').textContent = 'Le serveur ne répond pas.'; show('error'); } });
   }
+  /* sheet summary: thickness field + one line under it (values come from the option's data-* attributes) */
+  function sheetInfo() {
+    var sel = $('id_sheet'), t = $('id_sheet_thickness'); if (!sel || !t) return;
+    var o = sel.options[sel.selectedIndex], line = $('sheet-summary');
+    if (!line) {
+      line = document.createElement('div'); line.id = 'sheet-summary'; line.className = 'help-text';
+      t.parentNode.appendChild(line);
+    }
+    if (!o || !o.value || !o.dataset.thickness) { t.value = ''; line.textContent = ''; return; }
+    var n = function (v) { return fmt(v, v.indexOf('.') >= 0 ? v.split('.')[1].length : 0); };
+    t.value = n(o.dataset.thickness);
+    line.textContent = o.dataset.nature && o.dataset.natureLabel ? o.dataset.natureLabel + (o.dataset.grade ? ' · ' + o.dataset.grade : '') + ' · ' +
+      n(o.dataset.width) + ' × ' + n(o.dataset.length) + ' mm · ' + fmt(o.dataset.mass, 3) + ' kg' : '';
+  }
+  var sheetSel = $('id_sheet'); if (sheetSel) sheetSel.addEventListener('change', sheetInfo);
+  sheetInfo();
   form.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(refresh, 300); });
   refresh();
 })();

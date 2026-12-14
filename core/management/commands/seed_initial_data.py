@@ -7,7 +7,9 @@ from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from catalog.models import EndSpec, MachineRateProfile, MachineSpec, MaterialRate, PSFCode, SteelSheet
+from catalog.models import (EndSpec, MachineRateProfile, MachineSpec, MaterialRate, PSFCode, ReferenceValue,
+                            SteelSheet)
+from catalog.reference_defaults import seed as seed_reference_values
 from core import seed_data as sd
 from core.models import CompanyInformation, SystemSetting
 from formats import utils as format_utils
@@ -24,6 +26,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        seed_reference_values(ReferenceValue)       # value lists: only missing rows are added, edits are kept
         if options["if_empty"] and SteelSheet.objects.exists():
             self.stdout.write("Reference data already present: left untouched.")
         else:

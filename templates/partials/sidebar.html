@@ -1,9 +1,12 @@
 {% load static %}
-<nav class="sidebar" aria-label="Navigation principale">
-  <a class="brand" href="{% url 'core:dashboard' %}" style="text-decoration:none">
-    <span class="brand-mark"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
-    <span><span class="brand-name d-block">{{ app_name }}</span><span class="brand-sub">{% if company %}{{ company.name }}{% else %}Boîtes métalliques{% endif %}</span></span>
-  </a>
+<nav class="sidebar" id="sidebar" aria-label="Navigation principale">
+  <div class="brand">
+    <a class="brand-link" href="{% url 'core:dashboard' %}">
+      <span class="brand-mark"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
+      <span><span class="brand-name d-block">{{ app_name }}</span><span class="brand-sub">{% if company %}{{ company.name }}{% else %}Boîtes métalliques{% endif %}</span></span>
+    </a>
+    <button type="button" class="btn-app btn-icon nav-close" id="nav-close" aria-label="{% if language == 'en' %}Close the menu{% else %}Fermer le menu{% endif %}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+  </div>
   <div class="nav-section">Pilotage</div>
   <a class="nav-link-app" data-nav-key="dashboard" href="{% url 'core:dashboard' %}"><i class="bi bi-speedometer2"></i>Tableau de bord</a>
   <a class="nav-link-app" data-nav-key="orders" href="{% url 'planning:order_list' %}"><i class="bi bi-clipboard-check"></i>Ordres de fabrication</a>
@@ -19,6 +22,7 @@
   <a class="nav-link-app" data-nav-key="psf" href="{% url 'catalog:psf_list' %}"><i class="bi bi-upc-scan"></i>Codes PSF</a>
   <a class="nav-link-app" data-nav-key="printspecs" href="{% url 'planning:printspec_list' %}"><i class="bi bi-printer"></i>Spécifications d'impression</a>
   <a class="nav-link-app" data-nav-key="machines" href="{% url 'catalog:machine_list' %}"><i class="bi bi-gear-wide-connected"></i>Machines</a>
+  <a class="nav-link-app" data-nav-key="lists" href="{% url 'catalog:list_index' %}"><i class="bi bi-list-check"></i>Listes de valeurs</a>
 
   <div class="nav-section">Analyse</div>
   <a class="nav-link-app" data-nav-key="calibration" href="{% url 'formats:calibration_report' %}"><i class="bi bi-rulers"></i>Étalonnage</a>

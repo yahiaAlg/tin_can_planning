@@ -55,9 +55,12 @@ def _end_loss(part, end, Q_end, layout, web, rho, warnings):
     loss = LossOut(part, area, split["circle"], D(0), split["skeleton"], split["margin"], D(0),
                    kg(split["circle"]), D(0), kg(split["skeleton"]), kg(split["margin"]), D(0),
                    N, n_geo, end.pieces_cal, flag)
-    pts = nesting.circle_positions(sh.W, sh.L, end.blank, web, layout)
-    geom = {"sheet": {"W": sh.W, "L": sh.L, "t": sh.t}, "layout": f"circles_{layout}",
+    pts, cell = nesting.circle_layout(sh.W, sh.L, end.blank, web, layout)
+    geom = {"sheet": {"W": sh.W, "L": sh.L, "t": sh.t}, "layout": f"circles_{layout}", "cell": cell,
+            "reference": end.reference, "diameter": end.blank,
             "pieces": [{"id": i + 1, "cx": x, "cy": y, "r": end.blank / 2} for i, (x, y) in enumerate(pts[:N])],
+            # positions that fit on the sheet but are not used because the calibrated count is lower (drawn faded)
+            "spare": [{"cx": x, "cy": y, "r": end.blank / 2} for x, y in pts[N:]],
             "loss": {"skeleton_pct": split["skeleton"] / area * 100, "margin_pct": split["margin"] / area * 100}}
     return loss, geom
 
@@ -252,6 +255,9 @@ def plan_order(fmt, quantity, tolerance_pct, layout, rounding_mode, print_spec, 
     losses = [body]
     pieces = nesting.flan_positions(sh, lay, wf, hf, fmt.web, N)
     unprinted = ps and w_ex > 0 and any(ps.exclusion.values())
+    # Soldering stripe (FS §8.3, fig. 2): the seam overlap w is left uncoated, half on each of the two edges of the
+    # flan that meet at the weld (5 mm + 5 mm for the default w = 10 mm).
+    seam_margin = {"total": fmt.w, "each": fmt.w / 2, "sides": 2}
     for p in pieces:
         p["overlap"] = {"w": fmt.w}
         if unprinted:
@@ -260,6 +266,7 @@ def plan_order(fmt, quantity, tolerance_pct, layout, rounding_mode, print_spec, 
     bands = nesting.band_layout(sh, lay, pieces)
     geometry = {"body": {
         "sheet": {"W": sh.W, "L": sh.L, "t": sh.t}, "layout": "flan_grid", "pieces": pieces, "bands": bands["bands"], "slits": bands["slits"],
+        "seam_margin": seam_margin, "flan": {"w": wf, "h": hf},
         "strokes": bands["strokes"],
         "loss": {"net_pct": areas["net"] / areas["sheet"] * 100, "seam_pct": areas["seam"] / areas["sheet"] * 100,
                  "trim_pct": areas["trim"] / areas["sheet"] * 100,

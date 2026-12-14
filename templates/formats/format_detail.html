@@ -30,6 +30,7 @@
       <div><dt>Diamètre</dt><dd>{{ format.diameter_mm|dn }} mm</dd></div>
       <div><dt>Hauteur</dt><dd>{{ format.height_mm|dn }} mm</dd></div>
       <div><dt>Feuille</dt><dd class="mono">{{ format.sheet.code }} · {{ format.sheet.width_mm|dn }} × {{ format.sheet.length_mm|dn }} mm</dd></div>
+      <div><dt>Épaisseur</dt><dd>{{ format.sheet.thickness_mm|dn }} mm · {{ format.sheet.get_nature_display|fr }}{% if format.sheet.grade %} · {{ format.sheet.grade }}{% endif %}</dd></div>
       <div><dt>Recouvrement de soudure w</dt><dd>{{ format.seam_overlap_mm|dn }} mm</dd></div>
       <div><dt>Pont s</dt><dd>{{ format.web_mm|dn }} mm</dd></div>
       <div><dt>Approvisionnement par défaut</dt><dd>{{ format.sheet.get_default_supply_display|fr }}</dd></div>

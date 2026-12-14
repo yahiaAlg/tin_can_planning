@@ -63,7 +63,8 @@ def da_format(value, currency="DZD"):
     d = _to_decimal(value)
     if d is None:
         return DASH
-    symbol = {"DZD": "DA", "EUR": "€", "USD": "$"}.get(currency or "DZD", currency)
+    from catalog import references as refs
+    symbol = refs.extra("currency", currency or "DZD") or {"DZD": "DA", "EUR": "€", "USD": "$"}.get(currency or "DZD", currency)
     return f"{_fmt(d, 2)}{NARROW_NBSP}{symbol}"
 
 
@@ -165,7 +166,18 @@ def dn(value):
 
 @register.filter
 def limit_label(key):
-    return ui.LIMIT_LABELS_FR.get(key, key)
+    from catalog import references as refs
+    name = refs.label("machine_limit", key, default="")
+    if not name:
+        return ui.LIMIT_LABELS_FR.get(key, key)
+    unit = refs.extra("machine_limit", key)
+    return f"{name} ({unit})" if unit else name
+
+
+@register.filter
+def limit_unit(key):
+    from catalog import references as refs
+    return refs.extra("machine_limit", key)
 
 
 @register.filter
