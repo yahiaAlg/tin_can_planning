@@ -1,12 +1,16 @@
-from django.contrib import admin, messages
+from django.contrib import admin
+from import_export.admin import ImportExportModelAdmin, messages
 
 from core.admin_utils import ValidationSafeAdmin
 
-from .models import EndSpec, MachineRateProfile, MachineSpec, MaterialRate, PSFCode, SteelSheet
+from .models import EndSpec, ReferenceValue, MachineRateProfile, MachineSpec, MaterialRate, PSFCode, SteelSheet
+from .resources import (ReferenceValueResource, EndSpecResource, MachineRateProfileResource, MachineSpecResource,
+                        MaterialRateResource, PSFCodeResource, SteelSheetResource)
 
 
 @admin.register(SteelSheet)
-class SteelSheetAdmin(ValidationSafeAdmin, admin.ModelAdmin):
+class SteelSheetAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [SteelSheetResource]
     list_display = ("code", "nature", "grade", "thickness_mm", "width_mm", "length_mm", "mass_kg", "default_supply",
                     "coil_trim_mm", "coil_scrap_pct", "is_active")
     list_filter = ("nature", "default_supply", "is_active")
@@ -22,7 +26,8 @@ class SteelSheetAdmin(ValidationSafeAdmin, admin.ModelAdmin):
 
 
 @admin.register(EndSpec)
-class EndSpecAdmin(admin.ModelAdmin):
+class EndSpecAdmin(ImportExportModelAdmin):
+    resource_classes = [EndSpecResource]
     list_display = ("reference", "end_type", "diameter_mm", "designation", "sheet", "pieces_per_sheet_cal",
                     "layout", "joint_compound_g_per_pc", "source")
     list_filter = ("end_type", "layout", "source")
@@ -31,7 +36,8 @@ class EndSpecAdmin(admin.ModelAdmin):
 
 
 @admin.register(MaterialRate)
-class MaterialRateAdmin(ValidationSafeAdmin, admin.ModelAdmin):
+class MaterialRateAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [MaterialRateResource]
     list_display = ("code", "category", "designation", "rate_value", "rate_unit", "unit_price", "currency",
                     "effective_from", "effective_to", "status")
     list_filter = ("category", "status", "currency")
@@ -40,7 +46,8 @@ class MaterialRateAdmin(ValidationSafeAdmin, admin.ModelAdmin):
 
 
 @admin.register(PSFCode)
-class PSFCodeAdmin(ValidationSafeAdmin, admin.ModelAdmin):
+class PSFCodeAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [PSFCodeResource]
     list_display = ("code", "family", "sheet", "nature", "ref_type", "cut_code", "phase", "execution", "description")
     list_filter = ("family", "nature", "ref_type")
     search_fields = ("code", "description")
@@ -48,12 +55,22 @@ class PSFCodeAdmin(ValidationSafeAdmin, admin.ModelAdmin):
 
 
 @admin.register(MachineSpec)
-class MachineSpecAdmin(admin.ModelAdmin):
+class MachineSpecAdmin(ImportExportModelAdmin):
+    resource_classes = [MachineSpecResource]
     list_display = ("code", "name", "vendor", "role", "source_document", "source_date")
 
 
 @admin.register(MachineRateProfile)
-class MachineRateProfileAdmin(ValidationSafeAdmin, admin.ModelAdmin):
+class MachineRateProfileAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [MachineRateProfileResource]
     list_display = ("machine", "label", "max_sheets_per_hour", "strokes_per_min", "strokes_per_sheet_mode",
                     "strokes_per_sheet", "line_speed_m_min", "source", "is_default", "is_active")
     list_filter = ("machine", "source", "is_active")
+
+
+@admin.register(ReferenceValue)
+class ReferenceValueAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [ReferenceValueResource]
+    list_display = ("list_key", "code", "label", "label_en", "parent", "group", "sort_order", "is_system", "is_active")
+    list_filter = ("list_key", "is_system", "is_active")
+    search_fields = ("code", "label", "label_en")

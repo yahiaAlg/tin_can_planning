@@ -1,8 +1,10 @@
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.admin import UserAdmin
+from import_export.admin import ImportExportModelAdmin
 
 from .models import UserProfile
+from .resources import UserProfileResource
 
 User = get_user_model()
 
@@ -27,3 +29,11 @@ class ProfileUserAdmin(UserAdmin):
 
 admin.site.unregister(User)
 admin.site.register(User, ProfileUserAdmin)
+
+
+@admin.register(UserProfile)
+class UserProfileAdmin(ImportExportModelAdmin):
+    resource_classes = [UserProfileResource]
+    list_display = ("user", "role", "is_active")
+    list_filter = ("role", "is_active")
+    search_fields = ("user__username",)

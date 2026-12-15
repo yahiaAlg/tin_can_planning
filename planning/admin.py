@@ -1,8 +1,11 @@
 from django.contrib import admin
+from import_export.admin import ImportExportModelAdmin
 
 from core.admin_utils import ReadOnlyInline, ValidationSafeAdmin
 
 from .models import BOMLine, LineCheck, LossBreakdown, OrderApproval, PrintSpec, ProductionOrder
+from .resources import (BOMLineResource, LineCheckResource, LossBreakdownResource, OrderApprovalResource, PrintSpecResource, ProductionOrderExportResource,
+                        ProductionOrderResource)
 
 
 class BOMLineInline(ReadOnlyInline, admin.TabularInline):
@@ -30,13 +33,15 @@ class ApprovalInline(admin.TabularInline):
 
 
 @admin.register(PrintSpec)
-class PrintSpecAdmin(admin.ModelAdmin):
+class PrintSpecAdmin(ImportExportModelAdmin):
+    resource_classes = [PrintSpecResource]
     list_display = ("reference", "customer", "artwork_ref", "ink_count", "has_overprint")
     search_fields = ("reference", "customer", "artwork_ref")
 
 
 @admin.register(ProductionOrder)
-class ProductionOrderAdmin(ValidationSafeAdmin, admin.ModelAdmin):
+class ProductionOrderAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [ProductionOrderResource, ProductionOrderExportResource]
     list_display = ("reference", "can_format", "format_version", "quantity", "scrap_tolerance_pct",
                     "rounding_mode", "status", "created_by", "created_at")
     list_filter = ("status", "rounding_mode", "nesting_layout")
@@ -51,6 +56,28 @@ class ProductionOrderAdmin(ValidationSafeAdmin, admin.ModelAdmin):
 
 
 @admin.register(OrderApproval)
-class OrderApprovalAdmin(ValidationSafeAdmin, admin.ModelAdmin):
+class OrderApprovalAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [OrderApprovalResource]
     list_display = ("production_order", "requested_by", "approved_by", "decision", "decided_at")
     list_filter = ("decision",)
+
+
+@admin.register(BOMLine)
+class BOMLineAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [BOMLineResource]
+    list_display = ("production_order", "line_no", "code", "designation", "total_qty", "unit")
+    search_fields = ("code", "production_order__reference")
+
+
+@admin.register(LossBreakdown)
+class LossBreakdownAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [LossBreakdownResource]
+    list_display = ("production_order", "part", "pieces_per_sheet", "n_geo", "n_cal", "calibration_flag")
+    list_filter = ("part", "calibration_flag")
+
+
+@admin.register(LineCheck)
+class LineCheckAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [LineCheckResource]
+    list_display = ("production_order", "machine", "check_code", "result", "hours")
+    list_filter = ("check_code", "result")

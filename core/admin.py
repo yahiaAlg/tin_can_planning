@@ -1,10 +1,14 @@
 from django.contrib import admin
+from import_export.admin import ExportMixin, ImportExportModelAdmin
 
 from .models import AuditLog, CompanyInformation, DocumentSequence, SystemSetting
+from .resources import (AuditLogResource, CompanyInformationResource, DocumentSequenceResource,
+                        SystemSettingResource)
 
 
 @admin.register(CompanyInformation)
-class CompanyInformationAdmin(admin.ModelAdmin):
+class CompanyInformationAdmin(ImportExportModelAdmin):
+    resource_classes = [CompanyInformationResource]
     fieldsets = (
         ("Identity", {"fields": ("name", "legal_form", "activity", "department_name", "logo")}),
         ("Address and contact", {"fields": ("address", "postal_code", "city", "state_region", "country",
@@ -22,13 +26,15 @@ class CompanyInformationAdmin(admin.ModelAdmin):
 
 
 @admin.register(SystemSetting)
-class SystemSettingAdmin(admin.ModelAdmin):
+class SystemSettingAdmin(ImportExportModelAdmin):
+    resource_classes = [SystemSettingResource]
     list_display = ("key", "value", "description", "updated_at")
     search_fields = ("key",)
 
 
 @admin.register(DocumentSequence)
-class DocumentSequenceAdmin(admin.ModelAdmin):
+class DocumentSequenceAdmin(ExportMixin, admin.ModelAdmin):
+    resource_classes = [DocumentSequenceResource]
     list_display = ("prefix", "year", "last_number")
     readonly_fields = ("prefix", "year", "last_number")
 
@@ -40,7 +46,8 @@ class DocumentSequenceAdmin(admin.ModelAdmin):
 
 
 @admin.register(AuditLog)
-class AuditLogAdmin(admin.ModelAdmin):
+class AuditLogAdmin(ExportMixin, admin.ModelAdmin):
+    resource_classes = [AuditLogResource]
     """Read-only: audit rows are never edited or deleted (rule 13.5.2)."""
     list_display = ("timestamp", "user", "action_type", "module", "entity_type", "entity_reference")
     list_filter = ("action_type", "module", "entity_type")

@@ -1,9 +1,12 @@
 from django.contrib import admin
+from import_export.admin import ImportExportModelAdmin
 
 from core.admin_utils import ValidationSafeAdmin
 
 from . import utils
 from .models import (CalibrationRecord, CanFormat, FormatConsumable, RoutingStep, SupplierConfirmation)
+from .resources import (CalibrationRecordResource, CanFormatResource, FormatConsumableResource,
+                        RoutingStepResource, SupplierConfirmationResource)
 
 
 class ConsumableInline(admin.TabularInline):
@@ -29,7 +32,8 @@ class CalibrationInline(admin.StackedInline):
 
 
 @admin.register(CanFormat)
-class CanFormatAdmin(ValidationSafeAdmin, admin.ModelAdmin):
+class CanFormatAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [CanFormatResource]
     list_display = ("code", "version", "diameter_mm", "height_mm", "sheet", "status", "created_at")
     list_filter = ("status", "consumable_mode")
     search_fields = ("code", "designation")
@@ -80,7 +84,31 @@ class CanFormatAdmin(ValidationSafeAdmin, admin.ModelAdmin):
 
 
 @admin.register(CalibrationRecord)
-class CalibrationRecordAdmin(admin.ModelAdmin):
+class CalibrationRecordAdmin(ImportExportModelAdmin):
+    resource_classes = [CalibrationRecordResource]
     list_display = ("can_format", "reference_quantity", "result", "last_run_at")
     list_filter = ("result",)
     readonly_fields = ("differences", "last_run_at", "result")
+
+
+@admin.register(FormatConsumable)
+class FormatConsumableAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [FormatConsumableResource]
+    list_display = ("can_format", "material", "rate_per_can", "source")
+    list_filter = ("source",)
+    search_fields = ("can_format__code", "material__code")
+
+
+@admin.register(RoutingStep)
+class RoutingStepAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [RoutingStepResource]
+    list_display = ("can_format", "seq", "stage", "machine", "rate_profile")
+    list_filter = ("stage",)
+    search_fields = ("can_format__code",)
+
+
+@admin.register(SupplierConfirmation)
+class SupplierConfirmationAdmin(ValidationSafeAdmin, ImportExportModelAdmin):
+    resource_classes = [SupplierConfirmationResource]
+    list_display = ("can_format", "machine", "reference", "confirmed_on", "recorded_by")
+    search_fields = ("can_format__code", "reference")
