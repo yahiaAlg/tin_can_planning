@@ -4,7 +4,8 @@ from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 from django import template
 from django.utils.formats import number_format
-from django.utils.html import format_html
+from django.utils.html import format_html, format_html_join
+from django.utils.translation import gettext
 from django.utils.safestring import mark_safe
 
 from core import ui
@@ -151,6 +152,66 @@ def qs(context, **kwargs):
         else:
             params[key] = value
     return mark_safe("?" + params.urlencode()) if params else "?"
+
+
+def _hidden(items):
+    return format_html_join("", '<input type="hidden" name="{}" value="{}">', items)
+
+
+@register.simple_tag(takes_context=True)
+def colfilter_form(context):
+    """The one GET form the column filter inputs belong to (`form="colfilter"`), plus a reset link while a column
+    filter is active. It carries the other parameters (search bar, sort) along and drops the page."""
+    get = context["request"].GET
+    keep = [(k, v) for k in get for v in get.getlist(k) if not k.startswith("f_") and k != "page"]
+    active = any(k.startswith("f_") and get[k].strip() for k in get)
+    reset = ""
+    if active:
+        params = get.copy()
+        for k in [k for k in params if k.startswith("f_") or k == "page"]:
+            del params[k]
+        reset = format_html('<div class="colfilter-active"><i class="bi bi-funnel-fill" aria-hidden="true"></i>{}'
+                            ' <a href="?{}">{}</a></div>', gettext("Filtres de colonnes actifs."),
+                            params.urlencode(), gettext("Effacer les filtres de colonnes"))
+    return format_html('<form id="colfilter" method="get">{}<button type="submit" class="visually-hidden" '
+                       'tabindex="-1">{}</button></form>{}', _hidden(keep), gettext("Filtrer"), reset)
+
+
+@register.simple_tag(takes_context=True)
+def hidden_params(context, *exclude):
+    """Every current query parameter as a hidden input, except the named ones (forms that replace them)."""
+    get = context["request"].GET
+    return _hidden([(k, v) for k in get if k not in exclude for v in get.getlist(k)])
+
+
+@register.simple_tag(takes_context=True)
+def keep_table_params(context):
+    """Hidden inputs for the page's own filter bar, so searching keeps the sort and the column filters."""
+    get = context["request"].GET
+    return _hidden([(k, get[k]) for k in get if k in ("sort", "per_page") or k.startswith("f_")])
+
+
+@register.simple_tag(takes_context=True)
+def filter_th(context, key, label=""):
+    """Header cell with the 'contains' filter input of one column; Enter applies it."""
+    value = context["request"].GET.get("f_" + key, "")
+    return format_html('<th class="filter-cell"><input type="search" name="f_{}" value="{}" form="colfilter" '
+                       'class="col-filter" placeholder="…" maxlength="100" autocomplete="off" aria-label="{}"></th>',
+                       key, value, label)
+
+
+@register.simple_tag(takes_context=True)
+def sort_th(context, key, label, css=""):
+    """Sortable column header: first click ascending, then it toggles; filters are kept, the page resets."""
+    current = context["request"].GET.get("sort", "")
+    active = current.lstrip("-") == key
+    desc = active and current.startswith("-")
+    href = qs(context, sort=("-" + key) if active and not desc else key, page=None)
+    icon = ("bi-caret-down-fill" if desc else "bi-caret-up-fill") if active else "bi-arrow-down-up"
+    return format_html(
+        '<th class="sortable{}{}" aria-sort="{}"><a href="{}">{}<i class="bi {} sort-ico" aria-hidden="true"></i></a></th>',
+        " " + css if css else "", " sorted" if active else "",
+        ("descending" if desc else "ascending") if active else "none", href, label, icon)
 
 
 @register.filter

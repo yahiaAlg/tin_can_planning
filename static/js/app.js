@@ -15,6 +15,12 @@
   });
 })();
 
+/* Rows-per-page selector: submit as soon as a size is chosen. */
+document.addEventListener('change', function (e) {
+  var s = e.target.closest && e.target.closest('select[data-autosubmit]');
+  if (s && s.form) s.form.submit();
+});
+
 /* Off-canvas menu below 992 px: hamburger button, backdrop, Esc / backdrop / link close, focus kept inside while open. */
 (function () {
   var toggle = document.getElementById('nav-toggle'), sidebar = document.getElementById('sidebar');

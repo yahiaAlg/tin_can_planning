@@ -14,8 +14,28 @@ from planning.engine import CalculationError
 from planning.engine.serialize import jsonable
 
 
+PAGE_SIZES = (10, 25, 50, 100)          # choices of the rows-per-page selector
+
+
+def page_size(request, default=25):
+    """`?per_page=` when it is one of the offered sizes, else the page's default."""
+    try:
+        size = int(request.GET.get("per_page", ""))
+    except ValueError:
+        return default
+    return size if size in PAGE_SIZES else default
+
+
 def paginate(request, queryset, per_page=25):
-    return Paginator(queryset, per_page).get_page(request.GET.get("page"))
+    """One page of `queryset` (`?page=`, `?per_page=`). The page also carries what the pagination bar draws:
+    `sizes` (selector choices) and `elided` (page numbers with gaps, e.g. 1 … 4 5 [6] 7 8 … 20)."""
+    if hasattr(queryset, "ordered") and not queryset.ordered:
+        queryset = queryset.order_by("pk")                  # a stable order is needed to page
+    paginator = Paginator(queryset, page_size(request, per_page))
+    page = paginator.get_page(request.GET.get("page"))      # out-of-range / invalid -> nearest valid page
+    page.sizes = PAGE_SIZES
+    page.elided = list(paginator.get_elided_page_range(page.number, on_each_side=2, on_ends=1))
+    return page
 
 
 def error_messages(exc):

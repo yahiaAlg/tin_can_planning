@@ -6,7 +6,8 @@
 {% block page_subtitle %}{{ list.description }}{% endblock %}
 {% block page_actions %}{% if editable %}<a class="btn-app btn-primary-app" href="{% url 'catalog:list_create' list.key %}{% if parent_filter %}?parent={{ parent_filter }}{% endif %}"><i class="bi bi-plus-lg"></i>{% trans "Nouvelle valeur" %}</a>{% endif %}{% endblock %}
 {% block content %}
-<form class="filter-bar" method="get">
+{% colfilter_form %}
+<form class="filter-bar" method="get">{% keep_table_params %}
   {% if list.has_parent %}
   <div class="field"><label for="f-parent">{{ list.parent_label }}</label>
     <select id="f-parent" name="parent" class="form-select" onchange="this.form.submit()">
@@ -20,7 +21,7 @@
 <div class="card-app flush">
   {% if rows %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>{% trans "Code" %}</th><th>{% trans "Libellé" %}</th>{% if list.has_parent %}<th>{{ list.parent_label }}</th>{% endif %}{% if list.group_label %}<th>{{ list.group_label }}</th>{% endif %}{% if list.extra_label %}<th>{{ list.extra_label }}</th>{% endif %}<th class="num">{% trans "Ordre" %}</th><th class="num">{% trans "Utilisations" %}</th><th>{% trans "Statut" %}</th><th></th></tr></thead>
+    <thead><tr>{% sort_th "code" _("Code") %}{% sort_th "label" _("Libellé") %}{% if list.has_parent %}{% sort_th "parent" list.parent_label %}{% endif %}{% if list.group_label %}{% sort_th "group" list.group_label %}{% endif %}{% if list.extra_label %}{% sort_th "extra" list.extra_label %}{% endif %}{% sort_th "sort_order" _("Ordre") "num" %}<th class="num">{% trans "Utilisations" %}</th>{% sort_th "is_active" _("Statut") %}<th></th></tr><tr class="filter-row">{% filter_th "code" _("Code") %}{% filter_th "label" _("Libellé") %}{% if list.has_parent %}{% filter_th "parent" list.parent_label %}{% endif %}{% if list.group_label %}{% filter_th "group" list.group_label %}{% endif %}{% if list.extra_label %}{% filter_th "extra" list.extra_label %}{% endif %}{% filter_th "sort_order" _("Ordre") %}<th></th>{% filter_th "is_active" _("Statut") %}<th></th></tr></thead>
     <tbody>
     {% for rv in rows %}
       <tr {% if not rv.is_active %}class="muted"{% endif %}>
@@ -41,6 +42,7 @@
       </tr>
     {% endfor %}
     </tbody></table></div>
+  {% include "partials/pagination.html" %}
   {% else %}{% include "partials/empty.html" with icon="bi-list-ul" title=_("Aucune valeur") hint=_("Ajoutez la première valeur de cette liste.") %}{% endif %}
 </div>
 {% endblock %}

@@ -101,6 +101,15 @@ body.nav-open{overflow:hidden}
 .table-app tbody tr:hover{background:var(--bg-hover)} .table-app tbody tr:last-child td{border-block-end:0}
 .table-app .num{text-align:end;font-variant-numeric:tabular-nums} .table-app th.num{text-align:end}
 .table-app .actions{text-align:end;white-space:nowrap}
+.table-app th.sortable a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.table-app th.sortable.num a{flex-direction:row-reverse}
+.table-app th.sortable .sort-ico{font-size:9px;opacity:.35} .table-app th.sortable a:hover .sort-ico{opacity:.8}
+.table-app tr.filter-row th{padding:5px 8px;background:var(--bg-surface);text-transform:none;letter-spacing:0;font-weight:400}
+.col-filter{inline-size:100%;min-inline-size:72px;padding:4px 8px;font:400 12px var(--font-body,inherit);color:var(--text-primary);
+  background:var(--bg-surface);border:1px solid var(--border);border-radius:6px}
+.col-filter:focus{outline:2px solid var(--focus,#3b82f6);outline-offset:0}
+.colfilter-active{display:flex;gap:8px;align-items:center;margin-block-end:10px;font-size:13px;color:var(--text-secondary)}
+.table-app th.sortable.sorted{color:var(--text-primary)} .table-app th.sortable.sorted .sort-ico{opacity:1}
 .row-critical{background:var(--err-bg)} .row-warning{background:var(--warn-bg)}
 .filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:var(--bg-surface);border:1px solid var(--border);
   border-radius:var(--radius-lg);padding:12px 16px;margin-block-end:16px}
@@ -113,6 +122,11 @@ body.nav-open{overflow:hidden}
 .pagination-app a,.pagination-app span{min-inline-size:30px;block-size:30px;display:grid;place-items:center;border:1px solid var(--border);
   border-radius:var(--radius-sm);color:var(--text-secondary);padding-inline:8px;background:var(--bg-surface)}
 .pagination-app .current{background:var(--accent-dim);color:var(--accent);border-color:var(--accent);font-weight:600}
+.pagination-app .gap,.pagination-app .page-info{border:0;background:none;padding-inline:4px}
+.pagination-app .page-info{place-items:center start;font-size:13px}
+.page-size{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--text-secondary)}
+.page-size .form-select{inline-size:auto;font-size:13px}
+.pagination-app{flex-wrap:wrap}
 .pagination-app a:hover{background:var(--bg-raised);text-decoration:none}
 
 /* ---- buttons ----------------------------------------------------------------------------- */

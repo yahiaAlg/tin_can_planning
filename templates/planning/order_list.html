@@ -5,7 +5,8 @@
 {% block page_subtitle %}{% trans "Chaque ordre fige ses entrées, ses résultats et les versions de taux à l'émission." %}{% endblock %}
 {% block page_actions %}{% if perms_map.edit_orders %}<a class="btn-app btn-primary-app" href="{% url 'planning:order_create' %}"><i class="bi bi-plus-lg"></i>{% trans "Nouvel ordre" %}</a>{% endif %}{% endblock %}
 {% block content %}
-<form class="filter-bar" method="get">
+{% colfilter_form %}
+<form class="filter-bar" method="get">{% keep_table_params %}
   <div class="field"><label for="{{ form.q.id_for_label }}">{% trans "Recherche" %}</label>{{ form.q|ctl }}</div>
   <div class="field"><label for="{{ form.status.id_for_label }}">{% trans "Statut" %}</label>{{ form.status|ctl }}</div>
   <div class="field"><label for="{{ form.can_format.id_for_label }}">{% trans "Code du format" %}</label>{{ form.can_format|ctl }}</div>
@@ -15,8 +16,9 @@
 <div class="card-app flush">
   {% if page.object_list %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>{% trans "Référence" %}</th><th>{% trans "Format" %}</th><th class="num">{% trans "Quantité" %}</th><th class="num">{% trans "Tolérance" %}</th><th>{% trans "Disposition" %}</th>
-      <th class="num">{% trans "Rebut acier" %}</th><th>{% trans "Statut" %}</th><th>{% trans "Créé le" %}</th><th></th></tr></thead>
+    <thead><tr>{% sort_th "reference" _("Référence") %}{% sort_th "format" _("Format") %}{% sort_th "quantity" _("Quantité") "num" %}{% sort_th "tolerance" _("Tolérance") "num" %}{% sort_th "layout" _("Disposition") %}
+      <th class="num">{% trans "Rebut acier" %}</th>{% sort_th "status" _("Statut") %}{% sort_th "created" _("Créé le") %}<th></th></tr><tr class="filter-row">{% filter_th "reference" _("Référence") %}{% filter_th "format" _("Format") %}{% filter_th "quantity" _("Quantité") %}{% filter_th "tolerance" _("Tolérance") %}{% filter_th "layout" _("Disposition") %}
+      <th></th>{% filter_th "status" _("Statut") %}{% filter_th "created" _("Créé le") %}<th></th></tr></thead>
     <tbody>
     {% for o in page.object_list %}
       <tr {% if o.frozen_results.summary.requires_approval and o.status != 'cancelled' %}class="row-warning"{% endif %}>

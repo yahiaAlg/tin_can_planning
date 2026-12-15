@@ -1,15 +1,17 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load planning_filters %}{% load i18n %}
 {% load static planning_filters %}
 {% block nav_active %}ends{% endblock %}
 {% block page_title %}{% trans "Fonds et couvercles" %}{% endblock %}
 {% block page_subtitle %}{% trans "Fonds, couvercles et flans DRD avec leur feuille, leur compound et la comparaison des dispositions" %}{% endblock %}
 {% block page_actions %}{% if perms_map.manage_catalog %}<a class="btn-app btn-primary-app" href="{% url 'catalog:end_create' %}"><i class="bi bi-plus-lg"></i>{% trans "Nouveau fond" %}</a>{% endif %}{% endblock %}
 {% block content %}
+{% colfilter_form %}
 <div class="card-app flush">
   {% if ends %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>{% trans "Référence" %}</th><th>{% trans "Type" %}</th><th class="num">Ø (mm)</th><th>{% trans "Désignation" %}</th><th>{% trans "Feuille" %}</th>
-      <th class="num">{% trans "Pièces / feuille" %}</th><th>{% trans "Disposition" %}</th><th class="num">{% trans "Compound (g/pièce)" %}</th><th>{% trans "Origine" %}</th><th>{% trans "Vernis" %}</th><th></th></tr></thead>
+    <thead><tr>{% sort_th "reference" _("Référence") %}{% sort_th "end_type" _("Type") %}{% sort_th "diameter_mm" _("Ø (mm)") "num" %}{% sort_th "designation" _("Désignation") %}{% sort_th "sheet" _("Feuille") %}
+      {% sort_th "pieces_per_sheet_cal" _("Pièces / feuille") "num" %}{% sort_th "layout" _("Disposition") %}{% sort_th "joint_compound_g_per_pc" _("Compound (g/pièce)") "num" %}{% sort_th "source" _("Origine") %}<th>{% trans "Vernis" %}</th><th></th></tr><tr class="filter-row">{% filter_th "reference" _("Référence") %}{% filter_th "end_type" _("Type") %}{% filter_th "diameter_mm" _("Ø (mm)") %}{% filter_th "designation" _("Désignation") %}{% filter_th "sheet" _("Feuille") %}
+      {% filter_th "pieces_per_sheet_cal" _("Pièces / feuille") %}{% filter_th "layout" _("Disposition") %}{% filter_th "joint_compound_g_per_pc" _("Compound (g/pièce)") %}{% filter_th "source" _("Origine") %}<th></th><th></th></tr></thead>
     <tbody>
     {% for e in ends %}<tr>
       <td class="mono">{{ e.reference }}</td><td>{{ e.get_end_type_display }}</td><td class="num">{{ e.diameter_mm|dn }}</td>
@@ -21,6 +23,7 @@
       <td class="actions">{% if perms_map.manage_catalog %}<a class="btn-app btn-sm-app" href="{% url 'catalog:end_edit' e.pk %}"><i class="bi bi-pencil"></i>{% trans "Modifier" %}</a>{% endif %}</td>
     </tr>{% endfor %}
     </tbody></table></div>
+  {% include "partials/pagination.html" %}
   {% else %}{% include "partials/empty.html" with icon="bi-record-circle" title=_("Aucun fond") hint=_("Ajoutez les fonds et couvercles utilisés par vos formats.") %}{% endif %}
 </div>
 

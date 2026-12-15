@@ -5,10 +5,11 @@
 {% block page_subtitle %}{% trans "Comptes et rôles : un rôle donne les droits décrits dans la matrice des capacités" %}{% endblock %}
 {% block page_actions %}<a class="btn-app btn-primary-app" href="{% url 'accounts:user_create' %}"><i class="bi bi-person-plus"></i>{% trans "Nouvel utilisateur" %}</a>{% endblock %}
 {% block content %}
+{% colfilter_form %}
 <div class="card-app flush">
   {% if page.object_list %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>{% trans "Identifiant" %}</th><th>{% trans "Nom" %}</th><th>{% trans "Courriel" %}</th><th>{% trans "Rôle" %}</th><th>{% trans "Statut" %}</th><th>{% trans "Dernière connexion" %}</th><th></th></tr></thead>
+    <thead><tr>{% sort_th "username" _("Identifiant") %}{% sort_th "name" _("Nom") %}{% sort_th "email" _("Courriel") %}{% sort_th "role" _("Rôle") %}{% sort_th "status" _("Statut") %}{% sort_th "last_login" _("Dernière connexion") %}<th></th></tr><tr class="filter-row">{% filter_th "username" _("Identifiant") %}{% filter_th "name" _("Nom") %}{% filter_th "email" _("Courriel") %}{% filter_th "role" _("Rôle") %}{% filter_th "status" _("Statut") %}{% filter_th "last_login" _("Dernière connexion") %}<th></th></tr></thead>
     <tbody>{% for u in page.object_list %}<tr {% if not u.profile.is_active %}class="muted"{% endif %}>
       <td class="mono">{{ u.username }}</td><td>{{ u.get_full_name|default:"—" }}</td><td>{{ u.email|default:"—" }}</td>
       <td>{% if u.is_superuser and not u.profile %}<i class="bi bi-shield-lock"></i> {% trans "Administrateur" %}{% else %}<i class="bi {{ u.profile.role|role_icon }}"></i> {{ u.profile.role|role_label }}{% endif %}</td>

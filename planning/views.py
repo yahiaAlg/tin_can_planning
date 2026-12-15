@@ -7,6 +7,7 @@ from django.views.decorators.http import require_POST
 
 from accounts.permissions import capability_required, has_capability
 from core.audit import log_action
+from core.sorting import table_queryset
 from core.http import edit_object, paginate, run_action
 from core.models import AuditLog, CompanyInformation, SystemSetting
 
@@ -41,6 +42,15 @@ def _flags(user, order):
     }
 
 
+ORDER_SORT = {"reference": "reference", "format": "can_format__code", "quantity": "quantity",
+              "tolerance": "scrap_tolerance_pct", "layout": "nesting_layout", "status": "status", "created": "created_at"}
+APPROVAL_SORT = {"order": "production_order__reference", "format": "production_order__can_format__code",
+                 "quantity": "production_order__quantity", "tolerance": "production_order__scrap_tolerance_pct",
+                 "requester": "requested_by__username"}
+PRINTSPEC_SORT = {k: k for k in ("reference", "customer", "artwork_ref", "ink_count", "ink_rate_g_per_m2",
+                                 "has_overprint", "seam_exclusion_mm")}
+
+
 # ---- Orders (12.8) ----------------------------------------------------------------------------------
 @capability_required("view_reports")
 def order_list(request):
@@ -54,6 +64,7 @@ def order_list(request):
             qs = qs.filter(status=d["status"])
         if d["can_format"]:
             qs = qs.filter(can_format__code=d["can_format"])
+    qs = table_queryset(request, qs, ORDER_SORT)
     return render(request, "planning/order_list.html", {"form": form, "page": paginate(request, qs)})
 
 
@@ -199,12 +210,12 @@ def order_bom_csv(request, pk):
 # ---- Approvals (12.9) -------------------------------------------------------------------------
 @capability_required("approve_orders")
 def approval_list(request):
-    pending = OrderApproval.objects.filter(decision="pending").select_related(
-        "production_order", "production_order__can_format", "requested_by")
+    page = paginate(request, table_queryset(request, OrderApproval.objects.filter(decision="pending").select_related(
+        "production_order", "production_order__can_format", "requested_by"), APPROVAL_SORT))
     rows = [{"approval": a, "summary": (a.production_order.frozen_results or {}).get("summary", {})}
-            for a in pending]
+            for a in page.object_list]
     return render(request, "planning/approval_list.html", {
-        "rows": rows, "threshold": SystemSetting.get_decimal("approval_threshold_pct")})
+        "rows": rows, "page": page, "threshold": SystemSetting.get_decimal("approval_threshold_pct")})
 
 
 @capability_required("approve_orders")
@@ -226,7 +237,8 @@ def approval_decide(request, pk):
 # ---- Print specifications -------------------------------------------------------------------------
 @capability_required("view_reports")
 def printspec_list(request):
-    return render(request, "planning/printspec_list.html", {"specs": PrintSpec.objects.all()})
+    page = paginate(request, table_queryset(request, PrintSpec.objects.all(), PRINTSPEC_SORT))
+    return render(request, "planning/printspec_list.html", {"specs": page.object_list, "page": page})
 
 
 @capability_required("edit_orders")

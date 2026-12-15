@@ -5,7 +5,8 @@
 {% block page_subtitle %}{% trans "Produits semi-finis : famille, dimension, nature, référence et coupe, phase, exécution" %}{% endblock %}
 {% block page_actions %}{% if perms_map.manage_rates %}<a class="btn-app btn-primary-app" href="{% url 'catalog:psf_create' %}"><i class="bi bi-plus-lg"></i>{% trans "Nouveau code" %}</a>{% endif %}{% endblock %}
 {% block content %}
-<form class="filter-bar" method="get">
+{% colfilter_form %}
+<form class="filter-bar" method="get">{% keep_table_params %}
   {% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field|flabel }}</label>{{ field|ctl }}</div>{% endfor %}
   <button class="btn-app" type="submit"><i class="bi bi-search"></i>{% trans "Filtrer" %}</button>
   <a class="btn-app" href="{% url 'catalog:psf_list' %}">{% trans "Réinitialiser" %}</a>
@@ -13,7 +14,7 @@
 <div class="card-app flush">
   {% if page.object_list %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>{% trans "Code" %}</th><th>{% trans "Famille" %}</th><th>{% trans "Dimension" %}</th><th>{% trans "Nature" %}</th><th>{% trans "Référence" %}</th><th>{% trans "Coupe" %}</th><th>{% trans "Phase" %}</th><th>{% trans "Exécution" %}</th><th>{% trans "Description" %}</th></tr></thead>
+    <thead><tr>{% sort_th "code" _("Code") %}{% sort_th "family" _("Famille") %}{% sort_th "sheet" _("Dimension") %}{% sort_th "nature" _("Nature") %}{% sort_th "ref_type" _("Référence") %}{% sort_th "cut_code" _("Coupe") %}{% sort_th "phase" _("Phase") %}{% sort_th "execution" _("Exécution") %}{% sort_th "description" _("Description") %}</tr><tr class="filter-row">{% filter_th "code" _("Code") %}{% filter_th "family" _("Famille") %}{% filter_th "sheet" _("Dimension") %}{% filter_th "nature" _("Nature") %}{% filter_th "ref_type" _("Référence") %}{% filter_th "cut_code" _("Coupe") %}{% filter_th "phase" _("Phase") %}{% filter_th "execution" _("Exécution") %}{% filter_th "description" _("Description") %}</tr></thead>
     <tbody>
     {% for c in page.object_list %}<tr>
       <td><span style="font:600 14px var(--font-mono);letter-spacing:.12em">{{ c.code }}</span></td>

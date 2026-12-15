@@ -7,6 +7,7 @@ from django.views.decorators.http import require_POST
 
 from accounts.permissions import capability_required
 from catalog.models import SteelSheet
+from core.sorting import table_queryset
 from core.http import api_view, dec, edit_object, error_messages, json_body, json_response, paginate, run_action
 
 from . import forms, utils
@@ -36,6 +37,11 @@ def _geometry_messages(request):
     return callback
 
 
+FORMAT_SORT = {"code": "code", "designation": "designation", "dimensions": ("diameter_mm", "height_mm"),
+               "sheet": "sheet__code", "thickness": "sheet__thickness_mm", "flans": "calibrated_flans_per_sheet",
+               "calibration": "calibration__result", "version": "version", "status": "status"}
+
+
 # ---- List and detail (12.3) -----------------------------------------------------------------------
 @capability_required("view_reports")
 def format_list(request):
@@ -47,6 +53,7 @@ def format_list(request):
             qs = qs.filter(Q(code__icontains=d["q"]) | Q(designation__icontains=d["q"]))
         if d["status"]:
             qs = qs.filter(status=d["status"])
+    qs = table_queryset(request, qs, FORMAT_SORT)
     return render(request, "formats/format_list.html", {"form": form, "page": paginate(request, qs)})
 
 

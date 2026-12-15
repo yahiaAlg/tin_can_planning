@@ -6,6 +6,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from core.http import edit_object, paginate
+from core.sorting import table_queryset
 
 from .forms import LoginForm, UserCreateForm, UserEditForm
 from .permissions import capability_required
@@ -32,9 +33,13 @@ def logout_view(request):
     return redirect("accounts:login")
 
 
+USER_SORT = {"username": "username", "name": ("last_name", "first_name"), "email": "email", "role": "profile__role",
+             "status": "profile__is_active", "last_login": "last_login"}
+
+
 @capability_required("manage_system")
 def user_list(request):
-    users = User.objects.select_related("profile").order_by("username")
+    users = table_queryset(request, User.objects.select_related("profile").order_by("username"), USER_SORT)
     return render(request, "accounts/user_list.html", {"page": paginate(request, users)})
 
 

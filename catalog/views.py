@@ -11,6 +11,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 
 from accounts.permissions import capability_required, has_capability
+from core.sorting import table_queryset
 from core.http import api_view, edit_object, error_messages, json_body, json_response, paginate, run_action
 from planning.services import end_layout_report
 
@@ -22,14 +23,28 @@ from .models import (EndSpec, MachineRateProfile, MachineSpec, MaterialRate, PSF
 from .signals import describe_psf
 
 
+SHEET_SORT = {k: k for k in ("code", "nature", "grade", "thickness_mm", "width_mm", "length_mm", "mass_kg",
+                             "default_supply", "coil_trim_mm", "coil_scrap_pct", "is_active")}
+END_SORT = {"reference": "reference", "end_type": "end_type", "diameter_mm": "diameter_mm", "designation": "designation",
+            "sheet": "sheet__code", "pieces_per_sheet_cal": "pieces_per_sheet_cal", "layout": "layout",
+            "joint_compound_g_per_pc": "joint_compound_g_per_pc", "source": "source"}
+RATE_SORT = {k: k for k in ("code", "designation", "rate_value", "rate_unit", "unit_price", "effective_from",
+                            "effective_to", "status")}
+PSF_SORT = {"code": "code", "family": "family", "sheet": "sheet__code", "nature": "nature", "ref_type": "ref_type",
+            "cut_code": "cut_code", "phase": "phase", "execution": "execution", "description": "description"}
+REFVALUE_SORT = {"code": "code", "label": "label", "parent": "parent__code", "group": "group", "extra": "extra",
+                 "sort_order": "sort_order", "is_active": "is_active"}
+
+
 # ---- Steel sheets (12.2) ------------------------------------------------------------------
 @capability_required("view_reports")
 def sheet_list(request):
-    sheets = list(SteelSheet.objects.all())
-    count = Counter((s.thickness_mm, s.width_mm, s.length_mm) for s in sheets)
+    page = paginate(request, table_queryset(request, SteelSheet.objects.all(), SHEET_SORT))
+    count = Counter((s.thickness_mm, s.width_mm, s.length_mm) for s in SteelSheet.objects.all())
+    sheets = list(page.object_list)
     for s in sheets:
         s.is_duplicate = count[(s.thickness_mm, s.width_mm, s.length_mm)] > 1   # W-DUP-DIM badge
-    return render(request, "catalog/sheet_list.html", {"sheets": sheets})
+    return render(request, "catalog/sheet_list.html", {"sheets": sheets, "page": page})
 
 
 def _warn_duplicates(request):
@@ -58,8 +73,9 @@ def sheet_edit(request, pk):
 def end_list(request):
     rows = end_layout_report(geometry=True)
     geometries = [r.pop("geometry", None) for r in rows]          # drawn by static/js/layout_panel.js
+    page = paginate(request, table_queryset(request, EndSpec.objects.select_related("sheet"), END_SORT))
     return render(request, "catalog/end_list.html", {
-        "ends": EndSpec.objects.select_related("sheet"), "layout_comparison": rows, "geometries": geometries})
+        "ends": page.object_list, "page": page, "layout_comparison": rows, "geometries": geometries})
 
 
 @capability_required("manage_catalog")
@@ -84,10 +100,15 @@ def _hide_prices(rates, user):
 
 @capability_required("view_reports")
 def rate_list(request):
-    groups = defaultdict(list)
-    for r in _hide_prices(list(MaterialRate.objects.all()), request.user):
-        groups[r.get_category_display()].append(r)
-    return render(request, "catalog/rate_list.html", {"groups": dict(groups)})
+    columns = dict(RATE_SORT)
+    if not has_capability(request.user, "view_prices"):
+        columns.pop("unit_price")                    # never order by a price the user cannot see
+    groups = {c: [] for c in dict.fromkeys(r.get_category_display() for r in MaterialRate.objects.all())}
+    page = paginate(request, table_queryset(request, MaterialRate.objects.all(), columns))
+    for r in _hide_prices(list(page.object_list), request.user):
+        groups[r.get_category_display()].append(r)   # the groups keep their order, the rows inside are sorted
+    return render(request, "catalog/rate_list.html", {
+        "groups": {c: rows for c, rows in groups.items() if rows}, "page": page})
 
 
 @capability_required("manage_rates")
@@ -130,6 +151,7 @@ def psf_list(request):
             qs = qs.filter(sheet__code=d["dimension"])
         if d["nature"]:
             qs = qs.filter(nature=d["nature"])
+    qs = table_queryset(request, qs, PSF_SORT)
     return render(request, "catalog/psf_list.html", {
         "form": form, "page": paginate(request, qs, 50), "sheets": SteelSheet.objects.all()})
 
@@ -279,12 +301,13 @@ def list_values(request, key):
         qs = qs.filter(parent_id=int(parent_filter))
     if not show_all:
         qs = qs.filter(is_active=True)
-    rows = list(qs)
+    page = paginate(request, table_queryset(request, qs, REFVALUE_SORT))
+    rows = list(page.object_list)
     for rv in rows:
         rv.used = d.usage(rv) + rv.children.count()
     parents = ReferenceValue.objects.filter(list_key=d.parent) if d.has_parent else []
     return render(request, "catalog/reflist_values.html", {
-        "list": d, "rows": rows, "show_all": show_all, "parents": parents, "parent_filter": parent_filter,
+        "list": d, "rows": rows, "page": page, "show_all": show_all, "parents": parents, "parent_filter": parent_filter,
         "editable": refs.can_manage(request.user, d)})
 
 

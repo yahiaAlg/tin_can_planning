@@ -5,11 +5,13 @@
 {% block page_subtitle %}{% trans "Encres, vernis sur impression, zone non imprimée et pertes. Aucune valeur n'est préinstallée : un champ vide reste vide." %}{% endblock %}
 {% block page_actions %}{% if perms_map.edit_orders %}<a class="btn-app btn-primary-app" href="{% url 'planning:printspec_create' %}"><i class="bi bi-plus-lg"></i>{% trans "Nouvelle spécification" %}</a>{% endif %}{% endblock %}
 {% block content %}
+{% colfilter_form %}
 <div class="card-app flush">
   {% if specs %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>{% trans "Référence" %}</th><th>{% trans "Client" %}</th><th>{% trans "Visuel" %}</th><th class="num">{% trans "Encres" %}</th><th class="num">{% trans "Taux d'encre (g/m²)" %}</th><th>{% trans "Vernis sur impression" %}</th>
-      <th class="num">{% trans "Zone non imprimée (mm)" %}</th><th class="num">{% trans "Pertes int. / ext. / encre / vernis (%)" %}</th><th></th></tr></thead>
+    <thead><tr>{% sort_th "reference" _("Référence") %}{% sort_th "customer" _("Client") %}{% sort_th "artwork_ref" _("Visuel") %}{% sort_th "ink_count" _("Encres") "num" %}{% sort_th "ink_rate_g_per_m2" _("Taux d'encre (g/m²)") "num" %}{% sort_th "has_overprint" _("Vernis sur impression") %}
+      {% sort_th "seam_exclusion_mm" _("Zone non imprimée (mm)") "num" %}<th class="num">{% trans "Pertes int. / ext. / encre / vernis (%)" %}</th><th></th></tr><tr class="filter-row">{% filter_th "reference" _("Référence") %}{% filter_th "customer" _("Client") %}{% filter_th "artwork_ref" _("Visuel") %}{% filter_th "ink_count" _("Encres") %}{% filter_th "ink_rate_g_per_m2" _("Taux d'encre (g/m²)") %}{% filter_th "has_overprint" _("Vernis sur impression") %}
+      {% filter_th "seam_exclusion_mm" _("Zone non imprimée (mm)") %}<th></th><th></th></tr></thead>
     <tbody>{% for s in specs %}<tr>
       <td class="mono">{{ s.reference }}</td><td>{{ s.customer|default:"—" }}</td><td>{{ s.artwork_ref|default:"—" }}</td>
       <td class="num">{{ s.ink_count }}</td><td class="num">{% if s.ink_rate_g_per_m2 is None %}—{% else %}{{ s.ink_rate_g_per_m2|dn }}{% endif %}</td>
@@ -17,6 +19,7 @@
       <td class="num">{{ s.waste_internal_pct|dn }} / {{ s.waste_external_pct|dn }} / {{ s.waste_ink_pct|dn }} / {{ s.waste_overprint_pct|dn }}</td>
       <td class="actions">{% if perms_map.edit_orders %}<a class="btn-app btn-sm-app" href="{% url 'planning:printspec_edit' s.pk %}"><i class="bi bi-pencil"></i>{% trans "Modifier" %}</a>{% endif %}</td>
     </tr>{% endfor %}</tbody></table></div>
+  {% include "partials/pagination.html" %}
   {% else %}{% url 'planning:printspec_create' as new_url %}
     {% if perms_map.edit_orders %}{% include "partials/empty.html" with icon="bi-printer" title=_("Aucune spécification d'impression") hint=_("Sans spécification, l'ordre calcule les vernis sans encre ni zone non imprimée.") action_url=new_url action_label=_("Nouvelle spécification") %}
     {% else %}{% include "partials/empty.html" with icon="bi-printer" title=_("Aucune spécification d'impression") hint=_("Sans spécification, l'ordre calcule les vernis sans encre ni zone non imprimée.") %}{% endif %}{% endif %}

@@ -11,6 +11,7 @@ from planning.models import LossBreakdown, ProductionOrder
 
 from .forms import AuditFilterForm, CompanyInformationForm, SystemSettingsForm
 from .http import edit_object, paginate
+from .sorting import table_queryset
 from .models import AuditLog, CompanyInformation, SystemSetting
 
 
@@ -68,6 +69,10 @@ def company_view(request):
                        instance=CompanyInformation.load(), success="Company information saved.")
 
 
+AUDIT_SORT = {"date": "timestamp", "user": "user__username", "action": "action_type", "module": "module",
+              "object": ("entity_type", "entity_reference")}
+
+
 @capability_required("view_audit")
 def audit_log(request):
     form = AuditFilterForm(request.GET or None)
@@ -84,4 +89,5 @@ def audit_log(request):
             qs = qs.filter(timestamp__date__gte=d["date_from"])
         if d["date_to"]:
             qs = qs.filter(timestamp__date__lte=d["date_to"])
+    qs = table_queryset(request, qs, AUDIT_SORT)
     return render(request, "core/audit_log.html", {"form": form, "page": paginate(request, qs, 50)})

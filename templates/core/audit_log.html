@@ -4,7 +4,8 @@
 {% block page_title %}{% trans "Journal d'audit" %}{% endblock %}
 {% block page_subtitle %}{% trans "Chaque création, calcul, approbation, émission, annulation, export et connexion est enregistré et ne peut pas être modifié" %}{% endblock %}
 {% block content %}
-<form class="filter-bar" method="get">
+{% colfilter_form %}
+<form class="filter-bar" method="get">{% keep_table_params %}
   <div class="field"><label for="{{ form.user.id_for_label }}">{{ form.user|flabel }}</label>{{ form.user|ctl }}</div>
   <div class="field"><label for="{{ form.module.id_for_label }}">{{ form.module|flabel }}</label>{{ form.module|ctl }}</div>
   <div class="field"><label for="{{ form.action_type.id_for_label }}">{{ form.action_type|flabel }}</label>{{ form.action_type|ctl }}</div>
@@ -16,7 +17,7 @@
 <div class="card-app flush">
   {% if page.object_list %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Utilisateur" %}</th><th>{% trans "Action" %}</th><th>{% trans "Module" %}</th><th>{% trans "Objet" %}</th><th>{% trans "Détail" %}</th></tr></thead>
+    <thead><tr>{% sort_th "date" _("Date") %}{% sort_th "user" _("Utilisateur") %}{% sort_th "action" _("Action") %}{% sort_th "module" _("Module") %}{% sort_th "object" _("Objet") %}<th>{% trans "Détail" %}</th></tr><tr class="filter-row">{% filter_th "date" _("Date") %}{% filter_th "user" _("Utilisateur") %}{% filter_th "action" _("Action") %}{% filter_th "module" _("Module") %}{% filter_th "object" _("Objet") %}<th></th></tr></thead>
     <tbody>{% for e in page.object_list %}<tr>
       <td class="mono">{{ e.timestamp|date:"d/m/Y H:i:s" }}</td>
       <td>{{ e.user.username|default:"—" }}</td>

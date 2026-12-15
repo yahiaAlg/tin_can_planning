@@ -4,6 +4,7 @@
 {% block page_title %}{% trans "Approbations" %}{% endblock %}
 {% block page_subtitle %}{% trans "Ordres en attente de la décision de la direction." %}{% endblock %}
 {% block content %}
+{% colfilter_form %}
 <div class="kpi-grid">
   <div class="kpi"><span class="kpi-icon ic-amber"><i class="bi bi-hourglass-split"></i></span><div>
     <div class="kpi-label">{% trans "En attente" %}</div><div class="kpi-value">{{ rows|length }}</div><div class="kpi-note">{% blocktrans trimmed with rows=rows|length|pluralize %}ordre{{ rows }} à décider{% endblocktrans %}</div></div></div>
@@ -14,7 +15,7 @@
 <div class="card-app flush">
   {% if rows %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>{% trans "Ordre" %}</th><th>{% trans "Format" %}</th><th class="num">{% trans "Quantité" %}</th><th class="num">{% trans "Tolérance" %}</th><th class="num">{% trans "Rebut acier" %}</th><th>{% trans "Motif" %}</th><th>{% trans "Demandeur" %}</th><th></th></tr></thead>
+    <thead><tr>{% sort_th "order" _("Ordre") %}{% sort_th "format" _("Format") %}{% sort_th "quantity" _("Quantité") "num" %}{% sort_th "tolerance" _("Tolérance") "num" %}<th class="num">{% trans "Rebut acier" %}</th><th>{% trans "Motif" %}</th>{% sort_th "requester" _("Demandeur") %}<th></th></tr><tr class="filter-row">{% filter_th "order" _("Ordre") %}{% filter_th "format" _("Format") %}{% filter_th "quantity" _("Quantité") %}{% filter_th "tolerance" _("Tolérance") %}<th></th><th></th>{% filter_th "requester" _("Demandeur") %}<th></th></tr></thead>
     <tbody>
     {% for r in rows %}{% with o=r.approval.production_order s=r.summary %}
       <tr class="row-warning">
@@ -29,6 +30,7 @@
       </tr>
     {% endwith %}{% endfor %}
     </tbody></table></div>
+  {% include "partials/pagination.html" %}
   {% else %}{% include "partials/empty.html" with icon="bi-patch-check" title=_("Aucune approbation en attente") hint=_("Les ordres dont la tolérance ou le rebut dépasse le seuil apparaissent ici.") %}{% endif %}
 </div>
 {% endblock %}

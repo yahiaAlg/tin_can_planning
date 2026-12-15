@@ -5,11 +5,13 @@
 {% block page_subtitle %}{% trans "Codes de dimension PSF 01 à 20. La masse suit la masse volumique des paramètres." %}{% endblock %}
 {% block page_actions %}{% if perms_map.manage_catalog %}<a class="btn-app btn-primary-app" href="{% url 'catalog:sheet_create' %}"><i class="bi bi-plus-lg"></i>{% trans "Nouvelle feuille" %}</a>{% endif %}{% endblock %}
 {% block content %}
+{% colfilter_form %}
 <div class="card-app flush">
   {% if sheets %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>{% trans "Code" %}</th><th>{% trans "Nature" %}</th><th>{% trans "Qualité" %}</th><th class="num">{% trans "Épaisseur (mm)" %}</th><th class="num">{% trans "Largeur (mm)" %}</th>
-      <th class="num">{% trans "Longueur (mm)" %}</th><th class="num">{% trans "Masse (kg)" %}</th><th>{% trans "Appro." %}</th><th class="num">{% trans "Marge bobine (mm)" %}</th><th class="num">{% trans "Rebut bobine (%)" %}</th><th>{% trans "Statut" %}</th><th></th></tr></thead>
+    <thead><tr>{% sort_th "code" _("Code") %}{% sort_th "nature" _("Nature") %}{% sort_th "grade" _("Qualité") %}{% sort_th "thickness_mm" _("Épaisseur (mm)") "num" %}{% sort_th "width_mm" _("Largeur (mm)") "num" %}
+      {% sort_th "length_mm" _("Longueur (mm)") "num" %}{% sort_th "mass_kg" _("Masse (kg)") "num" %}{% sort_th "default_supply" _("Appro.") %}{% sort_th "coil_trim_mm" _("Marge bobine (mm)") "num" %}{% sort_th "coil_scrap_pct" _("Rebut bobine (%)") "num" %}{% sort_th "is_active" _("Statut") %}<th></th></tr><tr class="filter-row">{% filter_th "code" _("Code") %}{% filter_th "nature" _("Nature") %}{% filter_th "grade" _("Qualité") %}{% filter_th "thickness_mm" _("Épaisseur (mm)") %}{% filter_th "width_mm" _("Largeur (mm)") %}
+      {% filter_th "length_mm" _("Longueur (mm)") %}{% filter_th "mass_kg" _("Masse (kg)") %}{% filter_th "default_supply" _("Appro.") %}{% filter_th "coil_trim_mm" _("Marge bobine (mm)") %}{% filter_th "coil_scrap_pct" _("Rebut bobine (%)") %}{% filter_th "is_active" _("Statut") %}<th></th></tr></thead>
     <tbody>
     {% for s in sheets %}
       <tr {% if not s.is_active %}class="muted"{% endif %}>
@@ -25,6 +27,7 @@
       </tr>
     {% endfor %}
     </tbody></table></div>
+  {% include "partials/pagination.html" %}
   {% else %}{% include "partials/empty.html" with icon="bi-layers" title=_("Aucune feuille") hint=_("Ajoutez les feuilles du référentiel PSF pour pouvoir créer des formats.") %}{% endif %}
 </div>
 {% endblock %}

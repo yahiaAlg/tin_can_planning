@@ -5,13 +5,16 @@
 {% block page_subtitle %}{% trans "Chaque changement crée une nouvelle version ; les ordres émis gardent la version utilisée." %}{% endblock %}
 {% block page_actions %}{% if perms_map.manage_rates %}<a class="btn-app btn-primary-app" href="{% url 'catalog:rate_create' %}"><i class="bi bi-plus-lg"></i>{% trans "Nouveau taux" %}</a>{% endif %}{% endblock %}
 {% block content %}
+{% colfilter_form %}
 {% for category, rates in groups.items %}
 <div class="card-app flush">
   <div class="card-head"><h2 class="card-title"><i class="bi bi-droplet-half"></i>{{ category|fr }}</h2></div>
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>{% trans "Code" %}</th><th>{% trans "Désignation" %}</th><th class="num">{% trans "Taux" %}</th><th>{% trans "Unité" %}</th>
-      <th class="num">{% trans "Prix unitaire" %}{% if not perms_map.view_prices %} <i class="bi bi-lock price-lock" title="{% trans "Réservé aux achats et à l'administration" %}"></i>{% endif %}</th>
-      <th>{% trans "Début" %}</th><th>{% trans "Fin" %}</th><th>{% trans "Statut" %}</th><th></th></tr></thead>
+    <thead><tr>{% sort_th "code" _("Code") %}{% sort_th "designation" _("Désignation") %}{% sort_th "rate_value" _("Taux") "num" %}{% sort_th "rate_unit" _("Unité") %}
+      {% if perms_map.view_prices %}{% sort_th "unit_price" _("Prix unitaire") "num" %}{% else %}<th class="num">{% trans "Prix unitaire" %} <i class="bi bi-lock price-lock" title="{% trans "Réservé aux achats et à l'administration" %}"></i></th>{% endif %}
+      {% sort_th "effective_from" _("Début") %}{% sort_th "effective_to" _("Fin") %}{% sort_th "status" _("Statut") %}<th></th></tr>{% if forloop.first %}<tr class="filter-row">{% filter_th "code" _("Code") %}{% filter_th "designation" _("Désignation") %}{% filter_th "rate_value" _("Taux") %}{% filter_th "rate_unit" _("Unité") %}
+      {% if perms_map.view_prices %}{% filter_th "unit_price" _("Prix unitaire") %}{% else %}<th></th>{% endif %}
+      {% filter_th "effective_from" _("Début") %}{% filter_th "effective_to" _("Fin") %}{% filter_th "status" _("Statut") %}<th></th></tr>{% endif %}</thead>
     <tbody>
     {% for r in rates %}
       <tr {% if r.status == 'superseded' %}class="muted"{% endif %}>
@@ -32,4 +35,5 @@
 {% empty %}
 <div class="card-app">{% include "partials/empty.html" with icon="bi-droplet-half" title=_("Aucun taux") hint=_("Les taux de vernis, de consommables et d'emballage apparaissent ici.") %}</div>
 {% endfor %}
+{% if groups %}<div class="card-app flush">{% include "partials/pagination.html" %}</div>{% endif %}
 {% endblock %}

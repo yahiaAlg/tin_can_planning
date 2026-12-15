@@ -5,7 +5,8 @@
 {% block page_subtitle %}{% trans "Identité technique de chaque boîte. Un format validé est figé : toute modification crée une nouvelle version." %}{% endblock %}
 {% block page_actions %}{% if perms_map.manage_catalog %}<a class="btn-app btn-primary-app" href="{% url 'formats:create' %}"><i class="bi bi-plus-lg"></i>{% trans "Nouveau format" %}</a>{% endif %}{% endblock %}
 {% block content %}
-<form class="filter-bar" method="get">
+{% colfilter_form %}
+<form class="filter-bar" method="get">{% keep_table_params %}
   <div class="field"><label for="{{ form.q.id_for_label }}">{% trans "Recherche" %}</label>{{ form.q|ctl }}</div>
   <div class="field"><label for="{{ form.status.id_for_label }}">{% trans "Statut" %}</label>{{ form.status|ctl }}</div>
   <button class="btn-app" type="submit"><i class="bi bi-funnel"></i>{% trans "Filtrer" %}</button>
@@ -14,8 +15,9 @@
 <div class="card-app flush">
   {% if page.object_list %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>{% trans "Code" %}</th><th>{% trans "Désignation" %}</th><th class="num">Ø × H (mm)</th><th>{% trans "Feuille" %}</th><th class="num">{% trans "Épaisseur (mm)" %}</th><th class="num">{% trans "Flans / feuille" %}</th>
-      <th>{% trans "Étalonnage" %}</th><th>{% trans "Version" %}</th><th>{% trans "Statut" %}</th><th></th></tr></thead>
+    <thead><tr>{% sort_th "code" _("Code") %}{% sort_th "designation" _("Désignation") %}{% sort_th "dimensions" _("Ø × H (mm)") "num" %}{% sort_th "sheet" _("Feuille") %}{% sort_th "thickness" _("Épaisseur (mm)") "num" %}{% sort_th "flans" _("Flans / feuille") "num" %}
+      {% sort_th "calibration" _("Étalonnage") %}{% sort_th "version" _("Version") %}{% sort_th "status" _("Statut") %}<th></th></tr><tr class="filter-row">{% filter_th "code" _("Code") %}{% filter_th "designation" _("Désignation") %}{% filter_th "dimensions" _("Ø × H (mm)") %}{% filter_th "sheet" _("Feuille") %}{% filter_th "thickness" _("Épaisseur (mm)") %}{% filter_th "flans" _("Flans / feuille") %}
+      {% filter_th "calibration" _("Étalonnage") %}{% filter_th "version" _("Version") %}{% filter_th "status" _("Statut") %}<th></th></tr></thead>
     <tbody>
     {% for f in page.object_list %}
       <tr {% if f.calibration.result == 'fail' %}class="row-critical"{% endif %}>
