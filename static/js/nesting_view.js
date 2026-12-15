@@ -136,7 +136,7 @@
     el('rect', stroke(C.sheet, 2, { x: 0, y: 0, width: W, height: L, fill: 'none' }), svg);
     this.dimensions(svg, W, L);
     this.hl = el('g', { 'pointer-events': 'none' }, svg);
-    svg.setAttribute('aria-label', (cell ? (cell.shape === 'hexagon' ? 'Disposition en quinconce (cellules hexagonales). ' : 'Disposition droite (cellules carrées). ') : '') + 'Dessin de la feuille ' + fmt(W, 0) + ' × ' + fmt(L, 0) + ' mm, ' + shapes.length + ' pièces');
+    svg.setAttribute('aria-label', (cell ? (cell.shape === 'hexagon' ? gettext('Disposition en quinconce (cellules hexagonales). ') : gettext('Disposition droite (cellules carrées). ')) : '') + interpolate(gettext('Dessin de la feuille %(w)s × %(l)s mm, %(n)s pièces'), {w: fmt(W, 0), l: fmt(L, 0), n: shapes.length}, true));
     return shapes.length;
   };
 
@@ -208,8 +208,8 @@
     if (!s) { this.tip.hidden = true; return; }
     if (s.kind === 'c') el('circle', stroke(C.accent, 2, { cx: s.cx, cy: s.cy, r: s.r, fill: 'none' }), this.hl);
     else el('rect', stroke(C.accent, 2, { x: s.x, y: s.y, width: s.w, height: s.h, fill: 'none' }), this.hl);
-    this.tip.textContent = s.kind === 'c' ? 'Pièce ' + s.id + ' · Ø ' + fmt(s.r * 2, 1) + ' mm'
-                                          : 'Flan ' + s.id + ' · ' + fmt(s.w, 1) + ' × ' + fmt(s.h, 1) + ' mm';
+    this.tip.textContent = s.kind === 'c' ? interpolate(gettext('Pièce %(id)s · Ø %(d)s mm'), {id: s.id, d: fmt(s.r * 2, 1)}, true)
+                                          : interpolate(gettext('Flan %(id)s · %(w)s × %(h)s mm'), {id: s.id, w: fmt(s.w, 1), h: fmt(s.h, 1)}, true);
     var r = this.host.getBoundingClientRect();
     this.tip.style.left = (e.clientX - r.left + 12) + 'px'; this.tip.style.top = (e.clientY - r.top + 12) + 'px'; this.tip.hidden = false;
   };

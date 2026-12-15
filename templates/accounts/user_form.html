@@ -1,6 +1,6 @@
-{% extends "form_page.html" %}
+{% extends "form_page.html" %}{% load i18n %}
 {% block nav_active %}settings{% endblock %}
-{% block page_title %}{% if object.pk %}{{ object.username }}{% else %}Nouvel utilisateur{% endif %}{% endblock %}
-{% block page_subtitle %}{% if object.pk %}Un compte désactivé ne peut plus se connecter ; son historique reste dans le journal d'audit.{% else %}Choisissez le rôle qui correspond au travail de la personne.{% endif %}{% endblock %}
-{% block page_actions %}{% if object.pk %}<a class="btn-app" href="{% url 'accounts:user_password' object.pk %}"><i class="bi bi-key"></i>Mot de passe</a>{% endif %}{% endblock %}
+{% block page_title %}{% if object.pk %}{{ object.username }}{% else %}{% trans "Nouvel utilisateur" %}{% endif %}{% endblock %}
+{% block page_subtitle %}{% if object.pk %}{% trans "Un compte désactivé ne peut plus se connecter ; son historique reste dans le journal d'audit." %}{% else %}{% trans "Choisissez le rôle qui correspond au travail de la personne." %}{% endif %}{% endblock %}
+{% block page_actions %}{% if object.pk %}<a class="btn-app" href="{% url 'accounts:user_password' object.pk %}"><i class="bi bi-key"></i>{% trans "Mot de passe" %}</a>{% endif %}{% endblock %}
 {% block cancel_url %}{% url 'accounts:user_list' %}{% endblock %}

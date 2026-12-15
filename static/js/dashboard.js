@@ -13,12 +13,12 @@
   var a = document.getElementById('steelChart');
   if (a && steel.length) {
     new Chart(a, { type: 'bar', data: { labels: steel.map(function (r) { return r.format; }), datasets: [
-      { label: 'Matière nette', data: steel.map(function (r) { return num(r.net); }), backgroundColor: color('--geo-net') },
+      { label: gettext('Matière nette'), data: steel.map(function (r) { return num(r.net); }), backgroundColor: color('--geo-net') },
       { label: 'Recouvrement', data: steel.map(function (r) { return num(r.seam); }), backgroundColor: color('--geo-seam') },
       { label: 'Chute / rognure', data: steel.map(function (r) { return num(r.trim); }), backgroundColor: color('--geo-trim') },
       { label: 'Rive et rebut de bobine', data: steel.map(function (r) { return num(r.coil); }), backgroundColor: color('--geo-coil') } ] },
       options: { responsive: true, maintainAspectRatio: false, scales: {
-        x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: grid, title: { display: true, text: 'kg / 1 000 000 boîtes' } } },
+        x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: grid, title: { display: true, text: gettext('kg / 1 000 000 boîtes') } } },
         plugins: { legend: { position: 'bottom' } } } });
   }
   var b = document.getElementById('scrapChart');

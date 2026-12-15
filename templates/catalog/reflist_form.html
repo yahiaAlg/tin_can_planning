@@ -1,7 +1,7 @@
-{% extends "form_page.html" %}
+{% extends "form_page.html" %}{% load i18n %}
 {% block nav_active %}lists{% endblock %}
-{% block page_title %}{% if object.pk %}{{ list.title }} · {{ object.code }}{% else %}Nouvelle valeur — {{ list.title }}{% endif %}{% endblock %}
-{% block breadcrumb %}<div class="breadcrumb-app"><a href="{% url 'catalog:list_index' %}">Listes de valeurs</a><i class="bi bi-chevron-right" aria-hidden="true"></i><a href="{% url 'catalog:list_values' list.key %}">{{ list.title }}</a></div>{% endblock %}
+{% block page_title %}{% if object.pk %}{{ list.title }} · {{ object.code }}{% else %}{% trans "Nouvelle valeur —" %} {{ list.title }}{% endif %}{% endblock %}
+{% block breadcrumb %}<div class="breadcrumb-app"><a href="{% url 'catalog:list_index' %}">{% trans "Listes de valeurs" %}</a><i class="bi bi-chevron-right" aria-hidden="true"></i><a href="{% url 'catalog:list_values' list.key %}">{{ list.title }}</a></div>{% endblock %}
 {% block page_subtitle %}{{ list.description }}{% endblock %}
 {% block cancel_url %}{% url 'catalog:list_values' list.key %}{% endblock %}
 {% block form_extra %}

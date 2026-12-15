@@ -1,51 +1,51 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load planning_filters %}
 {% block nav_active %}machines{% endblock %}
-{% block page_title %}Machines{% endblock %}
-{% block page_subtitle %}Limites du contrôle de ligne et profils de cadence, avec leur document source{% endblock %}
-{% block page_actions %}{% if perms_map.manage_machines %}<a class="btn-app btn-primary-app" href="{% url 'catalog:machine_create' %}"><i class="bi bi-plus-lg"></i>Nouvelle machine</a>{% endif %}{% endblock %}
+{% block page_title %}{% trans "Machines" %}{% endblock %}
+{% block page_subtitle %}{% trans "Limites du contrôle de ligne et profils de cadence, avec leur document source" %}{% endblock %}
+{% block page_actions %}{% if perms_map.manage_machines %}<a class="btn-app btn-primary-app" href="{% url 'catalog:machine_create' %}"><i class="bi bi-plus-lg"></i>{% trans "Nouvelle machine" %}</a>{% endif %}{% endblock %}
 {% block content %}
 {% for m in machines %}
 <div class="card-app">
   <div class="card-head">
     <div><h2 class="card-title"><i class="bi bi-gear-wide-connected"></i><span class="mono">{{ m.code }}</span> — {{ m.name }}</h2>
       <div class="secondary">{{ m.vendor|default:"Constructeur non renseigné" }} · {{ m.get_role_display|fr }}</div></div>
-    {% if perms_map.manage_machines %}<a class="btn-app btn-sm-app" href="{% url 'catalog:machine_edit' m.pk %}"><i class="bi bi-pencil"></i>Modifier</a>{% endif %}
+    {% if perms_map.manage_machines %}<a class="btn-app btn-sm-app" href="{% url 'catalog:machine_edit' m.pk %}"><i class="bi bi-pencil"></i>{% trans "Modifier" %}</a>{% endif %}
   </div>
   <div class="row g-3">
     <div class="col-lg-5"><table class="table-app">
-      <thead><tr><th>Limite</th><th class="num">Valeur</th></tr></thead><tbody>
+      <thead><tr><th>{% trans "Limite" %}</th><th class="num">{% trans "Valeur" %}</th></tr></thead><tbody>
       {% for key, value in m.limits.items %}<tr><td>{{ key|limit_label }}</td><td class="num">{{ value|limit_value }}</td></tr>
-      {% empty %}<tr><td colspan="2" class="muted">Aucune limite saisie.</td></tr>{% endfor %}</tbody></table>
+      {% empty %}<tr><td colspan="2" class="muted">{% trans "Aucune limite saisie." %}</td></tr>{% endfor %}</tbody></table>
       <p class="muted mt-3 mb-0"><i class="bi bi-file-earmark-text me-1"></i>{{ m.source_document|default:"Document source non renseigné" }}{% if m.source_date %} · {{ m.source_date|date:"d/m/Y" }}{% endif %}</p></div>
     <div class="col-lg-7">
       <table class="table-app">
-        <thead><tr><th>Profil de cadence</th><th class="num">Feuilles/h</th><th class="num">Coups/min</th><th class="num">Coups/feuille</th><th class="num">m/min</th><th>Source</th><th></th></tr></thead>
+        <thead><tr><th>{% trans "Profil de cadence" %}</th><th class="num">{% trans "Feuilles/h" %}</th><th class="num">{% trans "Coups/min" %}</th><th class="num">{% trans "Coups/feuille" %}</th><th class="num">m/min</th><th>{% trans "Source" %}</th><th></th></tr></thead>
         <tbody>
         {% for p in m.profile_rows %}
           <tr {% if not p.is_active %}class="muted"{% endif %}>
-            <td>{{ p.label }}{% if p.is_default %} <span class="badge-app badge-valide"><i class="bi bi-star-fill" aria-hidden="true"></i>Par défaut</span>{% endif %}
-              {% if not p.is_active %} <span class="badge-app badge-brouillon">Archivé</span>{% endif %}
-              {% if p.locked %} <i class="bi bi-lock" title="Utilisé par un ordre émis" aria-label="Verrouillé"></i>{% endif %}</td>
+            <td>{{ p.label }}{% if p.is_default %} <span class="badge-app badge-valide"><i class="bi bi-star-fill" aria-hidden="true"></i>{% trans "Par défaut" %}</span>{% endif %}
+              {% if not p.is_active %} <span class="badge-app badge-brouillon">{% trans "Archivé" %}</span>{% endif %}
+              {% if p.locked %} <i class="bi bi-lock" title="{% trans "Utilisé par un ordre émis" %}" aria-label="{% trans "Verrouillé" %}"></i>{% endif %}</td>
             <td class="num">{{ p.max_sheets_per_hour|dn|default:"—" }}</td>
             <td class="num">{{ p.strokes_per_min|dn|default:"—" }}</td>
-            <td class="num">{% if p.strokes_per_min %}{% if p.strokes_per_sheet_mode == 'fixed' %}{{ p.strokes_per_sheet }}{% else %}colonnes{% endif %}{% else %}—{% endif %}</td>
+            <td class="num">{% if p.strokes_per_min %}{% if p.strokes_per_sheet_mode == 'fixed' %}{{ p.strokes_per_sheet }}{% else %}{% trans "colonnes" %}{% endif %}{% else %}—{% endif %}</td>
             <td class="num">{{ p.line_speed_m_min|dn|default:"—" }}</td>
             <td>{{ p.get_source_display|fr }}{% if p.source_date %} · {{ p.source_date|date:"d/m/Y" }}{% endif %}</td>
             <td class="actions">{% if perms_map.manage_machines %}
-              <a class="btn-app btn-sm-app" href="{% url 'catalog:profile_edit' p.pk %}"><i class="bi bi-pencil"></i>{% if p.locked %}Voir{% else %}Modifier{% endif %}</a>
+              <a class="btn-app btn-sm-app" href="{% url 'catalog:profile_edit' p.pk %}"><i class="bi bi-pencil"></i>{% if p.locked %}{% trans "Voir" %}{% else %}{% trans "Modifier" %}{% endif %}</a>
               {% if not p.is_default %}
-              <form method="post" action="{% url 'catalog:profile_archive' p.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app btn-sm-app" type="submit"><i class="bi bi-archive"></i>{% if p.is_active %}Archiver{% else %}Restaurer{% endif %}</button></form>
-              {% if not p.locked %}<form method="post" action="{% url 'catalog:profile_delete' p.pk %}" class="d-inline" onsubmit="return confirm('Supprimer ce profil ?')">{% csrf_token %}<button class="btn-app btn-sm-app" type="submit"><i class="bi bi-trash"></i>Supprimer</button></form>{% endif %}
+              <form method="post" action="{% url 'catalog:profile_archive' p.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app btn-sm-app" type="submit"><i class="bi bi-archive"></i>{% if p.is_active %}{% trans "Archiver" %}{% else %}{% trans "Restaurer" %}{% endif %}</button></form>
+              {% if not p.locked %}<form method="post" action="{% url 'catalog:profile_delete' p.pk %}" class="d-inline" onsubmit="return confirm('Supprimer ce profil ?')">{% csrf_token %}<button class="btn-app btn-sm-app" type="submit"><i class="bi bi-trash"></i>{% trans "Supprimer" %}</button></form>{% endif %}
               {% endif %}{% endif %}</td>
           </tr>
-        {% empty %}<tr><td colspan="7" class="muted">Aucun profil : la machine n'a pas de cadence, ses heures ne sont pas calculées.</td></tr>{% endfor %}
+        {% empty %}<tr><td colspan="7" class="muted">{% trans "Aucun profil : la machine n'a pas de cadence, ses heures ne sont pas calculées." %}</td></tr>{% endfor %}
         </tbody></table>
-      {% if perms_map.manage_machines %}<a class="btn-app btn-sm-app mt-2" href="{% url 'catalog:profile_create' m.pk %}"><i class="bi bi-plus-lg"></i>Nouveau profil</a>{% endif %}
+      {% if perms_map.manage_machines %}<a class="btn-app btn-sm-app mt-2" href="{% url 'catalog:profile_create' m.pk %}"><i class="bi bi-plus-lg"></i>{% trans "Nouveau profil" %}</a>{% endif %}
     </div>
   </div>
 </div>
 {% empty %}
-<div class="card-app">{% include "partials/empty.html" with icon="bi-gear-wide-connected" title="Aucune machine" hint="Sans machine, le contrôle de ligne n'est pas exécuté." %}</div>
+<div class="card-app">{% include "partials/empty.html" with icon="bi-gear-wide-connected" title=_("Aucune machine") hint=_("Sans machine, le contrôle de ligne n'est pas exécuté.") %}</div>
 {% endfor %}
 {% endblock %}

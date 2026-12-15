@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy
 from decimal import Decimal
 
 from django.conf import settings
@@ -16,9 +17,9 @@ class CompanyInformation(models.Model):
     # Identity
     name = models.CharField("raison sociale", max_length=200, default="K-PLAST")
     legal_form = models.CharField("forme juridique", max_length=50, blank=True)
-    activity = models.CharField("activité", max_length=200, blank=True)
+    activity = models.CharField(gettext_lazy("activité"), max_length=200, blank=True)
     department_name = models.CharField(
-        "service", max_length=100, default="Bureau des Méthodes",
+        "service", max_length=100, default=gettext_lazy("Bureau des Méthodes"),
         help_text="Shown in the header of the Mise au Mille.",
     )
     logo = models.ImageField(upload_to="company/", blank=True)
@@ -27,27 +28,27 @@ class CompanyInformation(models.Model):
     address = models.CharField("adresse", max_length=255, blank=True)
     postal_code = models.CharField("code postal", max_length=10, blank=True)
     city = models.CharField("ville", max_length=100, blank=True)
-    state_region = models.CharField("wilaya / région", max_length=100, blank=True)
-    country = models.CharField("pays", max_length=100, default="Algérie")
-    phone = models.CharField("téléphone", max_length=30, blank=True)
+    state_region = models.CharField(gettext_lazy("wilaya / région"), max_length=100, blank=True)
+    country = models.CharField("pays", max_length=100, default=gettext_lazy("Algérie"))
+    phone = models.CharField(gettext_lazy("téléphone"), max_length=30, blank=True)
     fax = models.CharField("fax", max_length=30, blank=True)
     email = models.EmailField(blank=True)
     website = models.URLField(blank=True)
 
     # Fiscal and legal identifiers
     nif = models.CharField("NIF", max_length=30, blank=True,
-                           help_text="Numéro d'identification fiscale")
+                           help_text=gettext_lazy("Numéro d'identification fiscale"))
     nis = models.CharField("NIS", max_length=30, blank=True,
-                           help_text="Numéro d'identification statistique")
+                           help_text=gettext_lazy("Numéro d'identification statistique"))
     rc_number = models.CharField("N° RC", max_length=30, blank=True,
-                                 help_text="Registre du commerce")
-    article_imposition = models.CharField("article d'imposition", max_length=30, blank=True)
+                                 help_text=gettext_lazy("Registre du commerce"))
+    article_imposition = models.CharField(gettext_lazy("article d'imposition"), max_length=30, blank=True)
     tva_number = models.CharField("N° TVA", max_length=30, blank=True)
     tva_rate = models.DecimalField(
         "taux de TVA (%)", max_digits=5, decimal_places=2, default=Decimal("19.00"),
         validators=[MinValueValidator(Decimal("0")), MaxValueValidator(Decimal("100"))],
     )
-    share_capital = dec(verbose_name="capital social", null=True, blank=True)
+    share_capital = dec(verbose_name=gettext_lazy("capital social"), null=True, blank=True)
     currency = models.CharField(max_length=3, choices=Currency.choices, default=Currency.DZD)
 
     # Banking

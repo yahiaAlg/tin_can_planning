@@ -1,20 +1,20 @@
-{% extends "form_page.html" %}
+{% extends "form_page.html" %}{% load i18n %}
 {% load static %}
 {% block nav_active %}psf{% endblock %}
-{% block page_title %}Constructeur de code PSF{% endblock %}
-{% block page_subtitle %}Le code de neuf caractères se calcule pendant la saisie ; la description est générée si elle reste vide.{% endblock %}
+{% block page_title %}{% trans "Constructeur de code PSF" %}{% endblock %}
+{% block page_subtitle %}{% trans "Le code de neuf caractères se calcule pendant la saisie ; la description est générée si elle reste vide." %}{% endblock %}
 {% block cancel_url %}{% url 'catalog:psf_list' %}{% endblock %}
 {% block form_extra %}
 <div class="card-app" id="psf-builder" data-url="{% url 'catalog:api_psf' %}">
   <div class="psf-builder" aria-live="polite">
-    <div class="psf-group" data-field="family"><div class="psf-cells"><span class="psf-cell" data-cell>·</span></div><span class="psf-label">Famille</span></div>
-    <div class="psf-group" data-field="sheet"><div class="psf-cells"><span class="psf-cell" data-cell>·</span><span class="psf-cell" data-cell>·</span></div><span class="psf-label">Dimension</span></div>
-    <div class="psf-group" data-field="nature"><div class="psf-cells"><span class="psf-cell" data-cell>·</span></div><span class="psf-label">Nature</span></div>
-    <div class="psf-group" data-field="ref_type cut_code"><div class="psf-cells"><span class="psf-cell" data-cell>·</span><span class="psf-cell" data-cell>·</span><span class="psf-cell" data-cell>·</span></div><span class="psf-label">Réf. et coupe</span></div>
-    <div class="psf-group" data-field="phase"><div class="psf-cells"><span class="psf-cell" data-cell>·</span></div><span class="psf-label">Phase</span></div>
-    <div class="psf-group" data-field="execution"><div class="psf-cells"><span class="psf-cell" data-cell>·</span></div><span class="psf-label">Exécution</span></div>
+    <div class="psf-group" data-field="family"><div class="psf-cells"><span class="psf-cell" data-cell>·</span></div><span class="psf-label">{% trans "Famille" %}</span></div>
+    <div class="psf-group" data-field="sheet"><div class="psf-cells"><span class="psf-cell" data-cell>·</span><span class="psf-cell" data-cell>·</span></div><span class="psf-label">{% trans "Dimension" %}</span></div>
+    <div class="psf-group" data-field="nature"><div class="psf-cells"><span class="psf-cell" data-cell>·</span></div><span class="psf-label">{% trans "Nature" %}</span></div>
+    <div class="psf-group" data-field="ref_type cut_code"><div class="psf-cells"><span class="psf-cell" data-cell>·</span><span class="psf-cell" data-cell>·</span><span class="psf-cell" data-cell>·</span></div><span class="psf-label">{% trans "Réf. et coupe" %}</span></div>
+    <div class="psf-group" data-field="phase"><div class="psf-cells"><span class="psf-cell" data-cell>·</span></div><span class="psf-label">{% trans "Phase" %}</span></div>
+    <div class="psf-group" data-field="execution"><div class="psf-cells"><span class="psf-cell" data-cell>·</span></div><span class="psf-label">{% trans "Exécution" %}</span></div>
   </div>
-  <p class="secondary mt-3 mb-0" id="psf-description">Renseignez les six segments pour lire le code en clair.</p>
+  <p class="secondary mt-3 mb-0" id="psf-description">{% trans "Renseignez les six segments pour lire le code en clair." %}</p>
   <div id="psf-messages" class="mt-2"></div>
 </div>
 {% endblock %}

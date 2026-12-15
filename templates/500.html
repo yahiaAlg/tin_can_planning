@@ -1,5 +1,5 @@
-{% extends "errors/_base.html" %}
-{% block title %}Erreur du serveur{% endblock %}
+{% extends "errors/_base.html" %}{% load i18n %}
+{% block title %}{% trans "Erreur du serveur" %}{% endblock %}
 {% block code %}500{% endblock %}
-{% block heading %}Erreur du serveur{% endblock %}
-{% block text %}Une erreur est survenue. L'équipe technique peut retrouver l'incident dans les journaux ; réessayez dans un instant.{% endblock %}
+{% block heading %}{% trans "Erreur du serveur" %}{% endblock %}
+{% block text %}{% trans "Une erreur est survenue. L'équipe technique peut retrouver l'incident dans les journaux ; réessayez dans un instant." %}{% endblock %}

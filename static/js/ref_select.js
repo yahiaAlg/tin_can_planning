@@ -54,15 +54,15 @@
     modalEl = document.createElement('div');
     modalEl.className = 'modal fade'; modalEl.tabIndex = -1; modalEl.setAttribute('aria-hidden', 'true');
     modalEl.innerHTML = '<div class="modal-dialog modal-dialog-centered"><div class="modal-content">' +
-      '<div class="modal-header"><h2 class="modal-title fs-6" id="qa-title"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button></div>' +
+      '<div class="modal-header"><h2 class="modal-title fs-6" id="qa-title"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="' + gettext('Fermer') + '"></button></div>' +
       '<div class="modal-body d-grid gap-3"><div id="qa-error" class="alert-app alert-err" hidden></div>' +
       '<div id="qa-parent" class="help-text" hidden></div>' +
-      '<div><label class="form-label-app" for="qa-code">Code <span class="req">*</span></label><input id="qa-code" class="form-control" autocomplete="off"><div class="help-text" id="qa-hint"></div></div>' +
-      '<div><label class="form-label-app" for="qa-label">Libellé (français) <span class="req">*</span></label><input id="qa-label" class="form-control" autocomplete="off"></div>' +
+      '<div><label class="form-label-app" for="qa-code">' + gettext('Code') + ' <span class="req">*</span></label><input id="qa-code" class="form-control" autocomplete="off"><div class="help-text" id="qa-hint"></div></div>' +
+      '<div><label class="form-label-app" for="qa-label">' + gettext('Libellé (français)') + ' <span class="req">*</span></label><input id="qa-label" class="form-control" autocomplete="off"></div>' +
       '<div id="qa-group-wrap" hidden><label class="form-label-app" for="qa-group"></label><input id="qa-group" class="form-control" list="qa-group-list" autocomplete="off"><datalist id="qa-group-list"></datalist></div>' +
       '<div id="qa-extra-wrap" hidden><label class="form-label-app" for="qa-extra"></label><input id="qa-extra" class="form-control" autocomplete="off"><div class="help-text" id="qa-extra-hint"></div></div>' +
-      '</div><div class="modal-footer"><button type="button" class="btn-app" data-bs-dismiss="modal">Annuler</button>' +
-      '<button type="button" class="btn-app btn-primary-app" id="qa-save"><i class="bi bi-check2"></i>Ajouter</button></div></div></div>';
+      '</div><div class="modal-footer"><button type="button" class="btn-app" data-bs-dismiss="modal">' + gettext('Annuler') + '</button>' +
+      '<button type="button" class="btn-app btn-primary-app" id="qa-save"><i class="bi bi-check2"></i>' + gettext('Ajouter') + '</button></div></div></div>';
     document.body.appendChild(modalEl);
     modal = new bootstrap.Modal(modalEl);
     $('qa-save').addEventListener('click', save);
@@ -81,7 +81,7 @@
     $('qa-hint').textContent = m.hint; fail('');
     var pw = $('qa-parent');
     if (m.parent) {
-      if (!state.parentCode) { pw.hidden = true; fail(m.parentLabel + ' : choisissez d\u2019abord une valeur dans le champ correspondant du formulaire.'); }
+      if (!state.parentCode) { pw.hidden = true; fail(m.parentLabel + gettext(' : choisissez d’abord une valeur dans le champ correspondant du formulaire.')); }
       else { pw.hidden = false; pw.textContent = m.parentLabel + ' : ' + state.parentCode; }
     } else pw.hidden = true;
     $('qa-group-wrap').hidden = !m.groupLabel; $('qa-extra-wrap').hidden = !m.extraLabel;
@@ -109,13 +109,13 @@
   function save() {
     var m = state.meta, body = { code: $('qa-code').value.trim(), label: $('qa-label').value.trim(),
       group: $('qa-group').value.trim(), extra: $('qa-extra').value.trim(), parent_code: state.parentCode };
-    if (!body.code || !body.label) return fail('Le code et le libellé sont obligatoires.');
+    if (!body.code || !body.label) return fail(gettext('Le code et le libellé sont obligatoires.'));
     $('qa-save').disabled = true;
     fetch(m.url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf() }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         $('qa-save').disabled = false;
-        if (!res.ok) return fail(res.j.error || 'Enregistrement impossible.');
+        if (!res.ok) return fail(res.j.error || gettext('Enregistrement impossible.'));
         document.querySelectorAll('select[data-ref-list="' + state.sel.dataset.refList + '"]').forEach(function (s) {
           if (s.dataset.refNoadd) return;
           addOption(s, res.j, s === state.sel);
@@ -123,7 +123,7 @@
         state.sel.dispatchEvent(new Event('change', { bubbles: true }));
         modal.hide();
       })
-      .catch(function () { $('qa-save').disabled = false; fail('Le serveur ne répond pas.'); });
+      .catch(function () { $('qa-save').disabled = false; fail(gettext('Le serveur ne répond pas.')); });
   }
   function decorate(sel) {
     if (sel.dataset.refDone || sel.dataset.refBare) return; sel.dataset.refDone = '1';
@@ -139,7 +139,7 @@
     var url = manage || (m && m.manage);
     if (url) {
       var a = document.createElement('a'); a.className = 'btn-app btn-icon ref-manage'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
-      a.title = 'Gérer cette liste (nouvel onglet)'; a.setAttribute('aria-label', a.title); a.innerHTML = '<i class="bi bi-gear"></i>';
+      a.title = gettext('Gérer cette liste (nouvel onglet)'); a.setAttribute('aria-label', a.title); a.innerHTML = '<i class="bi bi-gear"></i>';
       wrap.appendChild(a);
     }
   }

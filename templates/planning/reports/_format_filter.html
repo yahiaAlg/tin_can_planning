@@ -1,3 +1,3 @@
-<div class="mb-3"><label class="form-label-app" for="f-fmt">Code du format</label>
-  <select class="form-select" id="f-fmt" name="fmt"><option value="">Tous les formats</option>
+{% load i18n %}<div class="mb-3"><label class="form-label-app" for="f-fmt">{% trans "Code du format" %}</label>
+  <select class="form-select" id="f-fmt" name="fmt"><option value="">{% trans "Tous les formats" %}</option>
     {% for code in formats %}<option value="{{ code }}"{% if filters.fmt == code %} selected{% endif %}>{{ code }}</option>{% endfor %}</select></div>

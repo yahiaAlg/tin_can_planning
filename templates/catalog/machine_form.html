@@ -1,31 +1,31 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load static planning_filters %}
 {% block nav_active %}machines{% endblock %}
-{% block page_title %}{% if object %}{{ object.code }}{% else %}Nouvelle machine{% endif %}{% endblock %}
-{% block page_subtitle %}Les limites se saisissent ligne par ligne ; le contrôle de ligne les lit par leur nom.{% endblock %}
+{% block page_title %}{% if object %}{{ object.code }}{% else %}{% trans "Nouvelle machine" %}{% endif %}{% endblock %}
+{% block page_subtitle %}{% trans "Les limites se saisissent ligne par ligne ; le contrôle de ligne les lit par leur nom." %}{% endblock %}
 {% block content %}
 <form method="post" id="machine-form" novalidate>
   {% csrf_token %}
   <div class="row g-3"><div class="col-xl-10">
     <div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i><div>
-      <strong>HL1200</strong> (découpe de bobine) : largeur de bobine, longueur de feuille, épaisseur.<br>
-      <strong>MS4</strong> (vernissage / impression) : petit côté, grand côté, épaisseur, zone d'impression.<br>
-      <strong>SGS120</strong> (découpe des flans) : largeur et longueur de feuille, épaisseur, diamètre, hauteur de flan, bandes.<br>
-      Les cadences ne se saisissent plus ici : elles sont dans les profils de cadence de la machine.</div></div>
+      <strong>HL1200</strong> {% trans "(découpe de bobine) : largeur de bobine, longueur de feuille, épaisseur." %}<br>
+      <strong>MS4</strong> {% trans "(vernissage / impression) : petit côté, grand côté, épaisseur, zone d'impression." %}<br>
+      <strong>SGS120</strong> {% trans "(découpe des flans) : largeur et longueur de feuille, épaisseur, diamètre, hauteur de flan, bandes." %}<br>
+      {% trans "Les cadences ne se saisissent plus ici : elles sont dans les profils de cadence de la machine." %}</div></div>
 
     <div class="card-app">
-      <div class="card-head"><h2 class="card-title"><i class="bi bi-gear-wide-connected"></i>Machine</h2></div>
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-gear-wide-connected"></i>{% trans "Machine" %}</h2></div>
       {% include "partials/form.html" %}
     </div>
 
     <div class="card-app flush">
-      <div class="card-head"><h2 class="card-title"><i class="bi bi-sliders2"></i>Limites</h2>
-        {% if ref_manage.machine_limit %}<a class="btn-app btn-sm-app" href="{% url 'catalog:list_values' 'machine_limit' %}" target="_blank" rel="noopener"><i class="bi bi-gear"></i>Gérer les paramètres</a>{% endif %}</div>
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-sliders2"></i>{% trans "Limites" %}</h2>
+        {% if ref_manage.machine_limit %}<a class="btn-app btn-sm-app" href="{% url 'catalog:list_values' 'machine_limit' %}" target="_blank" rel="noopener"><i class="bi bi-gear"></i>{% trans "Gérer les paramètres" %}</a>{% endif %}</div>
       {{ formset.management_form }}
       {% if formset.non_form_errors %}<div class="alert-app alert-err mx-3" id="limits-nonform-errors"><i class="bi bi-x-octagon" aria-hidden="true"></i><div>{% for e in formset.non_form_errors %}<div>{{ e }}</div>{% endfor %}</div></div>{% endif %}
       <div class="table-wrap">
         <table class="table-app limits-table">
-          <thead><tr><th>Paramètre</th><th>Type</th><th>Min</th><th>Max</th><th>Valeur</th><th>Unité</th><th class="delete-col"><span class="visually-hidden">Supprimer</span></th></tr></thead>
+          <thead><tr><th>{% trans "Paramètre" %}</th><th>{% trans "Type" %}</th><th>Min</th><th>Max</th><th>{% trans "Valeur" %}</th><th>{% trans "Unité" %}</th><th class="delete-col"><span class="visually-hidden">{% trans "Supprimer" %}</span></th></tr></thead>
           <tbody id="limits-tbody">
           {% for lf in formset %}
             {% include "catalog/_limit_row.html" with lf=lf index=forloop.counter0 %}
@@ -34,14 +34,14 @@
         </table>
       </div>
       <template id="limit-empty-row">{% include "catalog/_limit_row.html" with lf=formset.empty_form index="__prefix__" empty=True %}</template>
-      <div class="p-3 pt-2"><button type="button" class="add-line-btn" id="add-limit"><i class="bi bi-plus-circle me-1"></i>Ajouter une limite</button></div>
-      {% if preserved %}<div class="alert-app alert-warn mx-3"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div>Entrées d'un ancien format conservées telles quelles : {% for k in preserved %}<code>{{ k }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}.</div></div>{% endif %}
-      <details class="px-3 pb-3"><summary class="secondary">Aperçu JSON (lecture seule)</summary><pre class="trail mt-2 mb-0" id="limits-json" aria-live="polite"></pre></details>
+      <div class="p-3 pt-2"><button type="button" class="add-line-btn" id="add-limit"><i class="bi bi-plus-circle me-1"></i>{% trans "Ajouter une limite" %}</button></div>
+      {% if preserved %}<div class="alert-app alert-warn mx-3"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div>{% trans "Entrées d'un ancien format conservées telles quelles :" %} {% for k in preserved %}<code>{{ k }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}.</div></div>{% endif %}
+      <details class="px-3 pb-3"><summary class="secondary">{% trans "Aperçu JSON (lecture seule)" %}</summary><pre class="trail mt-2 mb-0" id="limits-json" aria-live="polite"></pre></details>
     </div>
 
     <div class="form-actions">
-      <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>Enregistrer</button>
-      <a class="btn-app" href="{% url 'catalog:machine_list' %}">Annuler</a>
+      <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>{% trans "Enregistrer" %}</button>
+      <a class="btn-app" href="{% url 'catalog:machine_list' %}">{% trans "Annuler" %}</a>
     </div>
   </div></div>
 </form>

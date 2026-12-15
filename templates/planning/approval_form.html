@@ -1,9 +1,9 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load planning_filters %}
 {% block nav_active %}approvals{% endblock %}
-{% block page_title %}Approbation de {{ order.reference }}{% endblock %}
+{% block page_title %}{% trans "Approbation de" %} {{ order.reference }}{% endblock %}
 {% block page_subtitle %}{% status_badge 'order' order.status %} <span class="chip ms-1 mono">{{ order.can_format.code }} v{{ order.format_version }}</span>{% endblock %}
-{% block page_actions %}<a class="btn-app" href="{% url 'planning:order_detail' order.pk %}"><i class="bi bi-eye"></i>Voir l'ordre</a>{% endblock %}
+{% block page_actions %}<a class="btn-app" href="{% url 'planning:order_detail' order.pk %}"><i class="bi bi-eye"></i>{% trans "Voir l'ordre" %}</a>{% endblock %}
 {% block content %}
 <div class="row g-3">
   <div class="col-xl-7">
@@ -11,33 +11,33 @@
     <form method="post" class="card-app" novalidate>
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="alert-app alert-err" role="alert"><i class="bi bi-x-octagon" aria-hidden="true"></i><div>{% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}</div></div>{% endif %}
-      <label class="form-label-app" for="{{ form.comment.id_for_label }}">Commentaire</label>
+      <label class="form-label-app" for="{{ form.comment.id_for_label }}">{% trans "Commentaire" %}</label>
       {{ form.comment|ctl }}
-      <div class="help-text">Facultatif. Il est conservé avec la décision, qui n'est plus modifiable ensuite.</div>
+      <div class="help-text">{% trans "Facultatif. Il est conservé avec la décision, qui n'est plus modifiable ensuite." %}</div>
       {% for e in form.decision.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
-      <div class="alert-app alert-warn mt-3 mb-0"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div><strong>Rejeter</strong> renvoie l'ordre à l'état Brouillon pour correction. <strong>Approuver</strong> laisse le planificateur émettre l'ordre.</div></div>
+      <div class="alert-app alert-warn mt-3 mb-0"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div><strong>{% trans "Rejeter" %}</strong> {% trans "renvoie l'ordre à l'état Brouillon pour correction." %} <strong>{% trans "Approuver" %}</strong> {% trans "laisse le planificateur émettre l'ordre." %}</div></div>
       <div class="form-actions">
-        <button class="btn-app btn-validate" type="submit" name="decision" value="approved"><i class="bi bi-check2-circle"></i>Approuver</button>
-        <button class="btn-app btn-danger-app" type="submit" name="decision" value="rejected"><i class="bi bi-x-circle"></i>Rejeter</button>
-        <a class="btn-app" href="{% url 'planning:approval_list' %}">Retour</a>
+        <button class="btn-app btn-validate" type="submit" name="decision" value="approved"><i class="bi bi-check2-circle"></i>{% trans "Approuver" %}</button>
+        <button class="btn-app btn-danger-app" type="submit" name="decision" value="rejected"><i class="bi bi-x-circle"></i>{% trans "Rejeter" %}</button>
+        <a class="btn-app" href="{% url 'planning:approval_list' %}">{% trans "Retour" %}</a>
       </div>
     </form>
   </div>
   <div class="col-xl-5">
     <div class="card-app">
-      <div class="card-head"><h2 class="card-title"><i class="bi bi-clipboard-check"></i>Chiffres de l'ordre</h2></div>
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-clipboard-check"></i>{% trans "Chiffres de l'ordre" %}</h2></div>
       <div class="d-flex gap-4 flex-wrap mb-3">
-        <div><div class="metric">{{ summary.scrap_pct|pct2 }}</div><div class="metric-label">rebut acier estimé</div></div>
-        <div><div class="metric">{{ summary.approval_threshold_pct|pct2 }}</div><div class="metric-label">seuil</div></div>
-        <div><div class="metric">{{ order.scrap_tolerance_pct|pct2 }}</div><div class="metric-label">tolérance</div></div>
+        <div><div class="metric">{{ summary.scrap_pct|pct2 }}</div><div class="metric-label">{% trans "rebut acier estimé" %}</div></div>
+        <div><div class="metric">{{ summary.approval_threshold_pct|pct2 }}</div><div class="metric-label">{% trans "seuil" %}</div></div>
+        <div><div class="metric">{{ order.scrap_tolerance_pct|pct2 }}</div><div class="metric-label">{% trans "tolérance" %}</div></div>
       </div>
       <dl class="dl-grid">
-        <div><dt>Quantité</dt><dd>{{ order.quantity|qty }}</dd></div>
-        <div><dt>Feuilles</dt><dd>{{ summary.sheets|qty:'sheets' }}</dd></div>
-        <div><dt>Acier brut</dt><dd>{{ summary.steel_kg.gross|qty:'kg' }} kg</dd></div>
-        <div><dt>Disposition</dt><dd>{{ order.get_nesting_layout_display|fr }}</dd></div>
-        <div><dt>Demandeur</dt><dd>{{ approval.requested_by.get_username|default:"—" }}</dd></div>
-        <div><dt>Motif</dt><dd>{% for reason in summary.approval_reasons %}{% if reason == 'tolerance' %}Tolérance{% else %}Rebut acier{% endif %}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd></div>
+        <div><dt>{% trans "Quantité" %}</dt><dd>{{ order.quantity|qty }}</dd></div>
+        <div><dt>{% trans "Feuilles" %}</dt><dd>{{ summary.sheets|qty:'sheets' }}</dd></div>
+        <div><dt>{% trans "Acier brut" %}</dt><dd>{{ summary.steel_kg.gross|qty:'kg' }} kg</dd></div>
+        <div><dt>{% trans "Disposition" %}</dt><dd>{{ order.get_nesting_layout_display|fr }}</dd></div>
+        <div><dt>{% trans "Demandeur" %}</dt><dd>{{ approval.requested_by.get_username|default:"—" }}</dd></div>
+        <div><dt>{% trans "Motif" %}</dt><dd>{% for reason in summary.approval_reasons %}{% if reason == 'tolerance' %}{% trans "Tolérance" %}{% else %}{% trans "Rebut acier" %}{% endif %}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd></div>
       </dl>
     </div>
   </div>

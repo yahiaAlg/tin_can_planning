@@ -1,19 +1,19 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load static planning_filters %}
 {% block nav_active %}formats{% endblock %}
-{% block page_title %}Consommables — {{ format.code }} <span class="chip mono align-middle">v{{ format.version }}</span>{% endblock %}
-{% block page_subtitle %}Azote, vernis de soudure, poudre et fil de cuivre, par boîte. Les taux estimés portent en permanence le badge ± 10 %.{% endblock %}
+{% block page_title %}{% trans "Consommables —" %} {{ format.code }} <span class="chip mono align-middle">v{{ format.version }}</span>{% endblock %}
+{% block page_subtitle %}{% trans "Azote, vernis de soudure, poudre et fil de cuivre, par boîte. Les taux estimés portent en permanence le badge ± 10 %." %}{% endblock %}
 {% block content %}
 <div class="card-app">
-  <div class="card-head"><h2 class="card-title"><i class="bi bi-toggles"></i>Mode des consommables</h2></div>
+  <div class="card-head"><h2 class="card-title"><i class="bi bi-toggles"></i>{% trans "Mode des consommables" %}</h2></div>
   <form method="post" action="{% url 'formats:estimate' format.pk %}" id="estimate-form" class="d-flex gap-3 align-items-center flex-wrap">
     {% csrf_token %}
-    <div class="seg-toggle" role="radiogroup" aria-label="Mode des consommables">
-      <input type="radio" id="mode-manual" name="mode" value="manual" {% if format.consumable_mode == 'manual' %}checked{% endif %}><label for="mode-manual">Manuel</label>
-      <input type="radio" id="mode-estimated" name="mode" value="estimated" {% if format.consumable_mode == 'estimated' %}checked{% endif %}><label for="mode-estimated">Estimé <span class="badge-estimate"><i class="bi bi-info-circle" aria-hidden="true"></i>± 10 %</span></label>
+    <div class="seg-toggle" role="radiogroup" aria-label="{% trans "Mode des consommables" %}">
+      <input type="radio" id="mode-manual" name="mode" value="manual" {% if format.consumable_mode == 'manual' %}checked{% endif %}><label for="mode-manual">{% trans "Manuel" %}</label>
+      <input type="radio" id="mode-estimated" name="mode" value="estimated" {% if format.consumable_mode == 'estimated' %}checked{% endif %}><label for="mode-estimated">{% trans "Estimé" %} <span class="badge-estimate"><i class="bi bi-info-circle" aria-hidden="true"></i>± 10 %</span></label>
     </div>
-    <button class="btn-app" type="submit"><i class="bi bi-magic"></i>Proposer les taux estimés</button>
-    <span class="help-text mb-0">Les taux déjà saisis ne sont jamais écrasés. Passez une ligne en « Mesuré » pour retirer son badge.</span>
+    <button class="btn-app" type="submit"><i class="bi bi-magic"></i>{% trans "Proposer les taux estimés" %}</button>
+    <span class="help-text mb-0">{% trans "Les taux déjà saisis ne sont jamais écrasés. Passez une ligne en « Mesuré » pour retirer son badge." %}</span>
   </form>
 </div>
 
@@ -21,14 +21,14 @@
   {% csrf_token %}{{ formset.management_form }}
   {% if formset.non_form_errors %}<div class="alert-app alert-err m-3" role="alert"><i class="bi bi-x-octagon" aria-hidden="true"></i><div>{{ formset.non_form_errors }}</div></div>{% endif %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>Matière</th><th>Taux par boîte</th><th>Source</th><th>Erreur du modèle (%)</th><th></th></tr></thead>
+    <thead><tr><th>{% trans "Matière" %}</th><th>{% trans "Taux par boîte" %}</th><th>{% trans "Source" %}</th><th>{% trans "Erreur du modèle (%)" %}</th><th></th></tr></thead>
     <tbody id="consumable-rows">{% for form in formset %}{% include "formats/_consumable_row.html" %}{% endfor %}</tbody>
   </table></div>
   <template id="consumable-empty">{% include "formats/_consumable_row.html" with form=formset.empty_form %}</template>
   <div class="form-actions p-3">
-    <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>Enregistrer</button>
-    <button class="btn-app" type="button" id="add-consumable"><i class="bi bi-plus-lg"></i>Ajouter une ligne</button>
-    <a class="btn-app" href="{% url 'formats:detail' format.pk %}">Annuler</a>
+    <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>{% trans "Enregistrer" %}</button>
+    <button class="btn-app" type="button" id="add-consumable"><i class="bi bi-plus-lg"></i>{% trans "Ajouter une ligne" %}</button>
+    <a class="btn-app" href="{% url 'formats:detail' format.pk %}">{% trans "Annuler" %}</a>
   </div>
 </form>
 {% endblock %}

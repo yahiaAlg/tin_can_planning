@@ -1,13 +1,13 @@
-{% load planning_filters %}
+{% load planning_filters i18n %}
 <header class="topbar">
   <button type="button" class="btn-app btn-icon nav-toggle" id="nav-toggle" aria-controls="sidebar" aria-expanded="false"
-          data-label-open="{% if language == 'en' %}Open the menu{% else %}Ouvrir le menu{% endif %}" data-label-close="{% if language == 'en' %}Close the menu{% else %}Fermer le menu{% endif %}"
-          aria-label="{% if language == 'en' %}Open the menu{% else %}Ouvrir le menu{% endif %}"><i class="bi bi-list" aria-hidden="true"></i></button>
+          data-label-open="{% trans "Ouvrir le menu" %}" data-label-close="{% trans "Fermer le menu" %}"
+          aria-label="{% trans "Ouvrir le menu" %}"><i class="bi bi-list" aria-hidden="true"></i></button>
   <span class="secondary dept">{% if company %}{{ company.department_name }}{% endif %}</span>
   <span class="spacer"></span>
   <form class="inline" action="{% url 'set_language' %}" method="post">{% csrf_token %}
     <input type="hidden" name="next" value="{{ request.get_full_path }}">
-    <span class="lang-switch" role="group" aria-label="Langue">
+    <span class="lang-switch" role="group" aria-label="{% trans "Langue" %}">
       <button type="submit" name="language" value="fr" class="{% if language == 'fr' %}active{% endif %}">FR</button>
       <button type="submit" name="language" value="en" class="{% if language == 'en' %}active{% endif %}">EN</button>
     </span>
@@ -19,7 +19,7 @@
     <small>{{ user_role|role_label }}</small>
   </span>
   <form class="inline" action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}
-    <button class="btn-app btn-icon" type="submit" title="Se déconnecter" aria-label="Se déconnecter"><i class="bi bi-box-arrow-right"></i></button>
+    <button class="btn-app btn-icon" type="submit" title="{% trans "Se déconnecter" %}" aria-label="{% trans "Se déconnecter" %}"><i class="bi bi-box-arrow-right"></i></button>
   </form>
   {% endif %}
 </header>

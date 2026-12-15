@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load l10n planning_filters %}
 {% block nav_active %}formats{% endblock %}
 {% block page_title %}{{ format.code }} <span class="chip mono align-middle">v{{ format.version }}</span>{% endblock %}
@@ -6,18 +6,18 @@
 {% block page_actions %}
 {% if format.status == 'draft' %}
   {% if perms_map.manage_catalog %}
-    <a class="btn-app" href="{% url 'formats:edit' format.pk %}"><i class="bi bi-pencil"></i>Modifier</a>
-    <a class="btn-app" href="{% url 'formats:consumables' format.pk %}"><i class="bi bi-droplet-half"></i>Consommables</a>
+    <a class="btn-app" href="{% url 'formats:edit' format.pk %}"><i class="bi bi-pencil"></i>{% trans "Modifier" %}</a>
+    <a class="btn-app" href="{% url 'formats:consumables' format.pk %}"><i class="bi bi-droplet-half"></i>{% trans "Consommables" %}</a>
   {% endif %}
   {% if perms_map.release_format %}
-    <a class="btn-app" href="{% url 'formats:calibration_edit' format.pk %}"><i class="bi bi-rulers"></i>Valeurs imprimées</a>
-    {% if calibration %}<form method="post" action="{% url 'formats:calibrate' format.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app" type="submit"><i class="bi bi-calculator"></i>Lancer l'étalonnage</button></form>{% endif %}
-    <a class="btn-app" href="{% url 'formats:confirm_yield' format.pk %}"><i class="bi bi-patch-check"></i>Confirmer le rendement</a>
-    <form method="post" action="{% url 'formats:release' format.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app btn-validate" type="submit"><i class="bi bi-check2-circle"></i>Valider le format</button></form>
+    <a class="btn-app" href="{% url 'formats:calibration_edit' format.pk %}"><i class="bi bi-rulers"></i>{% trans "Valeurs imprimées" %}</a>
+    {% if calibration %}<form method="post" action="{% url 'formats:calibrate' format.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app" type="submit"><i class="bi bi-calculator"></i>{% trans "Lancer l'étalonnage" %}</button></form>{% endif %}
+    <a class="btn-app" href="{% url 'formats:confirm_yield' format.pk %}"><i class="bi bi-patch-check"></i>{% trans "Confirmer le rendement" %}</a>
+    <form method="post" action="{% url 'formats:release' format.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app btn-validate" type="submit"><i class="bi bi-check2-circle"></i>{% trans "Valider le format" %}</button></form>
   {% endif %}
 {% elif format.status == 'released' and perms_map.manage_catalog %}
-  <form method="post" action="{% url 'formats:new_version' format.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app btn-primary-app" type="submit"><i class="bi bi-layers"></i>Nouvelle version</button></form>
-  <form method="post" action="{% url 'formats:archive' format.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app" type="submit"><i class="bi bi-archive"></i>Archiver</button></form>
+  <form method="post" action="{% url 'formats:new_version' format.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app btn-primary-app" type="submit"><i class="bi bi-layers"></i>{% trans "Nouvelle version" %}</button></form>
+  <form method="post" action="{% url 'formats:archive' format.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app" type="submit"><i class="bi bi-archive"></i>{% trans "Archiver" %}</button></form>
 {% endif %}
 {% endblock %}
 {% block content %}
@@ -25,51 +25,51 @@
 <div class="col-xl-8">
 
   <div class="card-app">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-sliders"></i>Paramètres</h2></div>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-sliders"></i>{% trans "Paramètres" %}</h2></div>
     <dl class="dl-grid">
-      <div><dt>Diamètre</dt><dd>{{ format.diameter_mm|dn }} mm</dd></div>
-      <div><dt>Hauteur</dt><dd>{{ format.height_mm|dn }} mm</dd></div>
-      <div><dt>Feuille</dt><dd class="mono">{{ format.sheet.code }} · {{ format.sheet.width_mm|dn }} × {{ format.sheet.length_mm|dn }} mm</dd></div>
-      <div><dt>Épaisseur</dt><dd>{{ format.sheet.thickness_mm|dn }} mm · {{ format.sheet.get_nature_display|fr }}{% if format.sheet.grade %} · {{ format.sheet.grade }}{% endif %}</dd></div>
-      <div><dt>Recouvrement de soudure w</dt><dd>{{ format.seam_overlap_mm|dn }} mm</dd></div>
-      <div><dt>Pont s</dt><dd>{{ format.web_mm|dn }} mm</dd></div>
-      <div><dt>Approvisionnement par défaut</dt><dd>{{ format.sheet.get_default_supply_display|fr }}</dd></div>
-      <div><dt>Boîtes par palette</dt><dd>{{ format.cans_per_pallet|qty }}</dd></div>
-      <div><dt>Intercalaires par palette</dt><dd>{{ format.pads_per_pallet|qty }}</dd></div>
-      <div><dt>Fond</dt><dd>{{ format.bottom_end.reference }}</dd></div>
-      <div><dt>Couvercle</dt><dd>{{ format.top_lid.reference }}</dd></div>
-      <div><dt>Consommables</dt><dd>{{ format.get_consumable_mode_display|fr }}</dd></div>
+      <div><dt>{% trans "Diamètre" %}</dt><dd>{{ format.diameter_mm|dn }} mm</dd></div>
+      <div><dt>{% trans "Hauteur" %}</dt><dd>{{ format.height_mm|dn }} mm</dd></div>
+      <div><dt>{% trans "Feuille" %}</dt><dd class="mono">{{ format.sheet.code }} · {{ format.sheet.width_mm|dn }} × {{ format.sheet.length_mm|dn }} mm</dd></div>
+      <div><dt>{% trans "Épaisseur" %}</dt><dd>{{ format.sheet.thickness_mm|dn }} mm · {{ format.sheet.get_nature_display|fr }}{% if format.sheet.grade %} · {{ format.sheet.grade }}{% endif %}</dd></div>
+      <div><dt>{% trans "Recouvrement de soudure w" %}</dt><dd>{{ format.seam_overlap_mm|dn }} mm</dd></div>
+      <div><dt>{% trans "Pont s" %}</dt><dd>{{ format.web_mm|dn }} mm</dd></div>
+      <div><dt>{% trans "Approvisionnement par défaut" %}</dt><dd>{{ format.sheet.get_default_supply_display|fr }}</dd></div>
+      <div><dt>{% trans "Boîtes par palette" %}</dt><dd>{{ format.cans_per_pallet|qty }}</dd></div>
+      <div><dt>{% trans "Intercalaires par palette" %}</dt><dd>{{ format.pads_per_pallet|qty }}</dd></div>
+      <div><dt>{% trans "Fond" %}</dt><dd>{{ format.bottom_end.reference }}</dd></div>
+      <div><dt>{% trans "Couvercle" %}</dt><dd>{{ format.top_lid.reference }}</dd></div>
+      <div><dt>{% trans "Consommables" %}</dt><dd>{{ format.get_consumable_mode_display|fr }}</dd></div>
     </dl>
   </div>
 
   <div class="card-app">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-grid-3x3-gap"></i>Rendement de la feuille</h2>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-grid-3x3-gap"></i>{% trans "Rendement de la feuille" %}</h2>
       {% if geometry.flag %}{% status_badge 'flag' geometry.flag %}{% endif %}</div>
     <div class="d-flex gap-4 flex-wrap mb-3">
-      <div><div class="metric">{{ geometry.n_geo|qty }}</div><div class="metric-label">flans par feuille (géométrique)</div></div>
-      <div><div class="metric">{{ geometry.n_cal|qty }}</div><div class="metric-label">flans par feuille (étalonné)</div></div>
-      <div><div class="metric">{{ geometry.flan_width_mm|num:1 }} × {{ geometry.flan_height_mm|num:1 }}</div><div class="metric-label">flan (mm)</div></div>
-      {% if geometry.max_overlap_mm %}<div><div class="metric">{{ geometry.max_overlap_mm|num:2 }}</div><div class="metric-label">recouvrement max. (mm)</div></div>{% endif %}
+      <div><div class="metric">{{ geometry.n_geo|qty }}</div><div class="metric-label">{% trans "flans par feuille (géométrique)" %}</div></div>
+      <div><div class="metric">{{ geometry.n_cal|qty }}</div><div class="metric-label">{% trans "flans par feuille (étalonné)" %}</div></div>
+      <div><div class="metric">{{ geometry.flan_width_mm|num:1 }} × {{ geometry.flan_height_mm|num:1 }}</div><div class="metric-label">{% trans "flan (mm)" %}</div></div>
+      {% if geometry.max_overlap_mm %}<div><div class="metric">{{ geometry.max_overlap_mm|num:2 }}</div><div class="metric-label">{% trans "recouvrement max. (mm)" %}</div></div>{% endif %}
     </div>
-    {% if geometry.flag == 'opportunity' %}<div class="alert-app alert-info"><i class="bi bi-lightbulb" aria-hidden="true"></i><div><strong>W-CAL-OPP</strong> : {{ geometry.n_geo|qty }} flans tiennent géométriquement contre {{ geometry.n_cal|qty }} étalonnés.</div></div>
-    {% elif geometry.flag == 'error' %}<div class="alert-app alert-err"><i class="bi bi-x-octagon" aria-hidden="true"></i><div><strong>W-CAL-ERR</strong> : le rendement étalonné est impossible (géométrique {{ geometry.n_geo|qty }}).</div></div>{% endif %}
+    {% if geometry.flag == 'opportunity' %}<div class="alert-app alert-info"><i class="bi bi-lightbulb" aria-hidden="true"></i><div><strong>W-CAL-OPP</strong> {% blocktrans trimmed with n_geo=geometry.n_geo|qty n_cal=geometry.n_cal|qty %}: {{ n_geo }} flans tiennent géométriquement contre {{ n_cal }} étalonnés.{% endblocktrans %}</div></div>
+    {% elif geometry.flag == 'error' %}<div class="alert-app alert-err"><i class="bi bi-x-octagon" aria-hidden="true"></i><div><strong>W-CAL-ERR</strong> {% blocktrans trimmed with n_geo=geometry.n_geo|qty %}: le rendement étalonné est impossible (géométrique {{ n_geo }}).{% endblocktrans %}</div></div>{% endif %}
     {% if geometry.loss %}
-    <div class="loss-bar" role="img" aria-label="Répartition de la surface de la feuille">
+    <div class="loss-bar" role="img" aria-label="{% trans "Répartition de la surface de la feuille" %}">
       <span class="seg-net" style="inline-size:{{ geometry.loss.net|unlocalize }}%"></span>
       <span class="seg-seam" style="inline-size:{{ geometry.loss.seam|unlocalize }}%"></span>
       <span class="seg-trim" style="inline-size:{{ geometry.loss.trim|unlocalize }}%"></span>
     </div>
     <div class="legend mt-2">
-      <span><i class="sw" style="background:var(--geo-net)"></i>Net {{ geometry.loss.net|pct2 }}</span>
-      <span><i class="sw" style="background:var(--geo-seam)"></i>Recouvrement {{ geometry.loss.seam|pct2 }}</span>
-      <span><i class="sw" style="background:var(--geo-trim)"></i>Rognure {{ geometry.loss.trim|pct2 }}</span>
+      <span><i class="sw" style="background:var(--geo-net)"></i>{% blocktrans trimmed with net=geometry.loss.net|pct2 %}Net {{ net }}{% endblocktrans %}</span>
+      <span><i class="sw" style="background:var(--geo-seam)"></i>{% blocktrans trimmed with seam=geometry.loss.seam|pct2 %}Recouvrement {{ seam }}{% endblocktrans %}</span>
+      <span><i class="sw" style="background:var(--geo-trim)"></i>{% blocktrans trimmed with trim=geometry.loss.trim|pct2 %}Rognure {{ trim }}{% endblocktrans %}</span>
     </div>
     {% endif %}
   </div>
 
   <div class="card-app">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-diagram-3"></i>Gamme de fabrication</h2>
-      {% if perms_map.manage_machines %}<a class="btn-app btn-sm-app" href="{% url 'formats:routing' format.pk %}"><i class="bi bi-pencil"></i>Modifier</a>{% endif %}</div>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-diagram-3"></i>{% trans "Gamme de fabrication" %}</h2>
+      {% if perms_map.manage_machines %}<a class="btn-app btn-sm-app" href="{% url 'formats:routing' format.pk %}"><i class="bi bi-pencil"></i>{% trans "Modifier" %}</a>{% endif %}</div>
     {% if routing %}
     <div class="stepper" role="list">
       {% for step in routing %}
@@ -77,58 +77,58 @@
         <div class="step-label">{{ step.get_stage_display|fr }}</div><div class="step-machine">{{ step|stage_caption }}</div>{% if step.rate_profile_id %}<div class="step-profile muted">{{ step.rate_profile.label }}</div>{% endif %}</div>
       {% endfor %}
     </div>
-    <div class="muted mt-2">L'ordre des sept phases est fixe.</div>
-    {% else %}{% include "partials/empty.html" with icon="bi-diagram-3" title="Gamme non définie" hint="Elle est créée avec le format." %}{% endif %}
+    <div class="muted mt-2">{% trans "L'ordre des sept phases est fixe." %}</div>
+    {% else %}{% include "partials/empty.html" with icon="bi-diagram-3" title=_("Gamme non définie") hint=_("Elle est créée avec le format.") %}{% endif %}
   </div>
 
   <div class="card-app flush">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-droplet-half"></i>Consommables par boîte</h2>
-      {% if format.status == 'draft' and perms_map.manage_catalog %}<a class="btn-app btn-sm-app" href="{% url 'formats:consumables' format.pk %}"><i class="bi bi-pencil"></i>Modifier</a>{% endif %}</div>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-droplet-half"></i>{% trans "Consommables par boîte" %}</h2>
+      {% if format.status == 'draft' and perms_map.manage_catalog %}<a class="btn-app btn-sm-app" href="{% url 'formats:consumables' format.pk %}"><i class="bi bi-pencil"></i>{% trans "Modifier" %}</a>{% endif %}</div>
     {% if consumables %}
     <div class="table-wrap"><table class="table-app">
-      <thead><tr><th>Matière</th><th class="num">Taux par boîte</th><th>Unité</th><th>Source</th></tr></thead>
+      <thead><tr><th>{% trans "Matière" %}</th><th class="num">{% trans "Taux par boîte" %}</th><th>{% trans "Unité" %}</th><th>{% trans "Source" %}</th></tr></thead>
       <tbody>{% for c in consumables %}<tr>
         <td><span class="mono">{{ c.material.code }}</span> {{ c.material.designation }}</td>
         <td class="num">{{ c.rate_per_can|num:6 }}</td><td>{{ c.material.get_rate_unit_display|fr }}</td>
-        <td>{% if c.source == 'estimated' %}<span class="badge-estimate"><i class="bi bi-info-circle" aria-hidden="true"></i>± 10 %</span>{% else %}Mesuré{% endif %}</td>
+        <td>{% if c.source == 'estimated' %}<span class="badge-estimate"><i class="bi bi-info-circle" aria-hidden="true"></i>± 10 %</span>{% else %}{% trans "Mesuré" %}{% endif %}</td>
       </tr>{% endfor %}</tbody></table></div>
-    {% else %}{% include "partials/empty.html" with icon="bi-droplet" title="Aucun consommable" hint="Saisissez les taux par boîte ou proposez des taux estimés." %}{% endif %}
+    {% else %}{% include "partials/empty.html" with icon="bi-droplet" title=_("Aucun consommable") hint=_("Saisissez les taux par boîte ou proposez des taux estimés.") %}{% endif %}
   </div>
 
   <div class="card-app">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-building-check"></i>Confirmations fournisseur</h2>
-      {% if perms_map.manage_machines %}<a class="btn-app btn-sm-app" href="{% url 'formats:confirmation' format.pk %}"><i class="bi bi-plus-lg"></i>Enregistrer</a>{% endif %}</div>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-building-check"></i>{% trans "Confirmations fournisseur" %}</h2>
+      {% if perms_map.manage_machines %}<a class="btn-app btn-sm-app" href="{% url 'formats:confirmation' format.pk %}"><i class="bi bi-plus-lg"></i>{% trans "Enregistrer" %}</a>{% endif %}</div>
     {% if confirmations %}
     <div class="table-wrap"><table class="table-app">
-      <thead><tr><th>Machine</th><th>Confirmation</th><th>Référence</th><th>Date</th></tr></thead>
+      <thead><tr><th>{% trans "Machine" %}</th><th>{% trans "Confirmation" %}</th><th>{% trans "Référence" %}</th><th>{% trans "Date" %}</th></tr></thead>
       <tbody>{% for s in confirmations %}<tr><td class="mono">{{ s.machine.code }}</td><td>{{ s.text }}</td><td>{{ s.reference|default:"—" }}</td><td>{{ s.confirmed_on|date:"d/m/Y" }}</td></tr>{% endfor %}</tbody></table></div>
-    {% else %}<div class="muted">Aucune confirmation : les avertissements de limite machine restent affichés au calcul.</div>{% endif %}
+    {% else %}<div class="muted">{% trans "Aucune confirmation : les avertissements de limite machine restent affichés au calcul." %}</div>{% endif %}
   </div>
 </div>
 
 <div class="col-xl-4">
   <div class="card-app">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-rulers"></i>Étalonnage</h2>{% status_badge 'calibration' calibration.result %}</div>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-rulers"></i>{% trans "Étalonnage" %}</h2>{% status_badge 'calibration' calibration.result %}</div>
     {% if calibration %}
-      <div class="muted mb-2">Quantité de référence : {{ calibration.reference_quantity|qty }}{% if calibration.last_run_at %} · exécuté le {{ calibration.last_run_at|date:"d/m/Y H:i" }}{% endif %}</div>
+      <div class="muted mb-2">{% trans "Quantité de référence :" %} {{ calibration.reference_quantity|qty }}{% if calibration.last_run_at %} {% trans "· exécuté le" %} {{ calibration.last_run_at|date:"d/m/Y H:i" }}{% endif %}</div>
       {% if calibration.differences.error %}<div class="alert-app alert-err"><i class="bi bi-x-octagon" aria-hidden="true"></i><div>{{ calibration.differences.error }}</div></div>
       {% elif calibration.differences %}
       <div class="table-wrap"><table class="table-app">
-        <thead><tr><th>Poste</th><th class="num">Imprimé</th><th class="num">Calculé</th><th class="num">Écart</th></tr></thead>
+        <thead><tr><th>{% trans "Poste" %}</th><th class="num">{% trans "Imprimé" %}</th><th class="num">{% trans "Calculé" %}</th><th class="num">{% trans "Écart" %}</th></tr></thead>
         <tbody>{% for code, row in calibration.differences.items %}<tr><td class="mono">{{ code }}</td><td class="num">{{ row.expected|num:2 }}</td><td class="num">{{ row.computed|num:2 }}</td><td class="num {{ row|delta_class }}">{{ row.difference|num:2 }}</td></tr>{% endfor %}</tbody></table></div>
       {% endif %}
-    {% else %}<div class="muted">Aucune valeur imprimée enregistrée.</div>{% endif %}
+    {% else %}<div class="muted">{% trans "Aucune valeur imprimée enregistrée." %}</div>{% endif %}
     {% if format.yield_confirmation %}
-    <div class="alert-app alert-info mt-3"><i class="bi bi-patch-check" aria-hidden="true"></i><div><strong>Rendement géométrique confirmé</strong><br>{{ format.yield_confirmation }}
+    <div class="alert-app alert-info mt-3"><i class="bi bi-patch-check" aria-hidden="true"></i><div><strong>{% trans "Rendement géométrique confirmé" %}</strong><br>{{ format.yield_confirmation }}
       <div class="muted">{{ format.yield_confirmed_by|default:"—" }}{% if format.yield_confirmed_at %} · {{ format.yield_confirmed_at|date:"d/m/Y" }}{% endif %}</div></div></div>
     {% endif %}
   </div>
 
   <div class="card-app">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-clock-history"></i>Historique des versions</h2></div>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-clock-history"></i>{% trans "Historique des versions" %}</h2></div>
     <ul class="list-unstyled mb-0">
       {% for v in versions %}<li class="d-flex justify-content-between align-items-center py-1">
-        <span>{% if v.pk == format.pk %}<strong>v{{ v.version }}</strong> <span class="muted">(affichée)</span>{% else %}<a href="{% url 'formats:detail' v.pk %}">v{{ v.version }}</a>{% endif %}
+        <span>{% if v.pk == format.pk %}<strong>v{{ v.version }}</strong> <span class="muted">{% trans "(affichée)" %}</span>{% else %}<a href="{% url 'formats:detail' v.pk %}">v{{ v.version }}</a>{% endif %}
           <span class="muted">· {{ v.created_at|date:"d/m/Y" }}</span></span>{% status_badge 'format' v.status %}</li>{% endfor %}
     </ul>
   </div>

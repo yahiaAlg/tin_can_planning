@@ -1,17 +1,17 @@
-{% extends "planning/reports/_report.html" %}
+{% extends "planning/reports/_report.html" %}{% load i18n %}
 {% load planning_filters %}
 {% block report_nav %}costs{% endblock %}
-{% block report_subtitle %}Coût par famille et pour 1 000 boîtes, d'après les prix saisis au moment du calcul{% endblock %}
+{% block report_subtitle %}{% trans "Coût par famille et pour 1 000 boîtes, d'après les prix saisis au moment du calcul" %}{% endblock %}
 {% block report_data %}
 {% if rows %}
 <div class="card-app" style="block-size:340px;display:flex;flex-direction:column">
-  <div class="card-head"><h2 class="card-title"><i class="bi bi-cash-stack"></i>Coût pour 1 000 boîtes, par famille</h2></div>
-  <div style="flex:1;min-block-size:0"><canvas id="costChart" role="img" aria-label="Coût pour 1 000 boîtes par famille et par ordre"></canvas></div></div>
+  <div class="card-head"><h2 class="card-title"><i class="bi bi-cash-stack"></i>{% trans "Coût pour 1 000 boîtes, par famille" %}</h2></div>
+  <div style="flex:1;min-block-size:0"><canvas id="costChart" role="img" aria-label="{% trans "Coût pour 1 000 boîtes par famille et par ordre" %}"></canvas></div></div>
 <div class="card-app flush">
-  <div class="card-head"><h2 class="card-title"><i class="bi bi-table"></i>Ordres chiffrés</h2></div>
+  <div class="card-head"><h2 class="card-title"><i class="bi bi-table"></i>{% trans "Ordres chiffrés" %}</h2></div>
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>Ordre</th><th>Format</th><th class="num">Quantité</th><th class="num">Acier</th><th class="num">Revêtements et encre</th><th class="num">Soudage</th>
-      <th class="num">Fonds et compound</th><th class="num">Emballage</th><th class="num">Total</th><th class="num">Pour 1 000</th></tr></thead>
+    <thead><tr><th>{% trans "Ordre" %}</th><th>{% trans "Format" %}</th><th class="num">{% trans "Quantité" %}</th><th class="num">{% trans "Acier" %}</th><th class="num">{% trans "Revêtements et encre" %}</th><th class="num">{% trans "Soudage" %}</th>
+      <th class="num">{% trans "Fonds et compound" %}</th><th class="num">{% trans "Emballage" %}</th><th class="num">{% trans "Total" %}</th><th class="num">{% trans "Pour 1 000" %}</th></tr></thead>
     <tbody>{% for r in rows %}<tr>
       <td class="mono">{{ r.order }}</td><td class="mono">{{ r.format }}</td><td class="num">{{ r.quantity|qty }}</td>
       <td class="num">{{ r.by_family|getitem:'steel'|da_format }}</td><td class="num">{{ r.by_family|getitem:'coatings_ink'|da_format }}</td>
@@ -21,7 +21,7 @@
   </table></div>
 </div>
 {% else %}
-<div class="card-app">{% include "partials/empty.html" with icon="bi-cash-stack" title="Aucun ordre chiffré" hint="Saisissez les prix unitaires des taux, puis recalculez un ordre : le coût apparaît ici." %}</div>
+<div class="card-app">{% include "partials/empty.html" with icon="bi-cash-stack" title=_("Aucun ordre chiffré") hint=_("Saisissez les prix unitaires des taux, puis recalculez un ordre : le coût apparaît ici.") %}</div>
 {% endif %}
 {% endblock %}
 {% block report_filters %}{% include "planning/reports/_format_filter.html" %}{% endblock %}

@@ -117,6 +117,7 @@ LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "core:dashboard"
 LOGOUT_REDIRECT_URL = "accounts:login"
 
+LOCALE_PATHS = [BASE_DIR / "locale"]   # project catalogs: locale/<lang>/LC_MESSAGES/django.po (+ djangojs.po for the scripts)
 LANGUAGE_CODE = (
     "fr"  # French by default (design system §11); English switch in the top bar
 )

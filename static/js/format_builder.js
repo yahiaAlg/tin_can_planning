@@ -6,8 +6,8 @@
   var NS = 'http://www.w3.org/2000/svg', NBSP = '\u202f';
   var FIELDS = { sheet: 'id_sheet', diameter_mm: 'id_diameter_mm', height_mm: 'id_height_mm', seam_overlap_mm: 'id_seam_overlap_mm',
                  web_mm: 'id_web_mm', calibrated_flans_per_sheet: 'id_calibrated_flans_per_sheet' };
-  var FLAGS = { ok: ['badge-conforme', 'bi-check-circle', 'Conforme'], opportunity: ['badge-opportunite', 'bi-lightbulb', 'Opportunité'],
-                error: ['badge-impossible', 'bi-x-octagon', 'Impossible'] };
+  var FLAGS = { ok: ['badge-conforme', 'bi-check-circle', gettext('Conforme')], opportunity: ['badge-opportunite', 'bi-lightbulb', gettext('Opportunité')],
+                error: ['badge-impossible', 'bi-x-octagon', gettext('Impossible')] };
   var $ = function (id) { return document.getElementById(id); };
   var out = function (name) { return document.querySelector('[data-out="' + name + '"]'); };
   var token = form.querySelector('[name=csrfmiddlewaretoken]').value, seq = 0, timer = null;
@@ -33,7 +33,7 @@
   function draw(data) {
     var host = $('pv-svg'); host.textContent = '';
     var W = data.sheet.W, L = data.sheet.L;
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + L, preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': 'Imbrication des flans sur la feuille' }, host);
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + L, preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': gettext('Imbrication des flans sur la feuille') }, host);
     var defs = el('defs', {}, svg), p = el('pattern', { id: 'pv-trim', width: 6, height: 6, patternUnits: 'userSpaceOnUse' }, defs);
     el('path', { d: 'M0 0L6 6M6 0L0 6', stroke: '#ea580c', 'stroke-width': 1 }, p);
     el('rect', { x: 0, y: 0, width: W, height: L, fill: 'url(#pv-trim)' }, svg);
@@ -71,10 +71,10 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, json: j }; }); })
       .then(function (res) {
         if (mine !== seq) return;                       // a newer request superseded this one
-        if (!res.ok) { $('pv-error-text').textContent = res.json.error || 'Calcul impossible.'; return show('error'); }
+        if (!res.ok) { $('pv-error-text').textContent = res.json.error || gettext('Calcul impossible.'); return show('error'); }
         render(res.json);
       })
-      .catch(function () { if (mine === seq) { $('pv-error-text').textContent = 'Le serveur ne répond pas.'; show('error'); } });
+      .catch(function () { if (mine === seq) { $('pv-error-text').textContent = gettext('Le serveur ne répond pas.'); show('error'); } });
   }
   /* sheet summary: thickness field + one line under it (values come from the option's data-* attributes) */
   function sheetInfo() {

@@ -24,7 +24,7 @@
       show(j.code); desc.textContent = j.description;
       if (descField && !descTouched) descField.value = j.description;
       j.errors.forEach(function (e) { message('err', 'bi-x-octagon', e); });
-      if (j.exists) message('warn', 'bi-exclamation-triangle', 'Le code ' + j.code + ' existe déjà.');
+      if (j.exists) message('warn', 'bi-exclamation-triangle', interpolate(gettext('Le code %(code)s existe déjà.'), {code: j.code}, true));
     });
   }
   ids.forEach(function (n) {

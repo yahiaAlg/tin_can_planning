@@ -1,13 +1,13 @@
-{% extends "form_page.html" %}
+{% extends "form_page.html" %}{% load i18n %}
 {% block nav_active %}settings{% endblock %}
-{% block page_title %}Paramètres du système{% endblock %}
-{% block page_subtitle %}Valeurs utilisées par le calcul et par l'approbation des ordres{% endblock %}
+{% block page_title %}{% trans "Paramètres du système" %}{% endblock %}
+{% block page_subtitle %}{% trans "Valeurs utilisées par le calcul et par l'approbation des ordres" %}{% endblock %}
 {% block page_actions %}
-  <a class="btn-app" href="{% url 'core:company' %}"><i class="bi bi-building"></i>Société</a>
-  <a class="btn-app" href="{% url 'accounts:user_list' %}"><i class="bi bi-people"></i>Utilisateurs</a>
+  <a class="btn-app" href="{% url 'core:company' %}"><i class="bi bi-building"></i>{% trans "Société" %}</a>
+  <a class="btn-app" href="{% url 'accounts:user_list' %}"><i class="bi bi-people"></i>{% trans "Utilisateurs" %}</a>
 {% endblock %}
 {% block cancel_url %}{% url 'core:dashboard' %}{% endblock %}
 {% block form_extra %}
 <div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i>
-  <div>Un champ facultatif laissé vide supprime le paramètre : aucune tolérance ni aucun seuil n'est imposé. Les ordres déjà émis gardent les valeurs de leur calcul.</div></div>
+  <div>{% trans "Un champ facultatif laissé vide supprime le paramètre : aucune tolérance ni aucun seuil n'est imposé. Les ordres déjà émis gardent les valeurs de leur calcul." %}</div></div>
 {% endblock %}

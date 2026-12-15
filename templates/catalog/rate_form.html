@@ -1,11 +1,11 @@
-{% extends "form_page.html" %}
+{% extends "form_page.html" %}{% load i18n %}
 {% block nav_active %}rates{% endblock %}
-{% block page_title %}{% if object.pk %}Taux {{ object.code }}{% else %}Nouveau taux{% endif %}{% endblock %}
-{% block page_subtitle %}Un nouveau taux avec une date d'effet plus récente remplace la version active du même code.{% endblock %}
+{% block page_title %}{% if object.pk %}{% trans "Taux" %} {{ object.code }}{% else %}{% trans "Nouveau taux" %}{% endif %}{% endblock %}
+{% block page_subtitle %}{% trans "Un nouveau taux avec une date d'effet plus récente remplace la version active du même code." %}{% endblock %}
 {% block cancel_url %}{% url 'catalog:rate_list' %}{% endblock %}
 {% block form_extra %}
 {% if not perms_map.enter_prices %}
 <div class="alert-app alert-info"><i class="bi bi-lock" aria-hidden="true"></i>
-  <div>Les prix sont saisis par les achats. Une nouvelle version reprend le prix de la version précédente.</div></div>
+  <div>{% trans "Les prix sont saisis par les achats. Une nouvelle version reprend le prix de la version précédente." %}</div></div>
 {% endif %}
 {% endblock %}

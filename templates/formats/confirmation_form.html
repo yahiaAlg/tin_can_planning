@@ -1,5 +1,5 @@
-{% extends "form_page.html" %}
+{% extends "form_page.html" %}{% load i18n %}
 {% block nav_active %}formats{% endblock %}
-{% block page_title %}Confirmation fournisseur — {{ format.code }} <span class="chip mono align-middle">v{{ format.version }}</span>{% endblock %}
-{% block page_subtitle %}Texte, référence et date ; enregistrer à nouveau pour la même machine remplace la confirmation.{% endblock %}
+{% block page_title %}{% trans "Confirmation fournisseur —" %} {{ format.code }} <span class="chip mono align-middle">v{{ format.version }}</span>{% endblock %}
+{% block page_subtitle %}{% trans "Texte, référence et date ; enregistrer à nouveau pour la même machine remplace la confirmation." %}{% endblock %}
 {% block cancel_url %}{% url 'formats:detail' format.pk %}{% endblock %}

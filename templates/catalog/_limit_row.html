@@ -1,4 +1,4 @@
-{% load planning_filters %}
+{% load planning_filters i18n %}
 <tr class="line-row{% if lf.errors %} row-has-error{% endif %}" data-row-index="{{ index }}">
   <td data-label="Paramètre">{{ lf.parameter|ctl }}{% for e in lf.parameter.errors %}<div class="line-field-error">{{ e }}</div>{% endfor %}</td>
   <td data-label="Type">{{ lf.kind|ctl }}{% for e in lf.kind.errors %}<div class="line-field-error">{{ e }}</div>{% endfor %}</td>
@@ -8,6 +8,6 @@
   <td data-label="Unité" class="limit-unit secondary"></td>
   <td class="delete-col">
     <div style="display:none">{{ lf.DELETE }}</div>
-    <button type="button" class="btn-app btn-icon btn-remove-line" title="Supprimer la ligne" aria-label="Supprimer la ligne"><i class="bi bi-trash"></i></button>
+    <button type="button" class="btn-app btn-icon btn-remove-line" title="{% trans "Supprimer la ligne" %}" aria-label="{% trans "Supprimer la ligne" %}"><i class="bi bi-trash"></i></button>
   </td>
 </tr>

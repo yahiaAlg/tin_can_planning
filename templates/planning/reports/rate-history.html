@@ -1,28 +1,28 @@
-{% extends "planning/reports/_report.html" %}
+{% extends "planning/reports/_report.html" %}{% load i18n %}
 {% load planning_filters %}
-{% block report_subtitle %}Versions de taux et ordres émis qui les ont utilisées{% endblock %}
+{% block report_subtitle %}{% trans "Versions de taux et ordres émis qui les ont utilisées" %}{% endblock %}
 {% block report_data %}
 <div class="card-app flush">
   {% if rows %}<div class="table-wrap"><table class="table-app">
-    <thead><tr><th>Code</th><th>Catégorie</th><th class="num">Taux</th>
-      <th class="num">Prix unitaire{% if not perms_map.view_prices %} <i class="bi bi-lock price-lock" title="Réservé aux achats et à l'administration"></i>{% endif %}</th>
-      <th>Début</th><th>Fin</th><th>Statut</th><th>Ordres</th></tr></thead>
+    <thead><tr><th>{% trans "Code" %}</th><th>{% trans "Catégorie" %}</th><th class="num">{% trans "Taux" %}</th>
+      <th class="num">{% trans "Prix unitaire" %}{% if not perms_map.view_prices %} <i class="bi bi-lock price-lock" title="{% trans "Réservé aux achats et à l'administration" %}"></i>{% endif %}</th>
+      <th>{% trans "Début" %}</th><th>{% trans "Fin" %}</th><th>{% trans "Statut" %}</th><th>{% trans "Ordres" %}</th></tr></thead>
     <tbody>{% for r in rows %}<tr {% if r.status == 'superseded' %}class="muted"{% endif %}>
       <td class="mono">{{ r.code }}</td><td>{{ r.category|fr }}</td><td class="num">{{ r.rate_value|dn }}</td>
-      <td class="num">{% if perms_map.view_prices %}{{ r.unit_price|da_format }}{% else %}<i class="bi bi-lock price-lock" title="Réservé aux achats et à l'administration"></i>{% endif %}</td>
+      <td class="num">{% if perms_map.view_prices %}{{ r.unit_price|da_format }}{% else %}<i class="bi bi-lock price-lock" title="{% trans "Réservé aux achats et à l'administration" %}"></i>{% endif %}</td>
       <td>{{ r.effective_from|date:"d/m/Y" }}</td><td>{{ r.effective_to|date:"d/m/Y"|default:"—" }}</td>
       <td>{% status_badge 'rate' r.status %}</td>
       <td>{% for ref in r.orders %}<span class="mono">{{ ref }}</span>{% if not forloop.last %}, {% endif %}{% empty %}<span class="muted">—</span>{% endfor %}</td></tr>{% endfor %}</tbody>
   </table></div>
-  {% else %}{% include "partials/empty.html" with icon="bi-clock-history" title="Aucune version de taux" hint="Les taux et leurs remplacements apparaissent ici." %}{% endif %}
+  {% else %}{% include "partials/empty.html" with icon="bi-clock-history" title=_("Aucune version de taux") hint=_("Les taux et leurs remplacements apparaissent ici.") %}{% endif %}
 </div>
 {% endblock %}
 {% block report_filters %}
-<div class="mb-3"><label class="form-label-app" for="f-cat">Catégorie</label>
-  <select class="form-select" id="f-cat" name="category"><option value="">Toutes</option>
+<div class="mb-3"><label class="form-label-app" for="f-cat">{% trans "Catégorie" %}</label>
+  <select class="form-select" id="f-cat" name="category"><option value="">{% trans "Toutes" %}</option>
     {% for c in categories %}<option value="{{ c }}"{% if filters.category == c %} selected{% endif %}>{{ c|fr }}</option>{% endfor %}</select></div>
-<div><label class="form-label-app" for="f-status">Statut</label>
-  <select class="form-select" id="f-status" name="status"><option value="">Tous</option>
-    <option value="active"{% if filters.status == 'active' %} selected{% endif %}>Actif</option>
-    <option value="superseded"{% if filters.status == 'superseded' %} selected{% endif %}>Remplacé</option></select></div>
+<div><label class="form-label-app" for="f-status">{% trans "Statut" %}</label>
+  <select class="form-select" id="f-status" name="status"><option value="">{% trans "Tous" %}</option>
+    <option value="active"{% if filters.status == 'active' %} selected{% endif %}>{% trans "Actif" %}</option>
+    <option value="superseded"{% if filters.status == 'superseded' %} selected{% endif %}>{% trans "Remplacé" %}</option></select></div>
 {% endblock %}

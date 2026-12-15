@@ -12,6 +12,7 @@ a value) and the small API the forms, models and templates use:
 Enumerations that carry engine or permission semantics (machine role, rounding mode, supply form, statuses, user
 roles...) are *not* here: they stay fixed in code (see SYSTEM_ENUMS, shown read-only on the lists index).
 """
+from django.utils.translation import gettext, gettext_lazy
 import re
 import threading
 from dataclasses import dataclass, field
@@ -129,84 +130,84 @@ class ListDef:
 
 
 LISTS = {d.key: d for d in [
-    ListDef("psf_family", "Familles PSF", "une famille", "bi-diagram-3",
-            "1ʳᵉ position du code PSF : D découpe, V vernissage, I impression.",
-            r"^[A-Z]$", "Une lettre majuscule", max_len=1, used_in="Codes PSF (position 1)",
+    ListDef("psf_family", gettext_lazy("Familles PSF"), gettext_lazy("une famille"), "bi-diagram-3",
+            gettext_lazy("1ʳᵉ position du code PSF : D découpe, V vernissage, I impression."),
+            r"^[A-Z]$", gettext_lazy("Une lettre majuscule"), max_len=1, used_in="Codes PSF (position 1)",
             usage=_used_psf_family, code_upper=True, code_in_label=True),
-    ListDef("steel_nature", "Natures d'acier", "une nature", "bi-layers",
-            "Fer blanc, fer chromé… Le chiffre PSF est la 4ᵉ position du code PSF.",
-            r"^[a-z][a-z0-9_]{1,9}$", "Identifiant minuscule (tinplate, eccs…), 10 caractères max.", max_len=10,
-            extra_label="Chiffre PSF", extra_hint="Un chiffre, unique (1 = fer blanc, 2 = fer chromé…)",
+    ListDef("steel_nature", gettext_lazy("Natures d'acier"), gettext_lazy("une nature"), "bi-layers",
+            gettext_lazy("Fer blanc, fer chromé… Le chiffre PSF est la 4ᵉ position du code PSF."),
+            r"^[a-z][a-z0-9_]{1,9}$", gettext_lazy("Identifiant minuscule (tinplate, eccs…), 10 caractères max."), max_len=10,
+            extra_label="Chiffre PSF", extra_hint=gettext_lazy("Un chiffre, unique (1 = fer blanc, 2 = fer chromé…)"),
             extra_regex=r"^\d$", extra_required=True,
-            used_in="Feuilles d'acier (nature), Codes PSF (nature)", usage=_used_nature),
-    ListDef("steel_grade", "Qualités d'acier", "une qualité", "bi-award",
-            "TH550, TH580, TH435-CA… proposées dans la fiche d'une feuille selon sa nature.",
-            r"^[A-Za-z0-9][A-Za-z0-9 ./,\-]{1,19}$", "2 à 20 caractères (lettres, chiffres, - . / ,)", max_len=20,
-            parent="steel_nature", parent_label="Nature d'acier",
-            used_in="Feuilles d'acier (qualité)", usage=_used_grade),
-    ListDef("psf_ref_type", "Types de référence PSF", "un type de référence", "bi-bounding-box",
-            "Flan ou disque : 1ʳᵉ moitié du segment « Référence et coupe » du code PSF.",
-            r"^\d$", "Un chiffre", max_len=1, used_in="Codes PSF (type de référence)", usage=_used_psf_ref_type, code_in_label=True),
-    ListDef("psf_cut", "Codes de coupe PSF", "un code de coupe", "bi-scissors",
-            "2ᵉ moitié du segment « Référence et coupe » : 01-10 flans, 20-29 DRD, 30-39 END, 40-49 EOE.",
+            used_in=gettext_lazy("Feuilles d'acier (nature), Codes PSF (nature)"), usage=_used_nature),
+    ListDef("steel_grade", gettext_lazy("Qualités d'acier"), gettext_lazy("une qualité"), "bi-award",
+            gettext_lazy("TH550, TH580, TH435-CA… proposées dans la fiche d'une feuille selon sa nature."),
+            r"^[A-Za-z0-9][A-Za-z0-9 ./,\-]{1,19}$", gettext_lazy("2 à 20 caractères (lettres, chiffres, - . / ,)"), max_len=20,
+            parent="steel_nature", parent_label=gettext_lazy("Nature d'acier"),
+            used_in=gettext_lazy("Feuilles d'acier (qualité)"), usage=_used_grade),
+    ListDef("psf_ref_type", gettext_lazy("Types de référence PSF"), gettext_lazy("un type de référence"), "bi-bounding-box",
+            gettext_lazy("Flan ou disque : 1ʳᵉ moitié du segment « Référence et coupe » du code PSF."),
+            r"^\d$", gettext_lazy("Un chiffre"), max_len=1, used_in=gettext_lazy("Codes PSF (type de référence)"), usage=_used_psf_ref_type, code_in_label=True),
+    ListDef("psf_cut", gettext_lazy("Codes de coupe PSF"), gettext_lazy("un code de coupe"), "bi-scissors",
+            gettext_lazy("2ᵉ moitié du segment « Référence et coupe » : 01-10 flans, 20-29 DRD, 30-39 END, 40-49 EOE."),
             r"^\d{2}$", "Deux chiffres (01, 20, 41…)", max_len=2,
-            parent="psf_ref_type", parent_label="Type de référence",
-            group_label="Groupe", group_choices=("Flan", "DRD", "END", "EOE"),
+            parent="psf_ref_type", parent_label=gettext_lazy("Type de référence"),
+            group_label="Groupe", group_choices=(gettext_lazy("Flan"), "DRD", "END", "EOE"),
             used_in="Codes PSF (code de coupe)", usage=_used_psf_cut, code_in_label=True),
-    ListDef("psf_phase", "Phases PSF", "une phase", "bi-skip-forward",
-            "Phase du code PSF : dépend de la famille (découpe, vernis 1ʳᵉ couche, impression…).",
-            r"^\d$", "Un chiffre", max_len=1, parent="psf_family", parent_label="Famille",
+    ListDef("psf_phase", "Phases PSF", gettext_lazy("une phase"), "bi-skip-forward",
+            gettext_lazy("Phase du code PSF : dépend de la famille (découpe, vernis 1ʳᵉ couche, impression…)."),
+            r"^\d$", gettext_lazy("Un chiffre"), max_len=1, parent="psf_family", parent_label=gettext_lazy("Famille"),
             used_in="Codes PSF (phase)", usage=_used_psf_phase, code_in_label=True),
-    ListDef("psf_execution", "Exécutions PSF", "une exécution", "bi-palette",
-            "Exécution du code PSF : coupe droite / quinconce, vernis transparent / or / blanc, impression avec ou sans vernis.",
-            r"^\d$", "Un chiffre", max_len=1, parent="psf_family", parent_label="Famille",
-            used_in="Codes PSF (exécution)", usage=_used_psf_execution, code_in_label=True),
-    ListDef("end_type", "Types de fond / couvercle", "un type de fond", "bi-record-circle",
-            "NEO, EOE, END, DRD : type de pièce de la fiche d'un fond ou d'un couvercle.",
-            r"^[a-z][a-z0-9]{1,4}$", "Minuscules, 5 caractères max (neo, eoe…)", max_len=5,
-            used_in="Fonds et couvercles (type)", usage=_used_end_type),
-    ListDef("end_designation", "Désignations de fond", "une désignation", "bi-tag",
-            "401, 211, 202, 300… : désignation commerciale d'un fond.",
-            r"^[0-9A-Za-z][0-9A-Za-z\-/]{1,9}$", "2 à 10 caractères", max_len=10,
-            used_in="Fonds et couvercles (désignation)", usage=_used_end_designation),
-    ListDef("currency", "Devises", "une devise", "bi-currency-exchange",
-            "Devises des prix. La devise par défaut (DZD) est protégée.",
-            r"^[A-Z]{3}$", "Code ISO sur 3 lettres", max_len=3, extra_label="Symbole",
-            extra_hint="Affiché après le montant (DA, €, $…)", code_upper=True,
+    ListDef("psf_execution", gettext_lazy("Exécutions PSF"), gettext_lazy("une exécution"), "bi-palette",
+            gettext_lazy("Exécution du code PSF : coupe droite / quinconce, vernis transparent / or / blanc, impression avec ou sans vernis."),
+            r"^\d$", gettext_lazy("Un chiffre"), max_len=1, parent="psf_family", parent_label=gettext_lazy("Famille"),
+            used_in=gettext_lazy("Codes PSF (exécution)"), usage=_used_psf_execution, code_in_label=True),
+    ListDef("end_type", gettext_lazy("Types de fond / couvercle"), gettext_lazy("un type de fond"), "bi-record-circle",
+            gettext_lazy("NEO, EOE, END, DRD : type de pièce de la fiche d'un fond ou d'un couvercle."),
+            r"^[a-z][a-z0-9]{1,4}$", gettext_lazy("Minuscules, 5 caractères max (neo, eoe…)"), max_len=5,
+            used_in=gettext_lazy("Fonds et couvercles (type)"), usage=_used_end_type),
+    ListDef("end_designation", gettext_lazy("Désignations de fond"), gettext_lazy("une désignation"), "bi-tag",
+            gettext_lazy("401, 211, 202, 300… : désignation commerciale d'un fond."),
+            r"^[0-9A-Za-z][0-9A-Za-z\-/]{1,9}$", gettext_lazy("2 à 10 caractères"), max_len=10,
+            used_in=gettext_lazy("Fonds et couvercles (désignation)"), usage=_used_end_designation),
+    ListDef("currency", gettext_lazy("Devises"), gettext_lazy("une devise"), "bi-currency-exchange",
+            gettext_lazy("Devises des prix. La devise par défaut (DZD) est protégée."),
+            r"^[A-Z]{3}$", gettext_lazy("Code ISO sur 3 lettres"), max_len=3, extra_label="Symbole",
+            extra_hint=gettext_lazy("Affiché après le montant (DA, €, $…)"), code_upper=True,
             capabilities=("manage_lists", "enter_prices"),
-            used_in="Taux et matières (devise du prix)", usage=_used_currency),
-    ListDef("rate_category", "Catégories de taux", "une catégorie", "bi-droplet-half",
-            "Regroupement des lignes de la bibliothèque de taux. Les catégories d'origine pilotent le calcul et sont protégées.",
-            r"^[a-z][a-z0-9_]{1,11}$", "Minuscules, 12 caractères max", max_len=12,
+            used_in=gettext_lazy("Taux et matières (devise du prix)"), usage=_used_currency),
+    ListDef("rate_category", gettext_lazy("Catégories de taux"), gettext_lazy("une catégorie"), "bi-droplet-half",
+            gettext_lazy("Regroupement des lignes de la bibliothèque de taux. Les catégories d'origine pilotent le calcul et sont protégées."),
+            r"^[a-z][a-z0-9_]{1,11}$", gettext_lazy("Minuscules, 12 caractères max"), max_len=12,
             capabilities=("manage_lists", "manage_rates"),
-            used_in="Taux et matières (catégorie)", usage=_used_rate_category),
-    ListDef("rate_unit", "Unités de taux", "une unité", "bi-123",
-            "Unité d'un taux (g/m², g/pièce, par palette…). Les unités d'origine sont protégées.",
-            r"^[a-z][a-z0-9_]{1,14}$", "Minuscules, 15 caractères max", max_len=15,
+            used_in=gettext_lazy("Taux et matières (catégorie)"), usage=_used_rate_category),
+    ListDef("rate_unit", gettext_lazy("Unités de taux"), gettext_lazy("une unité"), "bi-123",
+            gettext_lazy("Unité d'un taux (g/m², g/pièce, par palette…). Les unités d'origine sont protégées."),
+            r"^[a-z][a-z0-9_]{1,14}$", gettext_lazy("Minuscules, 15 caractères max"), max_len=15,
             capabilities=("manage_lists", "manage_rates"),
-            used_in="Taux et matières (unité du taux)", usage=_used_rate_unit),
-    ListDef("machine_limit", "Paramètres de limites machine", "un paramètre", "bi-sliders2",
-            "Noms des limites d'une machine (largeur de feuille, épaisseur…). Le contrôle de ligne les lit par leur nom.",
-            r"^[a-z][a-z0-9_]{1,39}$", "Minuscules et _ (sheet_width_mm…)", max_len=40,
-            group_label="Saisie par défaut", group_choices=("range", "value"),
-            extra_label="Unité", extra_hint="mm, kg, m/min…",
+            used_in=gettext_lazy("Taux et matières (unité du taux)"), usage=_used_rate_unit),
+    ListDef("machine_limit", gettext_lazy("Paramètres de limites machine"), gettext_lazy("un paramètre"), "bi-sliders2",
+            gettext_lazy("Noms des limites d'une machine (largeur de feuille, épaisseur…). Le contrôle de ligne les lit par leur nom."),
+            r"^[a-z][a-z0-9_]{1,39}$", gettext_lazy("Minuscules et _ (sheet_width_mm…)"), max_len=40,
+            group_label=gettext_lazy("Saisie par défaut"), group_choices=("range", "value"),
+            extra_label=gettext_lazy("Unité"), extra_hint="mm, kg, m/min…",
             capabilities=("manage_lists", "manage_machines"),
             used_in="Machines (limites)", usage=_used_machine_limit),
 ]}
 
 # Fixed enumerations (engine / permission semantics): documented on the index, never editable.
 SYSTEM_ENUMS = [
-    ("Rôle d'une machine", "Découpe de bobine, ligne de vernissage et d'impression, découpe des flans : le contrôle de ligne "
-                           "applique une règle différente à chacun."),
-    ("Mode d'arrondi", "Étalonnage (au plus proche) ou Achat (arrondi supérieur) : deux règles de calcul."),
-    ("Forme d'approvisionnement, origine des fonds", "Bobine / fardeaux, acheté / embouti : ils décident des phases du calcul."),
-    ("Disposition des fonds", "Droite ou quinconce : deux algorithmes d'imbrication."),
-    ("Statuts, rôles utilisateur", "Cycle de vie des ordres et des formats, matrice des droits."),
-    ("Mode des consommables, mode de coups, source d'un profil", "Choix qui pilotent des formules de cadence ou d'estimation."),
+    (gettext_lazy("Rôle d'une machine"), gettext_lazy("Découpe de bobine, ligne de vernissage et d'impression, découpe des flans : le contrôle de ligne "
+                           "applique une règle différente à chacun.")),
+    (gettext_lazy("Mode d'arrondi"), gettext_lazy("Étalonnage (au plus proche) ou Achat (arrondi supérieur) : deux règles de calcul.")),
+    (gettext_lazy("Forme d'approvisionnement, origine des fonds"), gettext_lazy("Bobine / fardeaux, acheté / embouti : ils décident des phases du calcul.")),
+    (gettext_lazy("Disposition des fonds"), gettext_lazy("Droite ou quinconce : deux algorithmes d'imbrication.")),
+    (gettext_lazy("Statuts, rôles utilisateur"), gettext_lazy("Cycle de vie des ordres et des formats, matrice des droits.")),
+    (gettext_lazy("Mode des consommables, mode de coups, source d'un profil"), gettext_lazy("Choix qui pilotent des formules de cadence ou d'estimation.")),
 ]
 
-CAPABILITY_LABELS = {"manage_lists": "Administrateur, Méthodes", "enter_prices": "Achats", "manage_rates": "Méthodes (taux)",
-                     "manage_machines": "Méthodes (machines)"}
+CAPABILITY_LABELS = {"manage_lists": gettext_lazy("Administrateur, Méthodes"), "enter_prices": gettext_lazy("Achats"), "manage_rates": gettext_lazy("Méthodes (taux)"),
+                     "manage_machines": gettext_lazy("Méthodes (machines)")}
 
 
 def get_list(key):
@@ -278,8 +279,8 @@ def _rows(key):
 
 def display(rv):
     """Label of a value in the active language (English label when set, French otherwise)."""
-    if (get_language() or "fr").startswith("en") and rv.label_en:
-        return rv.label_en
+    if (get_language() or "fr").startswith("en"):
+        return rv.label_en or gettext(rv.label)   # no English label: the catalog may know the French text
     return rv.label
 
 

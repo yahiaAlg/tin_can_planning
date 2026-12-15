@@ -1,8 +1,8 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load static planning_filters %}
 {% block nav_active %}formats{% endblock %}
-{% block page_title %}{% if object.pk %}{{ object.code }} <span class="chip mono align-middle">v{{ object.version }}</span>{% else %}Nouveau format{% endif %}{% endblock %}
-{% block page_subtitle %}Brouillon modifiable. Le calcul de droite se met à jour à chaque saisie ; rien n'est enregistré avant « Enregistrer ».{% endblock %}
+{% block page_title %}{% if object.pk %}{{ object.code }} <span class="chip mono align-middle">v{{ object.version }}</span>{% else %}{% trans "Nouveau format" %}{% endif %}{% endblock %}
+{% block page_subtitle %}{% trans "Brouillon modifiable. Le calcul de droite se met à jour à chaque saisie ; rien n'est enregistré avant « Enregistrer »." %}{% endblock %}
 {% block content %}
 <div class="row g-3">
   <div class="col-xl-6">
@@ -10,30 +10,30 @@
       {% csrf_token %}
       {% include "partials/form.html" %}
       <div class="form-actions">
-        <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>Enregistrer le brouillon</button>
-        <a class="btn-app" href="{% if object.pk %}{% url 'formats:detail' object.pk %}{% else %}{% url 'formats:list' %}{% endif %}">Annuler</a>
+        <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>{% trans "Enregistrer le brouillon" %}</button>
+        <a class="btn-app" href="{% if object.pk %}{% url 'formats:detail' object.pk %}{% else %}{% url 'formats:list' %}{% endif %}">{% trans "Annuler" %}</a>
       </div>
     </form>
   </div>
   <div class="col-xl-6">
     <div class="card-app builder-preview" id="builder-preview" aria-live="polite">
-      <div class="card-head"><h2 class="card-title"><i class="bi bi-grid-3x3-gap"></i>Aperçu de l'imbrication</h2><span id="pv-flag"></span></div>
-      <div id="pv-empty" class="muted">Choisissez une feuille et saisissez le diamètre et la hauteur pour calculer le flan et le rendement géométrique.</div>
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-grid-3x3-gap"></i>{% trans "Aperçu de l'imbrication" %}</h2><span id="pv-flag"></span></div>
+      <div id="pv-empty" class="muted">{% trans "Choisissez une feuille et saisissez le diamètre et la hauteur pour calculer le flan et le rendement géométrique." %}</div>
       <div id="pv-error" class="alert-app alert-warn" hidden><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div id="pv-error-text"></div></div>
       <div id="pv-body" hidden>
         <div class="nesting-canvas mb-3"><div id="pv-svg"></div></div>
         <div class="d-flex gap-4 flex-wrap mb-3">
-          <div><div class="metric" data-out="thickness"></div><div class="metric-label">épaisseur (mm)</div></div>
-          <div><div class="metric" data-out="flan"></div><div class="metric-label">flan (mm)</div></div>
-          <div><div class="metric" data-out="n_geo"></div><div class="metric-label">flans par feuille (géométrique)</div></div>
-          <div><div class="metric" data-out="layout"></div><div class="metric-label">colonnes × rangées</div></div>
-          <div id="pv-overlap-wrap" hidden><div class="metric" data-out="max_overlap"></div><div class="metric-label">recouvrement max. (mm)</div></div>
+          <div><div class="metric" data-out="thickness"></div><div class="metric-label">{% trans "épaisseur (mm)" %}</div></div>
+          <div><div class="metric" data-out="flan"></div><div class="metric-label">{% trans "flan (mm)" %}</div></div>
+          <div><div class="metric" data-out="n_geo"></div><div class="metric-label">{% trans "flans par feuille (géométrique)" %}</div></div>
+          <div><div class="metric" data-out="layout"></div><div class="metric-label">{% trans "colonnes × rangées" %}</div></div>
+          <div id="pv-overlap-wrap" hidden><div class="metric" data-out="max_overlap"></div><div class="metric-label">{% trans "recouvrement max. (mm)" %}</div></div>
         </div>
         <div class="loss-bar" id="pv-loss" hidden><span class="seg-net"></span><span class="seg-seam"></span><span class="seg-trim"></span></div>
         <div class="legend mt-2" id="pv-legend" hidden>
-          <span><i class="sw" style="background:var(--geo-net)"></i>Net <b data-out="loss_net"></b></span>
-          <span><i class="sw" style="background:var(--geo-seam)"></i>Recouvrement <b data-out="loss_seam"></b></span>
-          <span><i class="sw" style="background:var(--geo-trim)"></i>Rognure <b data-out="loss_trim"></b></span>
+          <span><i class="sw" style="background:var(--geo-net)"></i>{% trans "Net" %} <b data-out="loss_net"></b></span>
+          <span><i class="sw" style="background:var(--geo-seam)"></i>{% trans "Recouvrement" %} <b data-out="loss_seam"></b></span>
+          <span><i class="sw" style="background:var(--geo-trim)"></i>{% trans "Rognure" %} <b data-out="loss_trim"></b></span>
         </div>
       </div>
     </div>

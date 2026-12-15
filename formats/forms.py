@@ -1,3 +1,4 @@
+from django.utils.translation import gettext, gettext_lazy, ngettext
 from django import forms
 from django.core.exceptions import ValidationError
 from django.forms import inlineformset_factory
@@ -29,9 +30,9 @@ class CanFormatForm(forms.ModelForm):
 
     # The thickness is a property of the sheet: shown read-only right under the sheet select and refreshed on change.
     sheet_thickness = forms.CharField(
-        label="Épaisseur (mm)", required=False,
+        label=gettext_lazy("Épaisseur (mm)"), required=False,
         widget=forms.TextInput(attrs={"readonly": True, "class": "computed", "data-sheet-thickness": "1"}),
-        help_text="Fixée par la feuille choisie ; elle se modifie dans Feuilles d'acier.")
+        help_text=gettext_lazy("Fixée par la feuille choisie ; elle se modifie dans Feuilles d'acier."))
     field_order = ["code", "designation", "diameter_mm", "height_mm", "sheet", "sheet_thickness", "seam_overlap_mm",
                    "web_mm", "calibrated_flans_per_sheet", "cans_per_pallet", "pads_per_pallet", "bottom_end",
                    "top_lid", "consumable_mode"]
@@ -111,10 +112,10 @@ def bom_choices(include=()):
 
 
 class CalibrationLineForm(forms.Form):
-    code = forms.ChoiceField(choices=[], required=False, label="Poste de nomenclature")
-    expected = forms.DecimalField(required=False, max_digits=18, decimal_places=6, label="Valeur imprimée")
+    code = forms.ChoiceField(choices=[], required=False, label=gettext_lazy("Poste de nomenclature"))
+    expected = forms.DecimalField(required=False, max_digits=18, decimal_places=6, label=gettext_lazy("Valeur imprimée"))
     tolerance = forms.DecimalField(required=False, max_digits=18, decimal_places=6, min_value=0,
-                                   label="Tolérance (±)", help_text="Vide = valeur exacte")
+                                   label=gettext_lazy("Tolérance (±)"), help_text=gettext_lazy("Vide = valeur exacte"))
 
     def __init__(self, *args, current_codes=(), **kwargs):
         super().__init__(*args, **kwargs)
@@ -127,9 +128,9 @@ class CalibrationLineForm(forms.Form):
         code, expected, tol = data.get("code"), data.get("expected"), data.get("tolerance")
         if not code:
             if expected is not None or tol is not None:
-                self.add_error("code", "Choisissez le poste de nomenclature de cette ligne.")
+                self.add_error("code", gettext("Choisissez le poste de nomenclature de cette ligne."))
         elif expected is None:
-            self.add_error("expected", "La valeur imprimée est obligatoire.")
+            self.add_error("expected", gettext("La valeur imprimée est obligatoire."))
         return data
 
 
@@ -156,7 +157,7 @@ class BaseCalibrationFormSet(forms.BaseFormSet):
                 continue
             code = getattr(form, "cleaned_data", {}).get("code")
             if code and code in seen:
-                raise ValidationError(f"Le poste « {code} » est saisi deux fois.")
+                raise ValidationError(gettext("Le poste « {code} » est saisi deux fois.").format(code=code))
             seen.add(code)
 
     def to_dicts(self):

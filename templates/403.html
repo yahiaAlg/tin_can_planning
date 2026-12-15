@@ -1,5 +1,5 @@
-{% extends "errors/_base.html" %}
-{% block title %}Accès refusé{% endblock %}
+{% extends "errors/_base.html" %}{% load i18n %}
+{% block title %}{% trans "Accès refusé" %}{% endblock %}
 {% block code %}403{% endblock %}
-{% block heading %}Accès refusé{% endblock %}
-{% block text %}Votre rôle ne permet pas cette action. Demandez l'accès à un administrateur si nécessaire.{% endblock %}
+{% block heading %}{% trans "Accès refusé" %}{% endblock %}
+{% block text %}{% trans "Votre rôle ne permet pas cette action. Demandez l'accès à un administrateur si nécessaire." %}{% endblock %}

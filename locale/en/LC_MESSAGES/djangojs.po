@@ -1,0 +1,230 @@
+# K-PLAST planning interface — English translation.
+# Source language of the msgids: French.
+msgid ""
+msgstr ""
+"Project-Id-Version: K-PLAST Planning\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 20:08+0100\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: static/js/dashboard.js:16 static/js/reports.js:24
+msgid "Matière nette"
+msgstr "Net material"
+
+#: static/js/dashboard.js:21
+msgid "kg / 1 000 000 boîtes"
+msgstr "kg / 1,000,000 cans"
+
+#: static/js/format_builder.js:9
+msgid "Conforme"
+msgstr "Compliant"
+
+#: static/js/format_builder.js:9
+msgid "Opportunité"
+msgstr "Opportunity"
+
+#: static/js/format_builder.js:10
+msgid "Impossible"
+msgstr "Impossible"
+
+#: static/js/format_builder.js:36
+msgid "Imbrication des flans sur la feuille"
+msgstr "Nesting of the blanks on the sheet"
+
+#: static/js/format_builder.js:74
+msgid "Calcul impossible."
+msgstr "Calculation impossible."
+
+#: static/js/format_builder.js:77 static/js/order_detail.js:45
+#: static/js/order_form.js:109 static/js/ref_select.js:126
+msgid "Le serveur ne répond pas."
+msgstr "The server is not responding."
+
+#: static/js/nesting_view.js:139
+msgid "Disposition en quinconce (cellules hexagonales). "
+msgstr "Staggered layout (hexagonal cells). "
+
+#: static/js/nesting_view.js:139
+msgid "Disposition droite (cellules carrées). "
+msgstr "Straight layout (square cells). "
+
+#: static/js/nesting_view.js:139
+msgid "Dessin de la feuille %(w)s × %(l)s mm, %(n)s pièces"
+msgstr "Sheet drawing %(w)s × %(l)s mm, %(n)s pieces"
+
+#: static/js/nesting_view.js:211
+msgid "Pièce %(id)s · Ø %(d)s mm"
+msgstr "Piece %(id)s · Ø %(d)s mm"
+
+#: static/js/nesting_view.js:212
+msgid "Flan %(id)s · %(w)s × %(h)s mm"
+msgstr "Blank %(id)s · %(w)s × %(h)s mm"
+
+#: static/js/order_detail.js:31
+msgid "Feuille %(w)s × %(l)s mm · épaisseur %(t)s mm · %(n)s %(what)s"
+msgstr "Sheet %(w)s × %(l)s mm · thickness %(t)s mm · %(n)s %(what)s"
+
+#: static/js/order_detail.js:33
+msgid "flans dessinés"
+msgstr "blanks drawn"
+
+#: static/js/order_detail.js:33
+msgid "pièces dessinées"
+msgstr "pieces drawn"
+
+#: static/js/order_detail.js:39
+msgid "La pièce ne tient pas sur la feuille"
+msgstr "The piece does not fit on the sheet"
+
+#: static/js/order_detail.js:39
+msgid "Dessin indisponible"
+msgstr "Drawing unavailable"
+
+#: static/js/order_detail.js:40
+msgid "Le dessin est indisponible."
+msgstr "The drawing is unavailable."
+
+#: static/js/order_detail.js:86
+msgid "Détail du calcul"
+msgstr "Calculation detail"
+
+#: static/js/order_form.js:16
+msgid "Pièce utilisée"
+msgstr "Piece used"
+
+#: static/js/order_form.js:16
+msgid "Squelette / emplacement libre (étalonnage)"
+msgstr "Skeleton / free slot (calibration)"
+
+#: static/js/order_form.js:16
+msgid "Marge de feuille"
+msgstr "Sheet margin"
+
+#: static/js/order_form.js:23
+msgid "Schéma d’un flan avec ses deux marges non vernies de soudure"
+msgstr "Diagram of a blank with its two unvarnished weld margins"
+
+#: static/js/order_form.js:30
+msgid "flan %(w)s × %(h)s mm"
+msgstr "blank %(w)s × %(h)s mm"
+
+#: static/js/order_form.js:30
+msgid "flan"
+msgstr "blank"
+
+#: static/js/order_form.js:31
+msgid "non verni (soudure) · schéma hors échelle"
+msgstr "unvarnished (weld) · diagram not to scale"
+
+#: static/js/order_form.js:39
+msgid "Aucun dessin pour cette pièce."
+msgstr "No drawing for this piece."
+
+#: static/js/order_form.js:48
+msgid "%(n)s flans par feuille"
+msgstr "%(n)s blanks per sheet"
+
+#: static/js/order_form.js:48
+msgid ""
+" · marges non vernies de soudure : %(a)s mm à gauche + %(b)s mm à droite"
+msgstr " · unvarnished weld margins: %(a)s mm left + %(b)s mm right"
+
+#: static/js/order_form.js:51
+msgid "Fond"
+msgstr "End"
+
+#: static/js/order_form.js:51
+msgid "Couvercle"
+msgstr "Lid"
+
+#: static/js/order_form.js:51
+msgid "quinconce : cellules hexagonales"
+msgstr "staggered: hexagonal cells"
+
+#: static/js/order_form.js:51
+msgid "droite : cellules carrées"
+msgstr "straight: square cells"
+
+#: static/js/order_form.js:51
+msgid "%(n)s pièces par feuille"
+msgstr "%(n)s pieces per sheet"
+
+#: static/js/psf_builder.js:27
+msgid "Le code %(code)s existe déjà."
+msgstr "The code %(code)s already exists."
+
+#: static/js/ref_select.js:57
+msgid "Fermer"
+msgstr "Close"
+
+#: static/js/ref_select.js:60
+msgid "Code"
+msgstr "Code"
+
+#: static/js/ref_select.js:61
+msgid "Libellé (français)"
+msgstr "Label (French)"
+
+#: static/js/ref_select.js:64
+msgid "Annuler"
+msgstr "Cancel"
+
+#: static/js/ref_select.js:65
+msgid "Ajouter"
+msgstr "Add"
+
+#: static/js/ref_select.js:84
+msgid ""
+" : choisissez d’abord une valeur dans le champ correspondant du formulaire."
+msgstr " : first choose a value in the matching form field."
+
+#: static/js/ref_select.js:112
+msgid "Le code et le libellé sont obligatoires."
+msgstr "The code and the label are required."
+
+#: static/js/ref_select.js:118
+msgid "Enregistrement impossible."
+msgstr "Saving impossible."
+
+#: static/js/ref_select.js:142
+msgid "Gérer cette liste (nouvel onglet)"
+msgstr "Manage this list (new tab)"
+
+#: static/js/reports.js:44
+msgid "pcs / feuille"
+msgstr "pcs / sheet"
+
+#: static/js/reports.js:51
+msgid "kg / 1 000 pièces"
+msgstr "kg / 1,000 pieces"
+
+#: static/js/reports.js:55
+msgid "Acier"
+msgstr "Steel"
+
+#: static/js/reports.js:55
+msgid "Revêtements et encre"
+msgstr "Coatings and ink"
+
+#: static/js/reports.js:55
+msgid "Soudage"
+msgstr "Welding"
+
+#: static/js/reports.js:55
+msgid "Fonds et compound"
+msgstr "Ends and compound"
+
+#: static/js/reports.js:55
+msgid "Emballage"
+msgstr "Packaging"
+
+#: static/js/reports.js:58
+msgid "DA / 1 000 boîtes"
+msgstr "DA / 1,000 cans"

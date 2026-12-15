@@ -1,8 +1,8 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load static planning_filters %}
 {% block nav_active %}orders{% endblock %}
-{% block page_title %}{% if object.pk %}{{ object.reference }}{% else %}Nouvel ordre de fabrication{% endif %}{% endblock %}
-{% block page_subtitle %}Le calcul de droite est un aperçu : rien n'est enregistré avant « Enregistrer ». Le calcul officiel se lance depuis l'ordre.{% endblock %}
+{% block page_title %}{% if object.pk %}{{ object.reference }}{% else %}{% trans "Nouvel ordre de fabrication" %}{% endif %}{% endblock %}
+{% block page_subtitle %}{% trans "Le calcul de droite est un aperçu : rien n'est enregistré avant « Enregistrer ». Le calcul officiel se lance depuis l'ordre." %}{% endblock %}
 {% block content %}
 <div class="row g-3">
   <div class="col-xl-5">
@@ -14,75 +14,75 @@
         {% include "partials/field.html" with field=form.quantity %}
         {% include "partials/field.html" with field=form.scrap_tolerance_pct %}
         <div>
-          <span class="form-label-app" id="lbl-layout">Disposition des fonds</span>
+          <span class="form-label-app" id="lbl-layout">{% trans "Disposition des fonds" %}</span>
           <div class="seg-toggle" role="radiogroup" aria-labelledby="lbl-layout">
-            {% for r in form.nesting_layout %}<input type="radio" name="{{ r.data.name }}" id="{{ r.id_for_label }}" value="{{ r.data.value }}"{% if r.data.selected %} checked{% endif %}><label for="{{ r.id_for_label }}">{% if r.data.value == 'staggered' %}Quinconce{% else %}Droite{% endif %}</label>{% endfor %}
+            {% for r in form.nesting_layout %}<input type="radio" name="{{ r.data.name }}" id="{{ r.id_for_label }}" value="{{ r.data.value }}"{% if r.data.selected %} checked{% endif %}><label for="{{ r.id_for_label }}">{% if r.data.value == 'staggered' %}{% trans "Quinconce" %}{% else %}{% trans "Droite" %}{% endif %}</label>{% endfor %}
           </div>
           {% for e in form.nesting_layout.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
         </div>
         <div>
-          <span class="form-label-app" id="lbl-mode">Mode d'arrondi</span>
+          <span class="form-label-app" id="lbl-mode">{% trans "Mode d'arrondi" %}</span>
           <div class="seg-toggle" role="radiogroup" aria-labelledby="lbl-mode">
-            {% for r in form.rounding_mode %}<input type="radio" name="{{ r.data.name }}" id="{{ r.id_for_label }}" value="{{ r.data.value }}"{% if r.data.selected %} checked{% endif %}><label for="{{ r.id_for_label }}" title="{% if r.data.value == 'purchasing' %}Achat : toujours arrondi à l'unité supérieure{% else %}Étalonnage : arrondi au plus proche (demi vers le haut){% endif %}">{% if r.data.value == 'purchasing' %}Achat{% else %}Étalonnage{% endif %}</label>{% endfor %}
+            {% for r in form.rounding_mode %}<input type="radio" name="{{ r.data.name }}" id="{{ r.id_for_label }}" value="{{ r.data.value }}"{% if r.data.selected %} checked{% endif %}><label for="{{ r.id_for_label }}" title="{% if r.data.value == 'purchasing' %}{% trans "Achat : toujours arrondi à l'unité supérieure" %}{% else %}{% trans "Étalonnage : arrondi au plus proche (demi vers le haut)" %}{% endif %}">{% if r.data.value == 'purchasing' %}{% trans "Achat" %}{% else %}{% trans "Étalonnage" %}{% endif %}</label>{% endfor %}
           </div>
           {% for e in form.rounding_mode.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
         </div>
         {% include "partials/field.html" with field=form.print_spec %}
         <fieldset class="order-options">
-          <legend class="form-label-app">Approvisionnement et origine des fonds</legend>
+          <legend class="form-label-app">{% trans "Approvisionnement et origine des fonds" %}</legend>
         <div>
-          <span class="form-label-app" id="lbl-supply_form">Forme d'approvisionnement</span>
+          <span class="form-label-app" id="lbl-supply_form">{% trans "Forme d'approvisionnement" %}</span>
           <div class="seg-toggle" role="radiogroup" aria-labelledby="lbl-supply_form">
-            {% for r in form.supply_form %}<input type="radio" name="{{ r.data.name }}" id="{{ r.id_for_label }}" value="{{ r.data.value }}"{% if r.data.selected %} checked{% endif %}><label for="{{ r.id_for_label }}">{% if r.data.value == '' %}Défaut{% elif r.data.value == 'coil' %}Bobine{% elif r.data.value == 'bundle' %}Fardeaux{% elif r.data.value == 'bought' %}Acheté{% else %}Embouti{% endif %}</label>{% endfor %}
+            {% for r in form.supply_form %}<input type="radio" name="{{ r.data.name }}" id="{{ r.id_for_label }}" value="{{ r.data.value }}"{% if r.data.selected %} checked{% endif %}><label for="{{ r.id_for_label }}">{% if r.data.value == '' %}{% trans "Défaut" %}{% elif r.data.value == 'coil' %}{% trans "Bobine" %}{% elif r.data.value == 'bundle' %}{% trans "Fardeaux" %}{% elif r.data.value == 'bought' %}{% trans "Acheté" %}{% else %}{% trans "Embouti" %}{% endif %}</label>{% endfor %}
           </div>
           {% for e in form.supply_form.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
         </div>
         <div id="coil-fields">{% include "partials/field.html" with field=form.coil_trim_mm %}</div>
         <div>
-          <span class="form-label-app" id="lbl-bottom_end_source">Origine du fond</span>
+          <span class="form-label-app" id="lbl-bottom_end_source">{% trans "Origine du fond" %}</span>
           <div class="seg-toggle" role="radiogroup" aria-labelledby="lbl-bottom_end_source">
-            {% for r in form.bottom_end_source %}<input type="radio" name="{{ r.data.name }}" id="{{ r.id_for_label }}" value="{{ r.data.value }}"{% if r.data.selected %} checked{% endif %}><label for="{{ r.id_for_label }}">{% if r.data.value == '' %}Défaut{% elif r.data.value == 'coil' %}Bobine{% elif r.data.value == 'bundle' %}Fardeaux{% elif r.data.value == 'bought' %}Acheté{% else %}Embouti{% endif %}</label>{% endfor %}
+            {% for r in form.bottom_end_source %}<input type="radio" name="{{ r.data.name }}" id="{{ r.id_for_label }}" value="{{ r.data.value }}"{% if r.data.selected %} checked{% endif %}><label for="{{ r.id_for_label }}">{% if r.data.value == '' %}{% trans "Défaut" %}{% elif r.data.value == 'coil' %}{% trans "Bobine" %}{% elif r.data.value == 'bundle' %}{% trans "Fardeaux" %}{% elif r.data.value == 'bought' %}{% trans "Acheté" %}{% else %}{% trans "Embouti" %}{% endif %}</label>{% endfor %}
           </div>
           {% for e in form.bottom_end_source.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
         </div>
         <div>
-          <span class="form-label-app" id="lbl-top_lid_source">Origine du couvercle</span>
+          <span class="form-label-app" id="lbl-top_lid_source">{% trans "Origine du couvercle" %}</span>
           <div class="seg-toggle" role="radiogroup" aria-labelledby="lbl-top_lid_source">
-            {% for r in form.top_lid_source %}<input type="radio" name="{{ r.data.name }}" id="{{ r.id_for_label }}" value="{{ r.data.value }}"{% if r.data.selected %} checked{% endif %}><label for="{{ r.id_for_label }}">{% if r.data.value == '' %}Défaut{% elif r.data.value == 'coil' %}Bobine{% elif r.data.value == 'bundle' %}Fardeaux{% elif r.data.value == 'bought' %}Acheté{% else %}Embouti{% endif %}</label>{% endfor %}
+            {% for r in form.top_lid_source %}<input type="radio" name="{{ r.data.name }}" id="{{ r.id_for_label }}" value="{{ r.data.value }}"{% if r.data.selected %} checked{% endif %}><label for="{{ r.id_for_label }}">{% if r.data.value == '' %}{% trans "Défaut" %}{% elif r.data.value == 'coil' %}{% trans "Bobine" %}{% elif r.data.value == 'bundle' %}{% trans "Fardeaux" %}{% elif r.data.value == 'bought' %}{% trans "Acheté" %}{% else %}{% trans "Embouti" %}{% endif %}</label>{% endfor %}
           </div>
           {% for e in form.top_lid_source.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
         </div>
         </fieldset>
         <details class="order-options"{% if form.rate_profiles_selected %} open{% endif %}>
-          <summary class="form-label-app">Profils de cadence (facultatif)</summary>
+          <summary class="form-label-app">{% trans "Profils de cadence (facultatif)" %}</summary>
           <div class="d-grid gap-2 mt-2">{% for f in form.profile_fields %}{% include "partials/field.html" with field=f %}{% endfor %}</div>
-          <div class="help-text">Sans choix, le profil par défaut de la gamme est utilisé.</div>
+          <div class="help-text">{% trans "Sans choix, le profil par défaut de la gamme est utilisé." %}</div>
         </details>
-        {% if perms_map.edit_orders %}<div class="help-text mt-n2"><a href="{% url 'planning:printspec_create' %}"><i class="bi bi-plus-lg"></i> Nouvelle spécification d'impression</a> (quitte cette page sans enregistrer)</div>{% endif %}
+        {% if perms_map.edit_orders %}<div class="help-text mt-n2"><a href="{% url 'planning:printspec_create' %}"><i class="bi bi-plus-lg"></i> {% trans "Nouvelle spécification d'impression" %}</a> {% trans "(quitte cette page sans enregistrer)" %}</div>{% endif %}
       </div>
       <div class="form-actions">
-        <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>Enregistrer</button>
-        <a class="btn-app" href="{% if object.pk %}{% url 'planning:order_detail' object.pk %}{% else %}{% url 'planning:order_list' %}{% endif %}">Annuler</a>
+        <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>{% trans "Enregistrer" %}</button>
+        <a class="btn-app" href="{% if object.pk %}{% url 'planning:order_detail' object.pk %}{% else %}{% url 'planning:order_list' %}{% endif %}">{% trans "Annuler" %}</a>
       </div>
     </form>
   </div>
   <div class="col-xl-7">
     <div class="card-app builder-preview" aria-live="polite">
-      <div class="card-head"><h2 class="card-title"><i class="bi bi-calculator"></i>Aperçu du calcul</h2><span id="op-approval"></span></div>
-      <div id="op-empty" class="muted">Choisissez un format validé et saisissez la quantité pour voir les feuilles, l'acier et le rebut.</div>
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-calculator"></i>{% trans "Aperçu du calcul" %}</h2><span id="op-approval"></span></div>
+      <div id="op-empty" class="muted">{% trans "Choisissez un format validé et saisissez la quantité pour voir les feuilles, l'acier et le rebut." %}</div>
       <div id="op-error" class="alert-app alert-warn" hidden><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div id="op-error-text"></div></div>
       <div id="op-body" hidden>
         <div class="d-flex gap-4 flex-wrap mb-3">
-          <div><div class="metric" data-out="sheets"></div><div class="metric-label">feuilles</div></div>
-          <div><div class="metric" data-out="pieces"></div><div class="metric-label">flans par feuille</div></div>
-          <div><div class="metric" data-out="gross"></div><div class="metric-label">acier brut (kg)</div></div>
-          <div><div class="metric" data-out="scrap"></div><div class="metric-label">rebut acier</div></div>
-          <div><div class="metric" data-out="hours"></div><div class="metric-label">heures Hengli / MetalStar 4 / SGS.120</div></div>
+          <div><div class="metric" data-out="sheets"></div><div class="metric-label">{% trans "feuilles" %}</div></div>
+          <div><div class="metric" data-out="pieces"></div><div class="metric-label">{% trans "flans par feuille" %}</div></div>
+          <div><div class="metric" data-out="gross"></div><div class="metric-label">{% trans "acier brut (kg)" %}</div></div>
+          <div><div class="metric" data-out="scrap"></div><div class="metric-label">{% trans "rebut acier" %}</div></div>
+          <div><div class="metric" data-out="hours"></div><div class="metric-label">{% trans "heures Hengli / MetalStar 4 / SGS.120" %}</div></div>
         </div>
-        <div class="seg-toggle mb-2" role="radiogroup" aria-label="Pièce dessinée" id="op-tabs">
-          <input type="radio" name="op-view" id="op-view-body" value="body" checked><label for="op-view-body">Corps (flans)</label>
-          <input type="radio" name="op-view" id="op-view-bottom_end" value="bottom_end"><label for="op-view-bottom_end">Fond</label>
-          <input type="radio" name="op-view" id="op-view-top_lid" value="top_lid"><label for="op-view-top_lid">Couvercle</label>
+        <div class="seg-toggle mb-2" role="radiogroup" aria-label="{% trans "Pièce dessinée" %}" id="op-tabs">
+          <input type="radio" name="op-view" id="op-view-body" value="body" checked><label for="op-view-body">{% trans "Corps (flans)" %}</label>
+          <input type="radio" name="op-view" id="op-view-bottom_end" value="bottom_end"><label for="op-view-bottom_end">{% trans "Fond" %}</label>
+          <input type="radio" name="op-view" id="op-view-top_lid" value="top_lid"><label for="op-view-top_lid">{% trans "Couvercle" %}</label>
         </div>
         <div class="nesting-canvas mb-2 op-canvas" id="op-nesting"></div>
         <div class="secondary mb-2" id="op-caption" aria-live="polite"></div>

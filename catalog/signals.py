@@ -1,3 +1,4 @@
+from django.utils.translation import gettext, gettext_lazy
 from datetime import timedelta
 
 from django.core.exceptions import ValidationError
@@ -119,9 +120,9 @@ def refresh_reference_cache(sender, **kwargs):
 @receiver(pre_delete, sender=ReferenceValue, dispatch_uid="catalog_refvalue_nodelete")
 def forbid_used_value_delete(sender, instance, **kwargs):
     if instance.is_system:
-        raise ValidationError("Une valeur système (utilisée par le calcul) ne peut pas être supprimée.")
+        raise ValidationError(gettext("Une valeur système (utilisée par le calcul) ne peut pas être supprimée."))
     if instance.usage_count():
-        raise ValidationError("Cette valeur est utilisée : archivez-la au lieu de la supprimer.")
+        raise ValidationError(gettext("Cette valeur est utilisée : archivez-la au lieu de la supprimer."))
 
 
 @receiver(pre_save, sender=ReferenceValue, dispatch_uid="catalog_refvalue_system_guard")
@@ -132,6 +133,6 @@ def guard_system_value(sender, instance, raw=False, **kwargs):
     old = ReferenceValue.objects.filter(pk=instance.pk).first()
     if old and old.is_system:
         if not instance.is_system:
-            raise ValidationError("Le caractère système d'une valeur ne se modifie pas.")
+            raise ValidationError(gettext("Le caractère système d'une valeur ne se modifie pas."))
         if old.is_active and not instance.is_active:
-            raise ValidationError("Une valeur système ne peut pas être archivée.")
+            raise ValidationError(gettext("Une valeur système ne peut pas être archivée."))

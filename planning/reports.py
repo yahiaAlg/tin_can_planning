@@ -1,4 +1,5 @@
 """Standard report data (Req. §16.2). Each function returns plain data for a page or the JSON API."""
+from django.utils.translation import gettext, gettext_lazy
 from collections import defaultdict
 from decimal import Decimal
 
@@ -62,7 +63,7 @@ def layout_comparison(user):
 def consumption_per_format(user, fmt=None, source=None):
     """Per-can and per-million consumption of every format (latest version of each code)."""
     latest = {}
-    for f in CanFormat.objects.exclude(status="archived").order_by("version"):
+    for f in CanFormat.objects.exclude(status="archived").order_by(gettext("version")):
         if not fmt or f.code == fmt:
             latest[f.code] = f
     rows = []
@@ -145,12 +146,12 @@ REPORTS = {
 
 
 TITLES = {  # name -> (French title, icon)
-    "scrap-breakdown": ("Chute d'acier par format", "bi-scissors"),
-    "layout-comparison": ("Disposition droite ou quinconce", "bi-grid-3x3-gap"),
-    "consumption": ("Consommations par format", "bi-droplet-half"),
-    "cost-summary": ("Synthèse des coûts", "bi-cash-stack"),
-    "rate-history": ("Historique des taux", "bi-clock-history"),
-    "line-check": ("Contrôle de ligne", "bi-gear-wide-connected"),
+    "scrap-breakdown": (gettext_lazy("Chute d'acier par format"), "bi-scissors"),
+    "layout-comparison": (gettext_lazy("Disposition droite ou quinconce"), "bi-grid-3x3-gap"),
+    "consumption": (gettext_lazy("Consommations par format"), "bi-droplet-half"),
+    "cost-summary": (gettext_lazy("Synthèse des coûts"), "bi-cash-stack"),
+    "rate-history": (gettext_lazy("Historique des taux"), "bi-clock-history"),
+    "line-check": (gettext_lazy("Contrôle de ligne"), "bi-gear-wide-connected"),
 }
 FILTERS = {"scrap-breakdown": ("fmt",), "consumption": ("fmt", "source"), "cost-summary": ("fmt",),
            "rate-history": ("category", "status"), "line-check": ("machine", "result"), "layout-comparison": ()}

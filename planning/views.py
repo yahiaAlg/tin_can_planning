@@ -1,3 +1,4 @@
+from django.utils.translation import gettext, gettext_lazy, ngettext
 from django.contrib import messages
 from django.db.models import Q
 from django.http import Http404, HttpResponse
@@ -107,11 +108,11 @@ def order_detail(request, pk):
 @capability_required("edit_orders")
 def order_calculate(request, pk):
     order = get_object_or_404(ProductionOrder, pk=pk)
-    result = run_action(request, services.calculate_order, order, request.user, success="Calcul terminé.")
+    result = run_action(request, services.calculate_order, order, request.user, success=gettext("Calcul terminé."))
     if result and result is not True:
         open_warnings = [w for w in result.warnings if w.level in ("error", "warning")]
         if open_warnings:       # the alerts themselves are on the order page (French texts, presenters.py)
-            messages.warning(request, f"{len(open_warnings)} avertissement{'s' if len(open_warnings) > 1 else ''} à examiner.")
+            messages.warning(request, ngettext("{n} avertissement à examiner.", "{n} avertissements à examiner.", len(open_warnings)).format(n=len(open_warnings)))
     return redirect("planning:order_detail", order.pk)
 
 

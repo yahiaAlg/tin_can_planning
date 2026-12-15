@@ -1,3 +1,4 @@
+from django.utils.translation import gettext, gettext_lazy, ngettext
 from django import forms
 from django.core.exceptions import ValidationError
 
@@ -38,7 +39,7 @@ class SheetSelect(forms.Select):
 
 def sheet_label(sheet):
     n = lambda v: f"{v.normalize():f}".replace(".", ",")
-    return f"{sheet.code} — ép. {n(sheet.thickness_mm)} mm · {n(sheet.width_mm)} × {n(sheet.length_mm)} mm"
+    return gettext("{code} — ép. {t} mm · {w} × {l} mm").format(code=sheet.code, t=n(sheet.thickness_mm), w=n(sheet.width_mm), l=n(sheet.length_mm))
 
 
 def style_sheet_field(field):
@@ -60,7 +61,7 @@ class SteelSheetForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         ref_field(self, "nature", "steel_nature")
         grade = ref_field(self, "grade", "steel_grade", required=False, depends="id_nature")
-        grade.help_text = "Liste « Qualités d'acier » (filtrée par la nature)."
+        grade.help_text = gettext("Liste « Qualités d'acier » (filtrée par la nature).")
 
     def clean_grade(self):
         grade = self.cleaned_data.get("grade", "")
@@ -68,7 +69,7 @@ class SteelSheetForm(forms.ModelForm):
         if grade and nature:
             rows = [rv for rv in refs.values("steel_grade", include_inactive=True) if rv.code == grade]
             if rows and not any(rv.parent and rv.parent.code == nature for rv in rows):
-                raise ValidationError("Cette qualité n'appartient pas à la nature choisie.")
+                raise ValidationError(gettext("Cette qualité n'appartient pas à la nature choisie."))
         return grade
 
     def clean(self):
@@ -194,10 +195,10 @@ class PSFCodeForm(forms.ModelForm):
             choices=[("", "---------")] + [(rv.extra, refs.display(rv)) for rv in natures],
             widget=refs.ReferenceSelect("steel_nature", meta=[{}] + [{"extra": rv.code} for rv in natures],
                                         attrs={"data-follows-sheet": "1", "data-ref-noadd": "1"}),
-            label=self.fields["nature"].label, help_text="Suit la nature de la feuille choisie.")
+            label=self.fields["nature"].label, help_text=gettext("Suit la nature de la feuille choisie."))
         d = self.fields["description"]
-        d.help_text = "Générée à partir des six segments ; saisissez un texte pour la remplacer."
-        d.widget.attrs["placeholder"] = "Générée automatiquement"
+        d.help_text = gettext("Générée à partir des six segments ; saisissez un texte pour la remplacer.")
+        d.widget.attrs["placeholder"] = gettext("Générée automatiquement")
         d.widget.attrs["data-auto-description"] = "1"
 
     def clean(self):
@@ -232,11 +233,11 @@ class MachineLimitLineForm(forms.Form):
 
     KINDS = [("range", "Plage (min – max)"), ("value", "Valeur seule")]
 
-    parameter = forms.ChoiceField(choices=[], required=False, label="Paramètre")
-    kind = forms.ChoiceField(choices=KINDS, initial="range", label="Type", required=False)
-    min_value = forms.DecimalField(required=False, max_digits=18, decimal_places=6, label="Min")
-    max_value = forms.DecimalField(required=False, max_digits=18, decimal_places=6, label="Max")
-    value = forms.DecimalField(required=False, max_digits=18, decimal_places=6, label="Valeur")
+    parameter = forms.ChoiceField(choices=[], required=False, label=gettext_lazy("Paramètre"))
+    kind = forms.ChoiceField(choices=KINDS, initial="range", label=gettext_lazy("Type"), required=False)
+    min_value = forms.DecimalField(required=False, max_digits=18, decimal_places=6, label=gettext_lazy("Min"))
+    max_value = forms.DecimalField(required=False, max_digits=18, decimal_places=6, label=gettext_lazy("Max"))
+    value = forms.DecimalField(required=False, max_digits=18, decimal_places=6, label=gettext_lazy("Valeur"))
 
     def __init__(self, *args, current_params=(), **kwargs):
         super().__init__(*args, **kwargs)
@@ -253,19 +254,19 @@ class MachineLimitLineForm(forms.Form):
         lo, hi, val = data.get("min_value"), data.get("max_value"), data.get("value")
         if not param:
             if any(v is not None for v in (lo, hi, val)):
-                self.add_error("parameter", "Choisissez le paramètre de cette ligne.")
+                self.add_error("parameter", gettext("Choisissez le paramètre de cette ligne."))
             return data
         if kind == "range":
             if lo is None or hi is None:
-                self.add_error("max_value" if lo is not None else "min_value", "Min et max sont obligatoires pour une plage.")
+                self.add_error("max_value" if lo is not None else "min_value", gettext("Min et max sont obligatoires pour une plage."))
             elif lo > hi:
-                self.add_error("max_value", "Le min dépasse le max.")
+                self.add_error("max_value", gettext("Le min dépasse le max."))
         else:
             if val is None:
-                self.add_error("value", "La valeur est obligatoire.")
+                self.add_error("value", gettext("La valeur est obligatoire."))
             elif refs.is_range_parameter(param) and any(rv.is_system for rv in refs.values("machine_limit")
                                                         if rv.code == param):
-                self.add_error("kind", "Le contrôle de ligne lit ce paramètre comme une plage (min – max).")
+                self.add_error("kind", gettext("Le contrôle de ligne lit ce paramètre comme une plage (min – max)."))
         data["kind"] = kind
         return data
 
@@ -302,7 +303,7 @@ class BaseMachineLimitFormSet(forms.BaseFormSet):
             if not param:
                 continue
             if param in seen:
-                raise ValidationError(f"Le paramètre « {refs.label('machine_limit', param)} » est saisi deux fois.")
+                raise ValidationError(gettext("Le paramètre « {label} » est saisi deux fois.").format(label=refs.label('machine_limit', param)))
             seen.add(param)
 
     def to_limits(self, preserved=None):
@@ -393,9 +394,9 @@ class ReferenceValueForm(forms.ModelForm):
         f = self.fields
         f["code"].help_text = d.code_hint
         f["code"].widget.attrs.update({"maxlength": d.max_len, "autocomplete": "off"})
-        f["label"].label = "Libellé (français)"
-        f["label_en"].label = "Libellé (anglais)"
-        f["label_en"].help_text = "Facultatif : affiché quand l'interface est en anglais."
+        f["label"].label = gettext("Libellé (français)")
+        f["label_en"].label = gettext("Libellé (anglais)")
+        f["label_en"].help_text = gettext("Facultatif : affiché quand l'interface est en anglais.")
         if d.has_parent:
             parents = refs.values(d.parent)
             current = self.instance.parent_id
@@ -411,9 +412,9 @@ class ReferenceValueForm(forms.ModelForm):
             if d.key == "machine_limit":
                 f["group"] = forms.ChoiceField(
                     choices=[("range", "Plage (min – max)"), ("value", "Valeur seule")], label=d.group_label,
-                    help_text="Type de saisie proposé dans la fiche d'une machine.", initial="range")
+                    help_text=gettext("Type de saisie proposé dans la fiche d'une machine."), initial="range")
             else:
-                f["group"].help_text = "Regroupe les options dans la liste déroulante."
+                f["group"].help_text = gettext("Regroupe les options dans la liste déroulante.")
                 f["group"].widget.attrs["list"] = "group-options"
                 self.group_options = sorted({g for g in ReferenceValue.objects.filter(list_key=d.key)
                                              .exclude(group="").values_list("group", flat=True)} | set(d.group_choices))
@@ -425,13 +426,13 @@ class ReferenceValueForm(forms.ModelForm):
             f["extra"].required = d.extra_required
         else:
             del f["extra"]
-        f["sort_order"].label = "Ordre d'affichage"
-        f["is_active"].label = "Actif"
+        f["sort_order"].label = gettext("Ordre d'affichage")
+        f["is_active"].label = gettext("Actif")
         used = bool(self.instance.pk and self.instance.usage_count())
         if self.instance.pk and (used or self.instance.is_system):
             f["code"].disabled = True
-            f["code"].help_text = ("Valeur système : le calcul la lit par son code." if self.instance.is_system
-                                   else "Valeur utilisée : le code ne peut plus changer ; archivez-la pour en créer une nouvelle.")
+            f["code"].help_text = (gettext("Valeur système : le calcul la lit par son code.") if self.instance.is_system
+                                   else gettext("Valeur utilisée : le code ne peut plus changer ; archivez-la pour en créer une nouvelle."))
         if self.instance.pk and self.instance.is_system:
             f["is_active"].disabled = True
             if "group" in f and d.key == "machine_limit":
@@ -453,5 +454,5 @@ class ReferenceValueForm(forms.ModelForm):
             if self.instance.pk:
                 dup = dup.exclude(pk=self.instance.pk)
             if dup.exists():
-                self.add_error("code", "Ce code existe déjà dans cette liste.")
+                self.add_error("code", gettext("Ce code existe déjà dans cette liste."))
         return data

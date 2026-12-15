@@ -1,0 +1,51 @@
+"""French labels of the default value-list rows that have no English label in the database.
+
+They are listed here only so that `makemessages` extracts them: `references.display()` looks the label up in the
+active language's catalog when the row has no `label_en`. A row edited by the user keeps whatever label_en it has.
+"""
+from django.utils.translation import gettext_noop
+
+SEED_LABELS = [
+    gettext_noop("3 pièces Ø52 mm"),
+    gettext_noop("3 pièces Ø65 mm"),
+    gettext_noop("3 pièces Ø73 mm"),
+    gettext_noop("3 pièces Ø99 mm"),
+    gettext_noop("Bandes"),
+    gettext_noop("Coupes par minute (max)"),
+    gettext_noop("Coups par minute"),
+    gettext_noop("DRD"),
+    gettext_noop("DRD Ø65 mm"),
+    gettext_noop("DRD Ø83 mm"),
+    gettext_noop("Diamètre du flan"),
+    gettext_noop("Diamètre extérieur de bobine"),
+    gettext_noop("Diamètre intérieur de bobine"),
+    gettext_noop("Début d'impression"),
+    gettext_noop("END"),
+    gettext_noop("END 52 mm"),
+    gettext_noop("END 65 mm"),
+    gettext_noop("END 73 mm"),
+    gettext_noop("END 99 mm"),
+    gettext_noop("EOE"),
+    gettext_noop("EOE 52 mm"),
+    gettext_noop("EOE 65 mm"),
+    gettext_noop("EOE 70 mm"),
+    gettext_noop("EOE 73 mm"),
+    gettext_noop("EOE 83 mm"),
+    gettext_noop("EOE 99 mm"),
+    gettext_noop("Feuilles par minute"),
+    gettext_noop("Grand côté de la pièce"),
+    gettext_noop("Hauteur de fardeau"),
+    gettext_noop("Hauteur de flan"),
+    gettext_noop("Largeur de bobine"),
+    gettext_noop("Largeur de feuille"),
+    gettext_noop("Longueur de feuille"),
+    gettext_noop("Marge des pinces"),
+    gettext_noop("NEO"),
+    gettext_noop("Petit côté de la pièce"),
+    gettext_noop("Poids d'un fardeau"),
+    gettext_noop("Poids de bobine"),
+    gettext_noop("Tolérance de longueur"),
+    gettext_noop("Vitesse de ligne"),
+    gettext_noop("Zone d'impression (petit côté, grand côté)"),
+    gettext_noop("Épaisseur"),
+]

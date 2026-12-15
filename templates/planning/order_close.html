@@ -1,18 +1,18 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load planning_filters %}
 {% block nav_active %}orders{% endblock %}
-{% block page_title %}Clôturer {{ order.reference }}{% endblock %}
-{% block page_subtitle %}Saisissez la consommation réelle ; elle est comparée à la nomenclature émise.{% endblock %}
+{% block page_title %}{% trans "Clôturer" %} {{ order.reference }}{% endblock %}
+{% block page_subtitle %}{% trans "Saisissez la consommation réelle ; elle est comparée à la nomenclature émise." %}{% endblock %}
 {% block content %}
 <form method="post" class="card-app flush" novalidate>
   {% csrf_token %}
   {% if form.non_field_errors %}<div class="p-3"><div class="alert-app alert-err mb-0" role="alert"><i class="bi bi-x-octagon" aria-hidden="true"></i><div>{% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}</div></div></div>{% endif %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>Désignation</th><th class="num">Prévu</th><th>Réel</th><th>Unité</th></tr></thead>
+    <thead><tr><th>{% trans "Désignation" %}</th><th class="num">{% trans "Prévu" %}</th><th>{% trans "Réel" %}</th><th>{% trans "Unité" %}</th></tr></thead>
     <tbody>
     {% for l in form.lines %}{% with f=form|getitem:l.code %}
       <tr>
-        <td><label for="{{ f.id_for_label }}">{{ l.designation|bom_name:l.code }}{% if form.has_coil and l.code == 'STEEL' %} — en feuilles{% endif %}</label></td>
+        <td><label for="{{ f.id_for_label }}">{{ l.designation|bom_name:l.code }}{% if form.has_coil and l.code == 'STEEL' %} {% trans "— en feuilles" %}{% endif %}</label></td>
         <td class="num">{{ l.total_qty|qty:l.unit }}</td>
         <td style="inline-size:200px">{{ f|ctl }}{% for e in f.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</td>
         <td>{{ l.get_unit_display|fr }}</td>
@@ -20,10 +20,10 @@
     {% endwith %}{% endfor %}
     </tbody></table></div>
   <div class="p-3">
-    <div class="help-text mb-2">Les lignes laissées vides ne sont pas comparées. Les lignes d'information (acier détaillé, heures machine) ne sont pas saisies.{% if form.has_coil %} Pour l'acier, saisissez la masse en feuilles, la masse de bobine consommée, ou les deux.{% endif %} La clôture est définitive.</div>
+    <div class="help-text mb-2">{% trans "Les lignes laissées vides ne sont pas comparées. Les lignes d'information (acier détaillé, heures machine) ne sont pas saisies." %}{% if form.has_coil %} {% trans "Pour l'acier, saisissez la masse en feuilles, la masse de bobine consommée, ou les deux." %}{% endif %} {% trans "La clôture est définitive." %}</div>
     <div class="d-flex gap-2">
-      <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-flag"></i>Clôturer l'ordre</button>
-      <a class="btn-app" href="{% url 'planning:order_detail' order.pk %}">Retour à l'ordre</a>
+      <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-flag"></i>{% trans "Clôturer l'ordre" %}</button>
+      <a class="btn-app" href="{% url 'planning:order_detail' order.pk %}">{% trans "Retour à l'ordre" %}</a>
     </div>
   </div>
 </form>

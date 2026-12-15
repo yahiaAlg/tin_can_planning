@@ -1,10 +1,10 @@
-{% extends "form_page.html" %}
+{% extends "form_page.html" %}{% load i18n %}
 {% block nav_active %}rates{% endblock %}
-{% block page_title %}Nouveau prix pour {{ object.code }}{% endblock %}
-{% block page_subtitle %}{{ object.designation }} — le prix actuel reste lié aux ordres déjà émis.{% endblock %}
+{% block page_title %}{% trans "Nouveau prix pour" %} {{ object.code }}{% endblock %}
+{% block page_subtitle %}{{ object.designation }} {% trans "— le prix actuel reste lié aux ordres déjà émis." %}{% endblock %}
 {% block cancel_url %}{% url 'catalog:rate_list' %}{% endblock %}
-{% block submit_label %}Enregistrer le prix{% endblock %}
+{% block submit_label %}{% trans "Enregistrer le prix" %}{% endblock %}
 {% block form_extra %}
 <div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i>
-  <div>La date d'effet doit être postérieure à la dernière version de {{ object.code }}. La version actuelle est clôturée la veille.</div></div>
+  <div>{% blocktrans trimmed with code=object.code %}La date d'effet doit être postérieure à la dernière version de {{ code }}. La version actuelle est clôturée la veille.{% endblocktrans %}</div></div>
 {% endblock %}

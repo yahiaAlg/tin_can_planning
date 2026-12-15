@@ -13,22 +13,22 @@
   var last = null;
   var LEGEND = {
     body: [['net', 'Flan net'], ['seam', 'Marge non vernie (soudure)'], ['trim', 'Rognure']],
-    end: [['net', 'Pièce utilisée'], ['skeleton', 'Squelette / emplacement libre (étalonnage)'], ['trim', 'Marge de feuille']]
+    end: [['net', gettext('Pièce utilisée')], ['skeleton', gettext('Squelette / emplacement libre (étalonnage)')], ['trim', gettext('Marge de feuille')]]
   };
   /* Schematic (not to scale) of one flan: the two uncoated soldering margins, each half of the overlap w */
   function flanInset(geo) {
     var NS = 'http://www.w3.org/2000/svg', p = geo.pieces[0] || {}, w = geo.seam_margin ? geo.seam_margin.total : (p.overlap ? parseFloat(p.overlap.w) : 0);
     var each = w / 2, fw = geo.flan ? parseFloat(geo.flan.w) : 0, fh = geo.flan ? parseFloat(geo.flan.h) : 0;
     var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 320 96'); svg.setAttribute('class', 'flan-inset');
-    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Schéma d\u2019un flan avec ses deux marges non vernies de soudure');
+    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', gettext('Schéma d’un flan avec ses deux marges non vernies de soudure'));
     function add(tag, attrs, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; svg.appendChild(e); return e; }
     add('rect', { x: 30, y: 14, width: 260, height: 54, fill: 'rgba(15,118,110,.16)', stroke: '#0f766e' });
     add('rect', { x: 30, y: 14, width: 26, height: 54, fill: '#7c3aed', 'fill-opacity': .8 });
     add('rect', { x: 264, y: 14, width: 26, height: 54, fill: '#7c3aed', 'fill-opacity': .8 });
     add('text', { x: 43, y: 86, 'text-anchor': 'middle', 'font-size': 10, fill: 'currentColor' }, NV.fmt(each, 1) + ' mm');
     add('text', { x: 277, y: 86, 'text-anchor': 'middle', 'font-size': 10, fill: 'currentColor' }, NV.fmt(each, 1) + ' mm');
-    add('text', { x: 160, y: 45, 'text-anchor': 'middle', 'font-size': 11, fill: 'currentColor' }, fw ? 'flan ' + NV.fmt(fw, 1) + ' × ' + NV.fmt(fh, 1) + ' mm' : 'flan');
-    add('text', { x: 160, y: 10, 'text-anchor': 'middle', 'font-size': 9, fill: '#64748b' }, 'non verni (soudure) · schéma hors échelle');
+    add('text', { x: 160, y: 45, 'text-anchor': 'middle', 'font-size': 11, fill: 'currentColor' }, fw ? interpolate(gettext('flan %(w)s × %(h)s mm'), {w: NV.fmt(fw, 1), h: NV.fmt(fh, 1)}, true) : gettext('flan'));
+    add('text', { x: 160, y: 10, 'text-anchor': 'middle', 'font-size': 9, fill: '#64748b' }, gettext('non verni (soudure) · schéma hors échelle'));
     return svg;
   }
   function currentTab() { var r = document.querySelector('input[name="op-view"]:checked'); return r ? r.value : 'body'; }
@@ -36,7 +36,7 @@
   function drawView() {                              // draws the tab chosen above the canvas from the last server answer
     var tab = currentTab(), geo = last && last[tab], cap = $('op-caption'), lg = $('op-legend');
     cap.textContent = ''; lg.textContent = '';
-    if (!geo) { view.clear(); cap.textContent = 'Aucun dessin pour cette pièce.'; return; }
+    if (!geo) { view.clear(); cap.textContent = gettext('Aucun dessin pour cette pièce.'); return; }
     view.draw(geo, {});
     (tab === 'body' ? LEGEND.body : LEGEND.end).forEach(function (it) {
       var span = node('span'), sw = node('i', 'sw ' + it[0]); span.appendChild(sw); span.appendChild(document.createTextNode(it[1])); lg.appendChild(span);
@@ -45,10 +45,10 @@
     if (tab === 'body') inset.appendChild(flanInset(geo));
     if (tab === 'body') {
       var m = geo.seam_margin, each = m ? m.each : (geo.pieces[0] && geo.pieces[0].overlap ? parseFloat(geo.pieces[0].overlap.w) / 2 : null);
-      cap.textContent = NV.fmt(geo.pieces.length, 0) + ' flans par feuille' + (each !== null ? ' · marges non vernies de soudure : ' + NV.fmt(each, 1) + ' mm à gauche + ' + NV.fmt(each, 1) + ' mm à droite' : '');
+      cap.textContent = interpolate(gettext('%(n)s flans par feuille'), {n: NV.fmt(geo.pieces.length, 0)}, true) + (each !== null ? interpolate(gettext(' · marges non vernies de soudure : %(a)s mm à gauche + %(b)s mm à droite'), {a: NV.fmt(each, 1), b: NV.fmt(each, 1)}, true) : '');
     } else {
       var hex = geo.cell && geo.cell.shape === 'hexagon';
-      cap.textContent = (geo.reference || (tab === 'bottom_end' ? 'Fond' : 'Couvercle')) + ' · ' + (hex ? 'quinconce : cellules hexagonales' : 'droite : cellules carrées') + ' · ' + NV.fmt(geo.pieces.length, 0) + ' pièces par feuille';
+      cap.textContent = (geo.reference || (tab === 'bottom_end' ? gettext('Fond') : gettext('Couvercle'))) + ' · ' + (hex ? gettext('quinconce : cellules hexagonales') : gettext('droite : cellules carrées')) + ' · ' + interpolate(gettext('%(n)s pièces par feuille'), {n: NV.fmt(geo.pieces.length, 0)}, true);
     }
   }
   function show(state) {
@@ -106,7 +106,7 @@
         if (!res.ok) { $('op-error-text').textContent = res.json.text || res.json.error || 'Calcul impossible.'; return show('error'); }
         render(res.json);
       })
-      .catch(function () { if (mine === seq) { $('op-error-text').textContent = 'Le serveur ne répond pas.'; show('error'); } });
+      .catch(function () { if (mine === seq) { $('op-error-text').textContent = gettext('Le serveur ne répond pas.'); show('error'); } });
   }
   form.addEventListener('change', function (e) {      // Quinconce shows the hexagons of the ends, Droite the flans and their uncoated margins
     if (e.target && e.target.name === 'nesting_layout') setTab(e.target.value === 'staggered' ? 'bottom_end' : 'body');

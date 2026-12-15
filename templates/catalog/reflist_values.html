@@ -1,26 +1,26 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load planning_filters %}
 {% block nav_active %}lists{% endblock %}
 {% block page_title %}{{ list.title }}{% endblock %}
-{% block breadcrumb %}<div class="breadcrumb-app"><a href="{% url 'catalog:list_index' %}">Listes de valeurs</a><i class="bi bi-chevron-right" aria-hidden="true"></i><span>{{ list.title }}</span></div>{% endblock %}
+{% block breadcrumb %}<div class="breadcrumb-app"><a href="{% url 'catalog:list_index' %}">{% trans "Listes de valeurs" %}</a><i class="bi bi-chevron-right" aria-hidden="true"></i><span>{{ list.title }}</span></div>{% endblock %}
 {% block page_subtitle %}{{ list.description }}{% endblock %}
-{% block page_actions %}{% if editable %}<a class="btn-app btn-primary-app" href="{% url 'catalog:list_create' list.key %}{% if parent_filter %}?parent={{ parent_filter }}{% endif %}"><i class="bi bi-plus-lg"></i>Nouvelle valeur</a>{% endif %}{% endblock %}
+{% block page_actions %}{% if editable %}<a class="btn-app btn-primary-app" href="{% url 'catalog:list_create' list.key %}{% if parent_filter %}?parent={{ parent_filter }}{% endif %}"><i class="bi bi-plus-lg"></i>{% trans "Nouvelle valeur" %}</a>{% endif %}{% endblock %}
 {% block content %}
 <form class="filter-bar" method="get">
   {% if list.has_parent %}
   <div class="field"><label for="f-parent">{{ list.parent_label }}</label>
     <select id="f-parent" name="parent" class="form-select" onchange="this.form.submit()">
-      <option value="">Tous</option>{% for p in parents %}<option value="{{ p.pk }}"{% if parent_filter == p.pk|stringformat:"d" %} selected{% endif %}>{{ p.code }} — {{ p.label }}</option>{% endfor %}
+      <option value="">{% trans "Tous" %}</option>{% for p in parents %}<option value="{{ p.pk }}"{% if parent_filter == p.pk|stringformat:"d" %} selected{% endif %}>{{ p.code }} — {{ p.label }}</option>{% endfor %}
     </select></div>
   {% endif %}
-  <div class="check-row"><input class="form-check-input" type="checkbox" id="f-all" name="all" value="1"{% if show_all %} checked{% endif %} onchange="this.form.submit()"><label class="form-label-app mb-0" for="f-all">Afficher les valeurs archivées</label></div>
-  <noscript><button class="btn-app" type="submit">Filtrer</button></noscript>
+  <div class="check-row"><input class="form-check-input" type="checkbox" id="f-all" name="all" value="1"{% if show_all %} checked{% endif %} onchange="this.form.submit()"><label class="form-label-app mb-0" for="f-all">{% trans "Afficher les valeurs archivées" %}</label></div>
+  <noscript><button class="btn-app" type="submit">{% trans "Filtrer" %}</button></noscript>
 </form>
-{% if not editable %}<div class="alert-app alert-info"><i class="bi bi-eye" aria-hidden="true"></i><div>Votre rôle peut consulter cette liste ; la modifier est réservé à : {% for c in list.capabilities %}{% if forloop.first %}Administrateur et Méthodes{% elif c == 'enter_prices' %}, Achats{% endif %}{% endfor %}.</div></div>{% endif %}
+{% if not editable %}<div class="alert-app alert-info"><i class="bi bi-eye" aria-hidden="true"></i><div>{% trans "Votre rôle peut consulter cette liste ; la modifier est réservé à :" %} {% for c in list.capabilities %}{% if forloop.first %}{% trans "Administrateur et Méthodes" %}{% elif c == 'enter_prices' %}{% trans ", Achats" %}{% endif %}{% endfor %}.</div></div>{% endif %}
 <div class="card-app flush">
   {% if rows %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>Code</th><th>Libellé</th>{% if list.has_parent %}<th>{{ list.parent_label }}</th>{% endif %}{% if list.group_label %}<th>{{ list.group_label }}</th>{% endif %}{% if list.extra_label %}<th>{{ list.extra_label }}</th>{% endif %}<th class="num">Ordre</th><th class="num">Utilisations</th><th>Statut</th><th></th></tr></thead>
+    <thead><tr><th>{% trans "Code" %}</th><th>{% trans "Libellé" %}</th>{% if list.has_parent %}<th>{{ list.parent_label }}</th>{% endif %}{% if list.group_label %}<th>{{ list.group_label }}</th>{% endif %}{% if list.extra_label %}<th>{{ list.extra_label }}</th>{% endif %}<th class="num">{% trans "Ordre" %}</th><th class="num">{% trans "Utilisations" %}</th><th>{% trans "Statut" %}</th><th></th></tr></thead>
     <tbody>
     {% for rv in rows %}
       <tr {% if not rv.is_active %}class="muted"{% endif %}>
@@ -31,16 +31,16 @@
         {% if list.extra_label %}<td>{{ rv.extra|default:"—" }}</td>{% endif %}
         <td class="num">{{ rv.sort_order }}</td>
         <td class="num">{{ rv.used }}</td>
-        <td>{% if rv.is_system %}<span class="badge-app badge-info" title="Utilisée par le calcul"><i class="bi bi-lock" aria-hidden="true"></i>Système</span> {% endif %}{% if rv.is_active %}{% status_badge 'rate' 'active' 'Actif' %}{% else %}{% status_badge 'format' 'archived' 'Archivé' %}{% endif %}</td>
+        <td>{% if rv.is_system %}<span class="badge-app badge-info" title="{% trans "Utilisée par le calcul" %}"><i class="bi bi-lock" aria-hidden="true"></i>{% trans "Système" %}</span> {% endif %}{% if rv.is_active %}{% status_badge 'rate' 'active' 'Actif' %}{% else %}{% status_badge 'format' 'archived' 'Archivé' %}{% endif %}</td>
         <td class="actions">{% if editable %}
-          <a class="btn-app btn-sm-app" href="{% url 'catalog:list_edit' list.key rv.pk %}"><i class="bi bi-pencil"></i>Modifier</a>
+          <a class="btn-app btn-sm-app" href="{% url 'catalog:list_edit' list.key rv.pk %}"><i class="bi bi-pencil"></i>{% trans "Modifier" %}</a>
           {% if not rv.is_system %}
-          <form method="post" action="{% url 'catalog:list_toggle' list.key rv.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app btn-sm-app" type="submit"><i class="bi bi-archive"></i>{% if rv.is_active %}Archiver{% else %}Restaurer{% endif %}</button></form>
-          {% if not rv.used %}<form method="post" action="{% url 'catalog:list_delete' list.key rv.pk %}" class="d-inline" onsubmit="return confirm('Supprimer cette valeur ?')">{% csrf_token %}<button class="btn-app btn-sm-app btn-danger-app" type="submit"><i class="bi bi-trash"></i>Supprimer</button></form>{% endif %}
+          <form method="post" action="{% url 'catalog:list_toggle' list.key rv.pk %}" class="d-inline">{% csrf_token %}<button class="btn-app btn-sm-app" type="submit"><i class="bi bi-archive"></i>{% if rv.is_active %}{% trans "Archiver" %}{% else %}{% trans "Restaurer" %}{% endif %}</button></form>
+          {% if not rv.used %}<form method="post" action="{% url 'catalog:list_delete' list.key rv.pk %}" class="d-inline" onsubmit="return confirm('Supprimer cette valeur ?')">{% csrf_token %}<button class="btn-app btn-sm-app btn-danger-app" type="submit"><i class="bi bi-trash"></i>{% trans "Supprimer" %}</button></form>{% endif %}
           {% endif %}{% endif %}</td>
       </tr>
     {% endfor %}
     </tbody></table></div>
-  {% else %}{% include "partials/empty.html" with icon="bi-list-ul" title="Aucune valeur" hint="Ajoutez la première valeur de cette liste." %}{% endif %}
+  {% else %}{% include "partials/empty.html" with icon="bi-list-ul" title=_("Aucune valeur") hint=_("Ajoutez la première valeur de cette liste.") %}{% endif %}
 </div>
 {% endblock %}

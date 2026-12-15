@@ -125,10 +125,18 @@ company logo) are lost on redeploy. The logo is also not served with `DJANGO_DEB
 - After pulling these changes run `python manage.py migrate` (creates `ReferenceValue` and seeds the lists).
 
 
-## English interface
+## Languages (French / English)
 
-The templates are written in French. When the interface language is English (FR / EN switch in the top bar), `static/js/i18n.js`
-translates the page in the browser using the dictionary `static/js/i18n_en.js` (one line per text: `"français": "English"`).
-It covers server-rendered text, placeholders / titles / aria labels and what the other scripts add later. A sentence that is only
-partly in the dictionary is left in French rather than shown half translated. To find missing texts, open the browser console in
-English and run `Object.keys(I18N_MISSING)`; then add them to the dictionary. Pop-up messages are translated server-side (`core/i18n.py`).
+The interface is French by default, with an English version selected by the FR / EN switch of the top bar (standard Django i18n).
+
+- **Source texts are French.** Templates use `{% trans %}` / `{% blocktrans %}`, Python uses `gettext` / `gettext_lazy` / `ngettext`,
+  and the scripts in `static/js` use `gettext()` / `interpolate()`. The French text itself is the message id.
+- **English translations** live in `locale/en/LC_MESSAGES/django.po` (pages, forms, messages) and `djangojs.po` (scripts).
+  The compiled `.mo` files are committed, so deployment needs no gettext tools.
+- **Adding or changing a text:** write it in French in the code, then run `scripts/update_translations.sh` (needs GNU gettext locally),
+  fill in the empty `msgstr` entries of the `.po` files and let the script compile them.
+- Reference-list values (steel natures, machine limits…) are database data: they show their *English label* field in English;
+  when it is empty, the catalog is used (`catalog/seed_labels.py` lists the default French labels so they can be translated).
+- Messages of the calculation engine and model validations are written in English and translated to French by `core/i18n.py`.
+- Do not use a French text that is also an English word of Django's own catalog as a message id for a different meaning
+  (for example "active"): Django's French catalog would translate it. Check the French pages after adding such a word.

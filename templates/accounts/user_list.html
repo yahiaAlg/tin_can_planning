@@ -1,25 +1,25 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load planning_filters %}
 {% block nav_active %}settings{% endblock %}
-{% block page_title %}Utilisateurs{% endblock %}
-{% block page_subtitle %}Comptes et rôles : un rôle donne les droits décrits dans la matrice des capacités{% endblock %}
-{% block page_actions %}<a class="btn-app btn-primary-app" href="{% url 'accounts:user_create' %}"><i class="bi bi-person-plus"></i>Nouvel utilisateur</a>{% endblock %}
+{% block page_title %}{% trans "Utilisateurs" %}{% endblock %}
+{% block page_subtitle %}{% trans "Comptes et rôles : un rôle donne les droits décrits dans la matrice des capacités" %}{% endblock %}
+{% block page_actions %}<a class="btn-app btn-primary-app" href="{% url 'accounts:user_create' %}"><i class="bi bi-person-plus"></i>{% trans "Nouvel utilisateur" %}</a>{% endblock %}
 {% block content %}
 <div class="card-app flush">
   {% if page.object_list %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>Identifiant</th><th>Nom</th><th>Courriel</th><th>Rôle</th><th>Statut</th><th>Dernière connexion</th><th></th></tr></thead>
+    <thead><tr><th>{% trans "Identifiant" %}</th><th>{% trans "Nom" %}</th><th>{% trans "Courriel" %}</th><th>{% trans "Rôle" %}</th><th>{% trans "Statut" %}</th><th>{% trans "Dernière connexion" %}</th><th></th></tr></thead>
     <tbody>{% for u in page.object_list %}<tr {% if not u.profile.is_active %}class="muted"{% endif %}>
       <td class="mono">{{ u.username }}</td><td>{{ u.get_full_name|default:"—" }}</td><td>{{ u.email|default:"—" }}</td>
-      <td>{% if u.is_superuser and not u.profile %}<i class="bi bi-shield-lock"></i> Administrateur{% else %}<i class="bi {{ u.profile.role|role_icon }}"></i> {{ u.profile.role|role_label }}{% endif %}</td>
-      <td>{% if u.profile.is_active %}<span class="badge-app badge-actif"><i class="bi bi-check-circle" aria-hidden="true"></i>Actif</span>{% else %}<span class="badge-app badge-brouillon"><i class="bi bi-slash-circle" aria-hidden="true"></i>Désactivé</span>{% endif %}</td>
+      <td>{% if u.is_superuser and not u.profile %}<i class="bi bi-shield-lock"></i> {% trans "Administrateur" %}{% else %}<i class="bi {{ u.profile.role|role_icon }}"></i> {{ u.profile.role|role_label }}{% endif %}</td>
+      <td>{% if u.profile.is_active %}<span class="badge-app badge-actif"><i class="bi bi-check-circle" aria-hidden="true"></i>{% trans "Actif" %}</span>{% else %}<span class="badge-app badge-brouillon"><i class="bi bi-slash-circle" aria-hidden="true"></i>{% trans "Désactivé" %}</span>{% endif %}</td>
       <td>{{ u.last_login|date:"d/m/Y H:i"|default:"—" }}</td>
       <td class="actions">
-        <a class="btn-app btn-sm-app" href="{% url 'accounts:user_edit' u.pk %}"><i class="bi bi-pencil"></i>Modifier</a>
-        <a class="btn-app btn-sm-app" href="{% url 'accounts:user_password' u.pk %}"><i class="bi bi-key"></i>Mot de passe</a>
+        <a class="btn-app btn-sm-app" href="{% url 'accounts:user_edit' u.pk %}"><i class="bi bi-pencil"></i>{% trans "Modifier" %}</a>
+        <a class="btn-app btn-sm-app" href="{% url 'accounts:user_password' u.pk %}"><i class="bi bi-key"></i>{% trans "Mot de passe" %}</a>
       </td></tr>{% endfor %}</tbody>
   </table></div>
   {% include "partials/pagination.html" %}
-  {% else %}{% include "partials/empty.html" with icon="bi-people" title="Aucun utilisateur" hint="Créez un compte pour chaque personne qui utilise la planification." %}{% endif %}
+  {% else %}{% include "partials/empty.html" with icon="bi-people" title=_("Aucun utilisateur") hint=_("Créez un compte pour chaque personne qui utilise la planification.") %}{% endif %}
 </div>
 {% endblock %}

@@ -265,7 +265,7 @@ def list_index(request):
         qs = ReferenceValue.objects.filter(list_key=d.key)
         rows.append({"def": d, "total": qs.count(), "active": qs.filter(is_active=True).count(),
                      "editable": refs.can_manage(request.user, d),
-                     "roles": " · ".join(refs.CAPABILITY_LABELS[c] for c in d.capabilities)})
+                     "roles": " · ".join(str(refs.CAPABILITY_LABELS[c]) for c in d.capabilities)})
     return render(request, "catalog/reflist_index.html", {"lists": rows, "system_enums": refs.SYSTEM_ENUMS})
 
 

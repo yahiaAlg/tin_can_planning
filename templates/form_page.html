@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {# Shared shell of every create / edit page. Children set nav_active, page_title, cancel_url, optionally form_extra. #}
 {% block content %}
 <div class="row"><div class="col-xl-8">
@@ -7,8 +7,8 @@
     {% csrf_token %}
     {% include "partials/form.html" %}
     <div class="form-actions">
-      <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>{% block submit_label %}Enregistrer{% endblock %}</button>
-      <a class="btn-app" href="{% block cancel_url %}{% url 'core:dashboard' %}{% endblock %}">Annuler</a>
+      <button class="btn-app btn-primary-app" type="submit"><i class="bi bi-check2"></i>{% block submit_label %}{% trans "Enregistrer" %}{% endblock %}</button>
+      <a class="btn-app" href="{% block cancel_url %}{% url 'core:dashboard' %}{% endblock %}">{% trans "Annuler" %}</a>
     </div>
   </form>
 </div></div>

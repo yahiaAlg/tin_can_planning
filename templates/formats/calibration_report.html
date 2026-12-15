@@ -1,36 +1,36 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load planning_filters %}
 {% block nav_active %}calibration{% endblock %}
-{% block page_title %}Étalonnage{% endblock %}
-{% block page_subtitle %}Rendement géométrique contre rendement étalonné, valeurs imprimées contre valeurs calculées.{% endblock %}
+{% block page_title %}{% trans "Étalonnage" %}{% endblock %}
+{% block page_subtitle %}{% trans "Rendement géométrique contre rendement étalonné, valeurs imprimées contre valeurs calculées." %}{% endblock %}
 {% block content %}
 <div class="kpi-grid">
   <div class="kpi"><span class="kpi-icon ic-green"><i class="bi bi-patch-check"></i></span><div>
-    <div class="kpi-label">Taux de réussite</div><div class="kpi-value">{{ pass_rate|pct2 }}</div><div class="kpi-note">formats validés avec un étalonnage réussi</div></div></div>
+    <div class="kpi-label">{% trans "Taux de réussite" %}</div><div class="kpi-value">{{ pass_rate|pct2 }}</div><div class="kpi-note">{% trans "formats validés avec un étalonnage réussi" %}</div></div></div>
   <div class="kpi"><span class="kpi-icon ic-teal"><i class="bi bi-rulers"></i></span><div>
-    <div class="kpi-label">Fiches d'étalonnage</div><div class="kpi-value">{{ rows|length }}</div><div class="kpi-note">hors formats archivés</div></div></div>
+    <div class="kpi-label">{% trans "Fiches d'étalonnage" %}</div><div class="kpi-value">{{ rows|length }}</div><div class="kpi-note">{% trans "hors formats archivés" %}</div></div></div>
 </div>
 <div class="card-app flush">
   {% if rows %}
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>Format</th><th>Feuille</th><th class="num">N géométrique</th><th class="num">N étalonné</th><th>Rendement</th><th>Résultat</th><th>Dernier calcul</th></tr></thead>
+    <thead><tr><th>{% trans "Format" %}</th><th>{% trans "Feuille" %}</th><th class="num">{% trans "N géométrique" %}</th><th class="num">{% trans "N étalonné" %}</th><th>{% trans "Rendement" %}</th><th>{% trans "Résultat" %}</th><th>{% trans "Dernier calcul" %}</th></tr></thead>
     <tbody>{% for row in rows %}{% with r=row.record g=row.geometry %}
       <tr {% if r.result == 'fail' or g.flag == 'error' %}class="row-critical"{% endif %}>
         <td class="mono"><a href="{% url 'formats:detail' r.can_format.pk %}">{{ r.can_format }}</a></td>
         <td class="mono">{{ r.can_format.sheet.code }}</td>
         <td class="num">{{ g.n_geo|qty }}</td><td class="num">{{ g.n_cal|qty }}</td>
-        <td>{% status_badge 'flag' g.flag %}{% if g.flag == 'error' and g.max_overlap_mm %} <span class="muted">recouvrement max. {{ g.max_overlap_mm|num:1 }} mm</span>{% endif %}</td>
+        <td>{% status_badge 'flag' g.flag %}{% if g.flag == 'error' and g.max_overlap_mm %} <span class="muted">{% blocktrans trimmed with max_overlap_mm=g.max_overlap_mm|num:1 %}recouvrement max. {{ max_overlap_mm }} mm{% endblocktrans %}</span>{% endif %}</td>
         <td>{% status_badge 'calibration' r.result %}</td>
         <td>{{ r.last_run_at|date:"d/m/Y H:i"|default:"—" }}</td>
       </tr>{% endwith %}{% endfor %}</tbody></table></div>
-  {% else %}{% include "partials/empty.html" with icon="bi-rulers" title="Aucune fiche d'étalonnage" hint="Enregistrez les valeurs imprimées d'un format pour le comparer au calcul." %}{% endif %}
+  {% else %}{% include "partials/empty.html" with icon="bi-rulers" title=_("Aucune fiche d'étalonnage") hint=_("Enregistrez les valeurs imprimées d'un format pour le comparer au calcul.") %}{% endif %}
 </div>
 {% for row in rows %}{% with r=row.record %}{% if r.differences and not r.differences.error %}
 <div class="card-app">
   <details class="diff-block"{% if r.result == 'fail' %} open{% endif %}>
-    <summary>{{ r.can_format }} · valeurs imprimées et calculées pour {{ r.reference_quantity|qty }} boîtes {% status_badge 'calibration' r.result %}</summary>
+    <summary>{{ r.can_format }} {% trans "· valeurs imprimées et calculées pour" %} {{ r.reference_quantity|qty }} {% trans "boîtes" %} {% status_badge 'calibration' r.result %}</summary>
     <div class="table-wrap"><table class="table-app">
-      <thead><tr><th>Poste</th><th class="num">Imprimé</th><th class="num">Calculé</th><th class="num">Écart</th><th class="num">Tolérance</th></tr></thead>
+      <thead><tr><th>{% trans "Poste" %}</th><th class="num">{% trans "Imprimé" %}</th><th class="num">{% trans "Calculé" %}</th><th class="num">{% trans "Écart" %}</th><th class="num">{% trans "Tolérance" %}</th></tr></thead>
       <tbody>{% for code, d in r.differences.items %}<tr><td class="mono">{{ code }}</td><td class="num">{{ d.expected|num:2 }}</td><td class="num">{{ d.computed|num:2 }}</td>
         <td class="num {{ d|delta_class }}">{{ d.difference|num:2 }}</td><td class="num">±{{ d.tolerance|num:2 }}</td></tr>{% endfor %}</tbody></table></div>
   </details>

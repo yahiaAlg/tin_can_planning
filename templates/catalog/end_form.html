@@ -1,9 +1,9 @@
-{% extends "form_page.html" %}
+{% extends "form_page.html" %}{% load i18n %}
 {% block nav_active %}ends{% endblock %}
-{% block page_title %}{% if object.pk %}{{ object.reference }}{% else %}Nouveau fond{% endif %}{% endblock %}
-{% block page_subtitle %}Le diamètre du flan sert à l'imbrication ; à défaut c'est le diamètre du fond.{% endblock %}
+{% block page_title %}{% if object.pk %}{{ object.reference }}{% else %}{% trans "Nouveau fond" %}{% endif %}{% endblock %}
+{% block page_subtitle %}{% trans "Le diamètre du flan sert à l'imbrication ; à défaut c'est le diamètre du fond." %}{% endblock %}
 {% block cancel_url %}{% url 'catalog:end_list' %}{% endblock %}
 {% block form_extra %}
 <div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i><div>
-  Un fond <strong>acheté</strong> arrive fini : aucune ligne de vernis. Un fond <strong>embouti</strong> sur site est vernissé sur la MetalStar 4 : cochez les vernis appliqués, ils deviennent des lignes de nomenclature et ajoutent des heures de presse.</div></div>
+  {% trans "Un fond" %} <strong>{% trans "acheté" %}</strong> {% trans "arrive fini : aucune ligne de vernis. Un fond" %} <strong>{% trans "embouti" %}</strong> {% trans "sur site est vernissé sur la MetalStar 4 : cochez les vernis appliqués, ils deviennent des lignes de nomenclature et ajoutent des heures de presse." %}</div></div>
 {% endblock %}

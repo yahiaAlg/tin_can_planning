@@ -1,0 +1,4989 @@
+# K-PLAST planning interface — English translation.
+# Source language of the msgids: French.
+msgid ""
+msgstr ""
+"Project-Id-Version: K-PLAST Planning\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 08:41+0100\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: catalog/forms.py:42
+#, python-brace-format
+msgid "{code} — ép. {t} mm · {w} × {l} mm"
+msgstr "{code} — thk. {t} mm · {w} × {l} mm"
+
+#: catalog/forms.py:64
+msgid "Liste « Qualités d'acier » (filtrée par la nature)."
+msgstr "“Steel grades” list (filtered by nature)."
+
+#: catalog/forms.py:72
+msgid "Cette qualité n'appartient pas à la nature choisie."
+msgstr "This grade does not belong to the chosen nature."
+
+#: catalog/forms.py:198
+msgid "Suit la nature de la feuille choisie."
+msgstr "Follows the nature of the chosen sheet."
+
+#: catalog/forms.py:200
+msgid ""
+"Générée à partir des six segments ; saisissez un texte pour la remplacer."
+msgstr "Generated from the six segments; enter a text to replace it."
+
+#: catalog/forms.py:201
+msgid "Générée automatiquement"
+msgstr "Generated automatically"
+
+#: catalog/forms.py:236 templates/catalog/machine_form.html:28
+msgid "Paramètre"
+msgstr "Parameter"
+
+#: catalog/forms.py:237 templates/catalog/end_list.html:11
+#: templates/catalog/machine_form.html:28
+msgid "Type"
+msgstr "Type"
+
+#: catalog/forms.py:238
+msgid "Min"
+msgstr "Min"
+
+#: catalog/forms.py:239
+msgid "Max"
+msgstr "Max"
+
+#: catalog/forms.py:240 templates/catalog/machine_form.html:28
+#: templates/catalog/machine_list.html:17
+#: templates/planning/order_detail.html:132
+msgid "Valeur"
+msgstr "Value"
+
+#: catalog/forms.py:257
+msgid "Choisissez le paramètre de cette ligne."
+msgstr "Choose the parameter of this row."
+
+#: catalog/forms.py:261
+msgid "Min et max sont obligatoires pour une plage."
+msgstr "Min and max are required for a range."
+
+#: catalog/forms.py:263
+msgid "Le min dépasse le max."
+msgstr "The min exceeds the max."
+
+#: catalog/forms.py:266
+msgid "La valeur est obligatoire."
+msgstr "The value is required."
+
+#: catalog/forms.py:269
+msgid "Le contrôle de ligne lit ce paramètre comme une plage (min – max)."
+msgstr "The line check reads this parameter as a range (min – max)."
+
+#: catalog/forms.py:306
+#, python-brace-format
+msgid "Le paramètre « {label} » est saisi deux fois."
+msgstr "The parameter “{label}” is entered twice."
+
+#: catalog/forms.py:397
+msgid "Libellé (français)"
+msgstr "Label (French)"
+
+#: catalog/forms.py:398
+msgid "Libellé (anglais)"
+msgstr "Label (English)"
+
+#: catalog/forms.py:399
+msgid "Facultatif : affiché quand l'interface est en anglais."
+msgstr "Optional: shown when the interface is in English."
+
+#: catalog/forms.py:415
+msgid "Type de saisie proposé dans la fiche d'une machine."
+msgstr "Input type offered on a machine's record."
+
+#: catalog/forms.py:417
+msgid "Regroupe les options dans la liste déroulante."
+msgstr "Groups the options in the drop-down list."
+
+#: catalog/forms.py:429
+msgid "Ordre d'affichage"
+msgstr "Display order"
+
+#: catalog/forms.py:430 core/ui.py:22 core/ui.py:80 core/ui.py:109
+#: templates/accounts/user_list.html:15
+#: templates/planning/reports/rate-history.html:26
+msgid "Actif"
+msgstr "Active"
+
+#: catalog/forms.py:434
+msgid "Valeur système : le calcul la lit par son code."
+msgstr "System value: the calculation reads it by its code."
+
+#: catalog/forms.py:435
+msgid ""
+"Valeur utilisée : le code ne peut plus changer ; archivez-la pour en créer "
+"une nouvelle."
+msgstr ""
+"Value in use: the code can no longer change; archive it to create a new one."
+
+#: catalog/forms.py:457 catalog/models.py:96
+msgid "Ce code existe déjà dans cette liste."
+msgstr "This code already exists in this list."
+
+#: catalog/models.py:56 catalog/signals.py:123
+msgid ""
+"Une valeur système (utilisée par le calcul) ne peut pas être supprimée."
+msgstr "A system value (used by the calculation) cannot be deleted."
+
+#: catalog/models.py:58 catalog/signals.py:125
+msgid "Cette valeur est utilisée : archivez-la au lieu de la supprimer."
+msgstr "This value is in use: archive it instead of deleting it."
+
+#: catalog/models.py:74
+msgid "Ce parent n'appartient pas à la bonne liste."
+msgstr "This parent does not belong to the right list."
+
+#: catalog/models.py:76
+msgid "Cette liste n'a pas de parent."
+msgstr "This list has no parent."
+
+#: catalog/models.py:85
+msgid "Ce chiffre PSF est déjà utilisé par une autre nature."
+msgstr "This PSF digit is already used by another nature."
+
+#: catalog/models.py:89
+msgid "Ce code de coupe existe déjà."
+msgstr "This cut code already exists."
+
+#: catalog/models.py:100
+msgid ""
+"Ce code est utilisé : il ne peut plus changer (archivez la valeur et créez-"
+"en une nouvelle)."
+msgstr ""
+"This code is in use: it can no longer change (archive the value and create a"
+" new one)."
+
+#: catalog/models.py:116
+msgid "Qualité (liste « Qualités d'acier »)"
+msgstr "Grade (“Steel grades” list)"
+
+#: catalog/models.py:155
+msgid "Nature inconnue : elle doit figurer dans la liste « Natures d'acier »."
+msgstr "Unknown nature: it must be in the “Steel natures” list."
+
+#: catalog/models.py:200
+msgid "401, 211, 202, 300… (liste « Désignations de fond »)"
+msgstr "401, 211, 202, 300… (list “End designations”)"
+
+#: catalog/models.py:295 core/ui.py:114
+#: templates/planning/reports/rate-history.html:7
+#: templates/planning/reports/rate-history.html:21
+msgid "Catégorie"
+msgstr "Category"
+
+#: catalog/models.py:295 catalog/references.py:193
+#: templates/catalog/machine_form.html:28 templates/catalog/rate_list.html:12
+#: templates/formats/format_detail.html:89
+#: templates/planning/order_close.html:11
+#: templates/planning/order_detail.html:173
+#: templates/planning/order_detail.html:214
+#: templates/planning/order_print.html:64
+#: templates/planning/reports/consumption.html:7
+msgid "Unité"
+msgstr "Unit"
+
+#: catalog/models.py:299
+#, python-brace-format
+msgid "{text} inconnue : elle doit figurer dans les listes de valeurs."
+msgstr "Unknown {text}: it must be in the value lists."
+
+#: catalog/models.py:323
+msgid "Découpe (cutting)"
+msgstr "Cutting (cutting)"
+
+#: catalog/models.py:328 catalog/references.py:155 core/ui.py:82
+msgid "Flan"
+msgstr "Blank"
+
+#: catalog/models.py:363
+msgid "Famille inconnue : elle doit figurer dans la liste des familles PSF."
+msgstr "Unknown family: it must be in the PSF families list."
+
+#: catalog/models.py:365
+msgid "Nature inconnue : elle doit figurer dans la liste des natures d'acier."
+msgstr "Unknown nature: it must be in the steel natures list."
+
+#: catalog/models.py:367
+msgid "Type de référence inconnu."
+msgstr "Unknown reference type."
+
+#: catalog/references.py:133
+msgid "Familles PSF"
+msgstr "PSF families"
+
+#: catalog/references.py:133
+msgid "une famille"
+msgstr "a family"
+
+#: catalog/references.py:134
+msgid "1ʳᵉ position du code PSF : D découpe, V vernissage, I impression."
+msgstr "1st position of the PSF code: D cutting, V varnishing, I printing."
+
+#: catalog/references.py:135
+msgid "Une lettre majuscule"
+msgstr "One capital letter"
+
+#: catalog/references.py:137
+msgid "Natures d'acier"
+msgstr "Steel natures"
+
+#: catalog/references.py:137
+msgid "une nature"
+msgstr "a nature"
+
+#: catalog/references.py:138
+msgid "Fer blanc, fer chromé… Le chiffre PSF est la 4ᵉ position du code PSF."
+msgstr ""
+"Tinplate, chrome-plated steel… The PSF digit is the 4th position of the PSF "
+"code."
+
+#: catalog/references.py:139
+msgid "Identifiant minuscule (tinplate, eccs…), 10 caractères max."
+msgstr "Lowercase identifier (tinplate, eccs…), 10 characters max."
+
+#: catalog/references.py:140
+msgid "Un chiffre, unique (1 = fer blanc, 2 = fer chromé…)"
+msgstr "One digit, unique (1 = tinplate, 2 = chrome-plated steel…)"
+
+#: catalog/references.py:142
+msgid "Feuilles d'acier (nature), Codes PSF (nature)"
+msgstr "Steel sheets (nature), PSF codes (nature)"
+
+#: catalog/references.py:143
+msgid "Qualités d'acier"
+msgstr "Steel grades"
+
+#: catalog/references.py:143
+msgid "une qualité"
+msgstr "a grade"
+
+#: catalog/references.py:144
+msgid ""
+"TH550, TH580, TH435-CA… proposées dans la fiche d'une feuille selon sa "
+"nature."
+msgstr ""
+"TH550, TH580, TH435-CA… offered on a sheet's record according to its nature."
+
+#: catalog/references.py:145
+msgid "2 à 20 caractères (lettres, chiffres, - . / ,)"
+msgstr "2 to 20 characters (letters, digits, - . / ,)"
+
+#: catalog/references.py:146
+msgid "Nature d'acier"
+msgstr "Steel nature"
+
+#: catalog/references.py:147
+msgid "Feuilles d'acier (qualité)"
+msgstr "Steel sheets (grade)"
+
+#: catalog/references.py:148
+msgid "Types de référence PSF"
+msgstr "PSF reference types"
+
+#: catalog/references.py:148
+msgid "un type de référence"
+msgstr "a reference type"
+
+#: catalog/references.py:149
+msgid ""
+"Flan ou disque : 1ʳᵉ moitié du segment « Référence et coupe » du code PSF."
+msgstr ""
+"Blank or disc: 1st half of the “Reference and cut” segment of the PSF code."
+
+#: catalog/references.py:150 catalog/references.py:159
+#: catalog/references.py:163
+msgid "Un chiffre"
+msgstr "One digit"
+
+#: catalog/references.py:150
+msgid "Codes PSF (type de référence)"
+msgstr "PSF codes (reference type)"
+
+#: catalog/references.py:151
+msgid "Codes de coupe PSF"
+msgstr "PSF cut codes"
+
+#: catalog/references.py:151
+msgid "un code de coupe"
+msgstr "a cut code"
+
+#: catalog/references.py:152
+msgid ""
+"2ᵉ moitié du segment « Référence et coupe » : 01-10 flans, 20-29 DRD, 30-39 "
+"END, 40-49 EOE."
+msgstr ""
+"2nd half of the “Reference and cut” segment: 01-10 blanks, 20-29 DRD, 30-39 "
+"END, 40-49 EOE."
+
+#: catalog/references.py:154 core/ui.py:116
+msgid "Type de référence"
+msgstr "Reference type"
+
+#: catalog/references.py:157
+msgid "une phase"
+msgstr "a phase"
+
+#: catalog/references.py:158
+msgid ""
+"Phase du code PSF : dépend de la famille (découpe, vernis 1ʳᵉ couche, "
+"impression…)."
+msgstr ""
+"Phase of the PSF code: depends on the family (cutting, 1st-coat varnish, "
+"printing…)."
+
+#: catalog/references.py:159 catalog/references.py:163 core/ui.py:116
+#: templates/catalog/psf_form.html:10 templates/catalog/psf_list.html:16
+msgid "Famille"
+msgstr "Family"
+
+#: catalog/references.py:161
+msgid "Exécutions PSF"
+msgstr "PSF executions"
+
+#: catalog/references.py:161
+msgid "une exécution"
+msgstr "an execution"
+
+#: catalog/references.py:162
+msgid ""
+"Exécution du code PSF : coupe droite / quinconce, vernis transparent / or / "
+"blanc, impression avec ou sans vernis."
+msgstr ""
+"Execution of the PSF code: straight / staggered cut, clear / gold / white "
+"varnish, printing with or without varnish."
+
+#: catalog/references.py:164
+msgid "Codes PSF (exécution)"
+msgstr "PSF codes (execution)"
+
+#: catalog/references.py:165
+msgid "Types de fond / couvercle"
+msgstr "End / lid types"
+
+#: catalog/references.py:165
+msgid "un type de fond"
+msgstr "an end type"
+
+#: catalog/references.py:166
+msgid ""
+"NEO, EOE, END, DRD : type de pièce de la fiche d'un fond ou d'un couvercle."
+msgstr "NEO, EOE, END, DRD: piece type of an end or lid record."
+
+#: catalog/references.py:167
+msgid "Minuscules, 5 caractères max (neo, eoe…)"
+msgstr "Lowercase, 5 characters max (neo, eoe…)"
+
+#: catalog/references.py:168
+msgid "Fonds et couvercles (type)"
+msgstr "Ends and lids (type)"
+
+#: catalog/references.py:169
+msgid "Désignations de fond"
+msgstr "End designations"
+
+#: catalog/references.py:169
+msgid "une désignation"
+msgstr "a designation"
+
+#: catalog/references.py:170
+msgid "401, 211, 202, 300… : désignation commerciale d'un fond."
+msgstr "401, 211, 202, 300…: commercial designation of an end."
+
+#: catalog/references.py:171
+msgid "2 à 10 caractères"
+msgstr "2 to 10 characters"
+
+#: catalog/references.py:172
+msgid "Fonds et couvercles (désignation)"
+msgstr "Ends and lids (designation)"
+
+#: catalog/references.py:173
+msgid "Devises"
+msgstr "Currencies"
+
+#: catalog/references.py:173
+msgid "une devise"
+msgstr "a currency"
+
+#: catalog/references.py:174
+msgid "Devises des prix. La devise par défaut (DZD) est protégée."
+msgstr "Price currencies. The default currency (DZD) is protected."
+
+#: catalog/references.py:175
+msgid "Code ISO sur 3 lettres"
+msgstr "3-letter ISO code"
+
+#: catalog/references.py:176
+msgid "Affiché après le montant (DA, €, $…)"
+msgstr "Shown after the amount (DA, €, $…)"
+
+#: catalog/references.py:178
+msgid "Taux et matières (devise du prix)"
+msgstr "Rates and materials (price currency)"
+
+#: catalog/references.py:179
+msgid "Catégories de taux"
+msgstr "Rate categories"
+
+#: catalog/references.py:179
+msgid "une catégorie"
+msgstr "a category"
+
+#: catalog/references.py:180
+msgid ""
+"Regroupement des lignes de la bibliothèque de taux. Les catégories d'origine"
+" pilotent le calcul et sont protégées."
+msgstr ""
+"Grouping of the rate library rows. The original categories drive the "
+"calculation and are protected."
+
+#: catalog/references.py:181
+msgid "Minuscules, 12 caractères max"
+msgstr "Lowercase, 12 characters max"
+
+#: catalog/references.py:183
+msgid "Taux et matières (catégorie)"
+msgstr "Rates and materials (category)"
+
+#: catalog/references.py:184
+msgid "Unités de taux"
+msgstr "Rate units"
+
+#: catalog/references.py:184
+msgid "une unité"
+msgstr "a unit"
+
+#: catalog/references.py:185
+msgid ""
+"Unité d'un taux (g/m², g/pièce, par palette…). Les unités d'origine sont "
+"protégées."
+msgstr ""
+"Unit of a rate (g/m², g/piece, per pallet…). The original units are "
+"protected."
+
+#: catalog/references.py:186
+msgid "Minuscules, 15 caractères max"
+msgstr "Lowercase, 15 characters max"
+
+#: catalog/references.py:188
+msgid "Taux et matières (unité du taux)"
+msgstr "Rates and materials (rate unit)"
+
+#: catalog/references.py:189
+msgid "Paramètres de limites machine"
+msgstr "Machine limit parameters"
+
+#: catalog/references.py:189
+msgid "un paramètre"
+msgstr "a parameter"
+
+#: catalog/references.py:190
+msgid ""
+"Noms des limites d'une machine (largeur de feuille, épaisseur…). Le contrôle"
+" de ligne les lit par leur nom."
+msgstr ""
+"Names of a machine's limits (sheet width, thickness…). The line check reads "
+"them by name."
+
+#: catalog/references.py:191
+msgid "Minuscules et _ (sheet_width_mm…)"
+msgstr "Lowercase and _ (sheet_width_mm…)"
+
+#: catalog/references.py:192
+msgid "Saisie par défaut"
+msgstr "Default input"
+
+#: catalog/references.py:200
+msgid "Rôle d'une machine"
+msgstr "Machine role"
+
+#: catalog/references.py:200
+msgid ""
+"Découpe de bobine, ligne de vernissage et d'impression, découpe des flans : "
+"le contrôle de ligne applique une règle différente à chacun."
+msgstr ""
+"Coil cutting, varnishing and printing line, blank cutting: the line check "
+"applies a different rule to each."
+
+#: catalog/references.py:202 core/ui.py:134
+#: templates/planning/order_detail.html:28
+#: templates/planning/order_form.html:24
+msgid "Mode d'arrondi"
+msgstr "Rounding mode"
+
+#: catalog/references.py:202
+msgid ""
+"Étalonnage (au plus proche) ou Achat (arrondi supérieur) : deux règles de "
+"calcul."
+msgstr "Calibration (nearest) or Purchase (round up): two calculation rules."
+
+#: catalog/references.py:203
+msgid "Forme d'approvisionnement, origine des fonds"
+msgstr "Supply form, origin of the ends"
+
+#: catalog/references.py:203
+msgid ""
+"Bobine / fardeaux, acheté / embouti : ils décident des phases du calcul."
+msgstr ""
+"Coil / bundles, purchased / drawn: they decide the phases of the "
+"calculation."
+
+#: catalog/references.py:204 templates/planning/order_detail.html:27
+#: templates/planning/order_form.html:17
+msgid "Disposition des fonds"
+msgstr "End layout"
+
+#: catalog/references.py:204
+msgid "Droite ou quinconce : deux algorithmes d'imbrication."
+msgstr "Straight or staggered: two nesting algorithms."
+
+#: catalog/references.py:205
+msgid "Statuts, rôles utilisateur"
+msgstr "Statuses, user roles"
+
+#: catalog/references.py:205
+msgid "Cycle de vie des ordres et des formats, matrice des droits."
+msgstr "Life cycle of orders and formats, permissions matrix."
+
+#: catalog/references.py:206
+msgid "Mode des consommables, mode de coups, source d'un profil"
+msgstr "Consumables mode, stroke mode, source of a profile"
+
+#: catalog/references.py:206
+msgid "Choix qui pilotent des formules de cadence ou d'estimation."
+msgstr "Choices that drive rate or estimation formulas."
+
+#: catalog/references.py:209
+msgid "Administrateur, Méthodes"
+msgstr "Administrator, Methods"
+
+#: catalog/references.py:209 core/ui.py:56 core/ui.py:100
+msgid "Achats"
+msgstr "Purchasing"
+
+#: catalog/references.py:209
+msgid "Méthodes (taux)"
+msgstr "Methods (rates)"
+
+#: catalog/references.py:210
+msgid "Méthodes (machines)"
+msgstr "Methods (machines)"
+
+#: catalog/seed_labels.py:9
+msgid "3 pièces Ø52 mm"
+msgstr "3 pieces Ø52 mm"
+
+#: catalog/seed_labels.py:10
+msgid "3 pièces Ø65 mm"
+msgstr "3 pieces Ø65 mm"
+
+#: catalog/seed_labels.py:11
+msgid "3 pièces Ø73 mm"
+msgstr "3 pieces Ø73 mm"
+
+#: catalog/seed_labels.py:12
+msgid "3 pièces Ø99 mm"
+msgstr "3 pieces Ø99 mm"
+
+#: catalog/seed_labels.py:13 core/ui.py:157
+msgid "Bandes"
+msgstr "Strips"
+
+#: catalog/seed_labels.py:14
+msgid "Coupes par minute (max)"
+msgstr "Cuts per minute (max)"
+
+#: catalog/seed_labels.py:15 core/ui.py:124 core/ui.py:160
+msgid "Coups par minute"
+msgstr "Strokes per minute"
+
+#: catalog/seed_labels.py:16
+msgid "DRD"
+msgstr "DRD"
+
+#: catalog/seed_labels.py:17
+msgid "DRD Ø65 mm"
+msgstr "DRD Ø65 mm"
+
+#: catalog/seed_labels.py:18
+msgid "DRD Ø83 mm"
+msgstr "DRD Ø83 mm"
+
+#: catalog/seed_labels.py:19
+msgid "Diamètre du flan"
+msgstr "Blank diameter"
+
+#: catalog/seed_labels.py:20
+msgid "Diamètre extérieur de bobine"
+msgstr "Coil outside diameter"
+
+#: catalog/seed_labels.py:21
+msgid "Diamètre intérieur de bobine"
+msgstr "Coil inside diameter"
+
+#: catalog/seed_labels.py:22
+msgid "Début d'impression"
+msgstr "Print start"
+
+#: catalog/seed_labels.py:23
+msgid "END"
+msgstr "END"
+
+#: catalog/seed_labels.py:24
+msgid "END 52 mm"
+msgstr "END 52 mm"
+
+#: catalog/seed_labels.py:25
+msgid "END 65 mm"
+msgstr "END 65 mm"
+
+#: catalog/seed_labels.py:26
+msgid "END 73 mm"
+msgstr "END 73 mm"
+
+#: catalog/seed_labels.py:27
+msgid "END 99 mm"
+msgstr "END 99 mm"
+
+#: catalog/seed_labels.py:28
+msgid "EOE"
+msgstr "EOE"
+
+#: catalog/seed_labels.py:29
+msgid "EOE 52 mm"
+msgstr "EOE 52 mm"
+
+#: catalog/seed_labels.py:30
+msgid "EOE 65 mm"
+msgstr "EOE 65 mm"
+
+#: catalog/seed_labels.py:31
+msgid "EOE 70 mm"
+msgstr "EOE 70 mm"
+
+#: catalog/seed_labels.py:32
+msgid "EOE 73 mm"
+msgstr "EOE 73 mm"
+
+#: catalog/seed_labels.py:33
+msgid "EOE 83 mm"
+msgstr "EOE 83 mm"
+
+#: catalog/seed_labels.py:34
+msgid "EOE 99 mm"
+msgstr "EOE 99 mm"
+
+#: catalog/seed_labels.py:35 core/ui.py:159
+msgid "Feuilles par minute"
+msgstr "Sheets per minute"
+
+#: catalog/seed_labels.py:36 planning/presenters.py:150
+msgid "Grand côté de la pièce"
+msgstr "Piece long side"
+
+#: catalog/seed_labels.py:37
+msgid "Hauteur de fardeau"
+msgstr "Bundle height"
+
+#: catalog/seed_labels.py:38 planning/presenters.py:149
+msgid "Hauteur de flan"
+msgstr "Blank height"
+
+#: catalog/seed_labels.py:39 planning/presenters.py:146
+msgid "Largeur de bobine"
+msgstr "Coil width"
+
+#: catalog/seed_labels.py:40
+msgid "Largeur de feuille"
+msgstr "Sheet width"
+
+#: catalog/seed_labels.py:41 planning/presenters.py:147
+msgid "Longueur de feuille"
+msgstr "Sheet length"
+
+#: catalog/seed_labels.py:42
+msgid "Marge des pinces"
+msgstr "Gripper margin"
+
+#: catalog/seed_labels.py:43
+msgid "NEO"
+msgstr "NEO"
+
+#: catalog/seed_labels.py:44 planning/presenters.py:150
+msgid "Petit côté de la pièce"
+msgstr "Piece short side"
+
+#: catalog/seed_labels.py:45
+msgid "Poids d'un fardeau"
+msgstr "Weight of a bundle"
+
+#: catalog/seed_labels.py:46
+msgid "Poids de bobine"
+msgstr "Coil weight"
+
+#: catalog/seed_labels.py:47
+msgid "Tolérance de longueur"
+msgstr "Length tolerance"
+
+#: catalog/seed_labels.py:48
+msgid "Vitesse de ligne"
+msgstr "Line speed"
+
+#: catalog/seed_labels.py:49
+msgid "Zone d'impression (petit côté, grand côté)"
+msgstr "Print area (short side, long side)"
+
+#: catalog/seed_labels.py:50 planning/presenters.py:148
+#: templates/formats/format_detail.html:33
+msgid "Épaisseur"
+msgstr "Thickness"
+
+#: catalog/signals.py:136
+msgid "Le caractère système d'une valeur ne se modifie pas."
+msgstr "The system flag of a value cannot be changed."
+
+#: catalog/signals.py:138
+msgid "Une valeur système ne peut pas être archivée."
+msgstr "A system value cannot be archived."
+
+#: core/models.py:20
+msgid "activité"
+msgstr "activity"
+
+#: core/models.py:22
+msgid "Bureau des Méthodes"
+msgstr "Methods Office"
+
+#: core/models.py:31
+msgid "wilaya / région"
+msgstr "wilaya / region"
+
+#: core/models.py:32
+msgid "Algérie"
+msgstr "Algeria"
+
+#: core/models.py:33
+msgid "téléphone"
+msgstr "phone"
+
+#: core/models.py:40
+msgid "Numéro d'identification fiscale"
+msgstr "Tax identification number"
+
+#: core/models.py:42
+msgid "Numéro d'identification statistique"
+msgstr "Statistical identification number"
+
+#: core/models.py:44
+msgid "Registre du commerce"
+msgstr "Trade register"
+
+#: core/models.py:45
+msgid "article d'imposition"
+msgstr "tax article"
+
+#: core/models.py:51
+msgid "capital social"
+msgstr "share capital"
+
+#: core/ui.py:9 core/ui.py:17 core/ui.py:85
+msgid "Brouillon"
+msgstr "Draft"
+
+#: core/ui.py:10 core/ui.py:97 templates/formats/calibration_report.html:33
+#: templates/formats/format_detail.html:117
+msgid "Calculé"
+msgstr "Calculated"
+
+#: core/ui.py:11 core/ui.py:97
+msgid "En approbation"
+msgstr "Awaiting approval"
+
+#: core/ui.py:12 core/ui.py:97
+msgid "Émis"
+msgstr "Issued"
+
+#: core/ui.py:13 core/ui.py:97
+msgid "Clôturé"
+msgstr "Closed"
+
+#: core/ui.py:14 core/ui.py:97
+msgid "Annulé"
+msgstr "Cancelled"
+
+#: core/ui.py:18 core/ui.py:85
+msgid "Validé"
+msgstr "Released"
+
+#: core/ui.py:19 core/ui.py:85 templates/catalog/machine_list.html:28
+msgid "Archivé"
+msgstr "Archived"
+
+#: core/ui.py:23 core/ui.py:80 templates/planning/reports/rate-history.html:27
+msgid "Remplacé"
+msgstr "Superseded"
+
+#: core/ui.py:26
+msgid "Conforme"
+msgstr "Compliant"
+
+#: core/ui.py:27
+msgid "Opportunité"
+msgstr "Opportunity"
+
+#: core/ui.py:28
+msgid "Impossible"
+msgstr "Impossible"
+
+#: core/ui.py:31 core/ui.py:86
+msgid "Réussi"
+msgstr "Passed"
+
+#: core/ui.py:32 core/ui.py:86
+msgid "Échec"
+msgstr "Failed"
+
+#: core/ui.py:33
+msgid "Non exécuté"
+msgstr "Not run"
+
+#: core/ui.py:37 core/ui.py:42 templates/planning/reports/line-check.html:32
+msgid "Avertissement"
+msgstr "Warning"
+
+#: core/ui.py:38 templates/planning/reports/line-check.html:33
+msgid "Information"
+msgstr "Information"
+
+#: core/ui.py:41
+msgid "Erreur"
+msgstr "Error"
+
+#: core/ui.py:43
+msgid "Info"
+msgstr "Info"
+
+#: core/ui.py:46 core/ui.py:98 templates/planning/approval_list.html:9
+msgid "En attente"
+msgstr "Pending"
+
+#: core/ui.py:47 core/ui.py:98
+msgid "Approuvé"
+msgstr "Approved"
+
+#: core/ui.py:48 core/ui.py:98
+msgid "Rejeté"
+msgstr "Rejected"
+
+#: core/ui.py:53 core/ui.py:99 templates/accounts/user_list.html:14
+msgid "Administrateur"
+msgstr "Administrator"
+
+#: core/ui.py:54 core/ui.py:99
+msgid "Méthodes"
+msgstr "Methods"
+
+#: core/ui.py:55 core/ui.py:99
+msgid "Planificateur"
+msgstr "Planner"
+
+#: core/ui.py:57 core/ui.py:100
+msgid "Direction"
+msgstr "Management"
+
+#: core/ui.py:58 core/ui.py:100
+msgid "Consultation"
+msgstr "Viewer"
+
+#: core/ui.py:62 core/ui.py:87 core/ui.py:91
+msgid "Découpe de bobine"
+msgstr "Coil cutting"
+
+#: core/ui.py:62
+msgid "Hengli HL-1200BS3"
+msgstr "Hengli HL-1200BS3"
+
+#: core/ui.py:63 core/ui.py:81 core/ui.py:94 core/ui.py:166
+msgid "Vernissage"
+msgstr "Varnishing"
+
+#: core/ui.py:63 core/ui.py:64
+msgid "MetalStar 4"
+msgstr "MetalStar 4"
+
+#: core/ui.py:64 core/ui.py:81 core/ui.py:94 core/ui.py:166
+msgid "Impression"
+msgstr "Printing"
+
+#: core/ui.py:65 core/ui.py:87 core/ui.py:92
+msgid "Découpe des flans"
+msgstr "Blank cutting"
+
+#: core/ui.py:65
+msgid "Soudronic SGS.120"
+msgstr "Soudronic SGS.120"
+
+#: core/ui.py:66
+msgid "Roulage / Soudage"
+msgstr "Rolling / Welding"
+
+#: core/ui.py:66 core/ui.py:167
+msgid "Soudeuse"
+msgstr "Welder"
+
+#: core/ui.py:67 core/ui.py:95 core/ui.py:167
+msgid "Poudrage"
+msgstr "Powder coating"
+
+#: core/ui.py:68
+msgid "Pliage des fonds / Sertissage"
+msgstr "End flanging / Seaming"
+
+#: core/ui.py:68 core/ui.py:167
+msgid "Sertisseuse"
+msgstr "Seamer"
+
+#: core/ui.py:73
+msgid "— choisir —"
+msgstr "— choose —"
+
+#: core/ui.py:73 templates/catalog/reflist_values.html:13
+#: templates/planning/reports/line-check.html:30
+#: templates/planning/reports/rate-history.html:25
+msgid "Tous"
+msgstr "All"
+
+#: core/ui.py:74
+msgid "Fer blanc EN 10202"
+msgstr "Tinplate EN 10202"
+
+#: core/ui.py:74
+msgid "Fer chromé ECCS / TFS EN 10202"
+msgstr "Chrome-plated steel ECCS / TFS EN 10202"
+
+#: core/ui.py:75
+msgid "Fer blanc"
+msgstr "Tinplate"
+
+#: core/ui.py:75
+msgid "Fer chromé ECCS / TFS"
+msgstr "Chrome-plated steel ECCS / TFS"
+
+#: core/ui.py:76 templates/catalog/end_list.html:39
+#: templates/planning/order_form.html:19
+#: templates/planning/reports/layout-comparison.html:17
+msgid "Droite"
+msgstr "Straight"
+
+#: core/ui.py:76 templates/catalog/end_list.html:54
+#: templates/planning/order_form.html:19
+#: templates/planning/reports/layout-comparison.html:17
+msgid "Quinconce"
+msgstr "Staggered"
+
+#: core/ui.py:76
+msgid "Quinconce (hexagonale)"
+msgstr "Staggered (hexagonale)"
+
+#: core/ui.py:77
+msgid "Revêtement"
+msgstr "Coating"
+
+#: core/ui.py:77 core/ui.py:176
+msgid "Encre"
+msgstr "Ink"
+
+#: core/ui.py:77
+msgid "Consommable"
+msgstr "Consumable"
+
+#: core/ui.py:77 core/ui.py:177
+msgid "Compound de joint"
+msgstr "Gasket compound"
+
+#: core/ui.py:78 planning/printing.py:188
+#: templates/planning/reports/cost-summary.html:14
+msgid "Emballage"
+msgstr "Packaging"
+
+#: core/ui.py:78 planning/printing.py:187
+#: templates/planning/reports/cost-summary.html:13
+msgid "Acier"
+msgstr "Steel"
+
+#: core/ui.py:78 templates/planning/reports/scrap-breakdown.html:18
+msgid "Chute"
+msgstr "Offcut"
+
+#: core/ui.py:79
+msgid "par palette"
+msgstr "per pallet"
+
+#: core/ui.py:79
+msgid "L/boîte"
+msgstr "L/can"
+
+#: core/ui.py:80
+msgid "g/boîte"
+msgstr "g/can"
+
+#: core/ui.py:80
+msgid "g/pièce"
+msgstr "g/piece"
+
+#: core/ui.py:81 core/ui.py:82 core/ui.py:94
+msgid "Découpe"
+msgstr "Cutting"
+
+#: core/ui.py:82 templates/catalog/end_list.html:67
+msgid "Disque"
+msgstr "Disc"
+
+#: core/ui.py:82
+msgid "Ligne d'impression"
+msgstr "Printing line"
+
+#: core/ui.py:83
+msgid "Flan (lecture A)"
+msgstr "Blank (reading A)"
+
+#: core/ui.py:83
+msgid "Panneau rogné (lecture B)"
+msgstr "Trimmed panel (reading B)"
+
+#: core/ui.py:84
+msgid "Feuille seule (lecture C)"
+msgstr "Sheet only (reading C)"
+
+#: core/ui.py:84 templates/formats/consumables_form.html:12
+msgid "Manuel"
+msgstr "Manual"
+
+#: core/ui.py:84
+msgid "Estimé (±10 %)"
+msgstr "Estimated (±10 %)"
+
+#: core/ui.py:85 planning/presenters.py:263
+#: templates/formats/format_detail.html:93
+#: templates/planning/reports/consumption.html:12
+#: templates/planning/reports/consumption.html:20
+msgid "Mesuré"
+msgstr "Measured"
+
+#: core/ui.py:86 planning/presenters.py:224 planning/printing.py:17
+#: templates/planning/order_detail.html:79
+msgid "Corps"
+msgstr "Body"
+
+#: core/ui.py:86 core/ui.py:129 planning/presenters.py:224
+#: planning/presenters.py:256 planning/printing.py:17
+#: templates/formats/format_detail.html:39
+#: templates/planning/order_detail.html:80
+#: templates/planning/order_form.html:84
+msgid "Fond"
+msgstr "End"
+
+#: core/ui.py:86 core/ui.py:129 planning/presenters.py:224
+#: planning/printing.py:17 templates/formats/format_detail.html:40
+#: templates/planning/order_detail.html:81
+#: templates/planning/order_form.html:85
+msgid "Couvercle"
+msgstr "Lid"
+
+#: core/ui.py:86 templates/planning/order_detail.html:229
+#: templates/planning/order_form.html:76
+msgid "feuilles"
+msgstr "sheets"
+
+#: core/ui.py:88
+msgid "Bobine (découpée sur site)"
+msgstr "Coil (cut on site)"
+
+#: core/ui.py:88
+msgid "Fardeaux de feuilles"
+msgstr "Sheet bundles"
+
+#: core/ui.py:89 templates/planning/order_detail.html:32
+#: templates/planning/order_form.html:36 templates/planning/order_form.html:44
+#: templates/planning/order_form.html:51
+msgid "Bobine"
+msgstr "Coil"
+
+#: core/ui.py:89 templates/planning/order_form.html:36
+#: templates/planning/order_form.html:44 templates/planning/order_form.html:51
+msgid "Fardeaux"
+msgstr "Bundles"
+
+#: core/ui.py:89
+msgid "Acheté (fini)"
+msgstr "Purchased (finished)"
+
+#: core/ui.py:89 templates/planning/order_detail.html:34
+#: templates/planning/order_form.html:36 templates/planning/order_form.html:44
+#: templates/planning/order_form.html:51
+msgid "Acheté"
+msgstr "Purchased"
+
+#: core/ui.py:90
+msgid "Embouti sur site"
+msgstr "Drawn on site"
+
+#: core/ui.py:90 planning/presenters.py:263
+#: templates/planning/order_detail.html:34
+#: templates/planning/order_form.html:36 templates/planning/order_form.html:44
+#: templates/planning/order_form.html:51
+msgid "Embouti"
+msgstr "Drawn"
+
+#: core/ui.py:91
+msgid "Ligne de vernissage et d'impression"
+msgstr "Varnishing and printing line"
+
+#: core/ui.py:92
+msgid "Déduit (colonnes de flans par feuille)"
+msgstr "Derived (blank columns per sheet)"
+
+#: core/ui.py:93
+msgid "Nombre fixe"
+msgstr "Fixed number"
+
+#: core/ui.py:93
+msgid "Catalogue"
+msgstr "Catalogue"
+
+#: core/ui.py:93
+msgid "Fournisseur"
+msgstr "Supplier"
+
+#: core/ui.py:95
+msgid "Roulage et soudage"
+msgstr "Rolling and welding"
+
+#: core/ui.py:95
+msgid "Pliage des fonds et sertissage"
+msgstr "End flanging and seaming"
+
+#: core/ui.py:96
+msgid "Étalonnage (arrondi au plus proche)"
+msgstr "Calibration (round to nearest)"
+
+#: core/ui.py:96
+msgid "Achat (arrondi supérieur)"
+msgstr "Purchase (round up)"
+
+#: core/ui.py:98 templates/planning/approval_form.html:18
+#: templates/planning/approval_form.html:20
+msgid "Approuver"
+msgstr "Approve"
+
+#: core/ui.py:98 templates/planning/approval_form.html:18
+#: templates/planning/approval_form.html:21
+msgid "Rejeter"
+msgstr "Reject"
+
+#: core/ui.py:101
+msgid "Création"
+msgstr "Creation"
+
+#: core/ui.py:101
+msgid "Modification"
+msgstr "Edit"
+
+#: core/ui.py:101
+msgid "Calcul"
+msgstr "Calculation"
+
+#: core/ui.py:101
+msgid "Émission"
+msgstr "Issue"
+
+#: core/ui.py:101
+msgid "Annulation"
+msgstr "Cancellation"
+
+#: core/ui.py:102
+msgid "Export"
+msgstr "Export"
+
+#: core/ui.py:102 templates/accounts/login.html:11
+msgid "Connexion"
+msgstr "Sign in"
+
+#: core/ui.py:102
+msgid "Échec de connexion"
+msgstr "Sign-in failure"
+
+#: core/ui.py:103
+msgid "Coupe droite"
+msgstr "Cut straight"
+
+#: core/ui.py:103
+msgid "Impossible (N_geo < N_cal)"
+msgstr "Impossible (N_geo < N_cal)"
+
+#: core/ui.py:104
+msgid "Opportunité (N_geo > N_cal)"
+msgstr "Opportunity (N_geo > N_cal)"
+
+#: core/ui.py:108 templates/accounts/user_list.html:11
+msgid "Identifiant"
+msgstr "Username"
+
+#: core/ui.py:108
+msgid "Nouveau mot de passe"
+msgstr "New password"
+
+#: core/ui.py:108
+msgid "Nouveau mot de passe (confirmation)"
+msgstr "New password (confirmation)"
+
+#: core/ui.py:108 templates/accounts/user_form.html:5
+#: templates/accounts/user_list.html:19
+msgid "Mot de passe"
+msgstr "Password"
+
+#: core/ui.py:108
+msgid "Mot de passe (confirmation)"
+msgstr "Password (confirmation)"
+
+#: core/ui.py:109
+msgid "Prénom"
+msgstr "First name"
+
+#: core/ui.py:109 core/ui.py:118 templates/accounts/user_list.html:11
+msgid "Nom"
+msgstr "Name"
+
+#: core/ui.py:109 templates/accounts/user_list.html:11
+msgid "Courriel"
+msgstr "Email"
+
+#: core/ui.py:109 templates/accounts/user_list.html:11
+msgid "Rôle"
+msgstr "Role"
+
+#: core/ui.py:110 templates/catalog/psf_list.html:16
+#: templates/catalog/rate_list.html:12
+#: templates/catalog/reflist_values.html:23
+#: templates/catalog/sheet_list.html:11 templates/formats/format_list.html:17
+#: templates/planning/reports/rate-history.html:7
+msgid "Code"
+msgstr "Code"
+
+#: core/ui.py:110 templates/catalog/psf_form.html:12
+#: templates/catalog/psf_list.html:16 templates/catalog/sheet_list.html:11
+msgid "Nature"
+msgstr "Nature"
+
+#: core/ui.py:110
+msgid "Qualité d'acier"
+msgstr "Steel grade"
+
+#: core/ui.py:110 core/ui.py:156 formats/forms.py:33
+#: templates/catalog/sheet_list.html:11 templates/formats/format_list.html:17
+msgid "Épaisseur (mm)"
+msgstr "Thickness (mm)"
+
+#: core/ui.py:111 templates/catalog/sheet_list.html:11
+msgid "Largeur (mm)"
+msgstr "Width (mm)"
+
+#: core/ui.py:111 templates/catalog/sheet_list.html:12
+msgid "Longueur (mm)"
+msgstr "Length (mm)"
+
+#: core/ui.py:111 templates/catalog/end_list.html:11
+#: templates/catalog/psf_list.html:16 templates/core/dashboard.html:52
+#: templates/formats/format_detail.html:103
+#: templates/planning/order_list.html:18
+#: templates/planning/printspec_list.html:11
+msgid "Référence"
+msgstr "Reference"
+
+#: core/ui.py:111
+msgid "Type de fond"
+msgstr "End type"
+
+#: core/ui.py:112 core/ui.py:156
+msgid "Diamètre (mm)"
+msgstr "Diameter (mm)"
+
+#: core/ui.py:112 templates/catalog/end_list.html:11
+#: templates/catalog/rate_list.html:12 templates/formats/format_list.html:17
+#: templates/planning/order_close.html:11
+#: templates/planning/order_detail.html:173
+#: templates/planning/order_detail.html:214
+#: templates/planning/order_print.html:64
+#: templates/planning/order_print.html:67
+msgid "Désignation"
+msgstr "Designation"
+
+#: core/ui.py:112
+msgid "Diamètre du flan (mm)"
+msgstr "Blank diameter (mm)"
+
+#: core/ui.py:113 templates/catalog/end_list.html:11
+#: templates/catalog/sheet_form.html:3
+#: templates/formats/calibration_report.html:16
+#: templates/formats/format_detail.html:32
+#: templates/formats/format_list.html:17
+#: templates/planning/order_detail.html:29
+msgid "Feuille"
+msgstr "Sheet"
+
+#: core/ui.py:113
+msgid "Pièces par feuille (étalonné)"
+msgstr "Pieces per sheet (calibrated)"
+
+#: core/ui.py:113 core/ui.py:133 templates/catalog/end_list.html:12
+#: templates/planning/approval_form.html:38
+#: templates/planning/order_list.html:18
+msgid "Disposition"
+msgstr "Layout"
+
+#: core/ui.py:114
+msgid "Compound de joint (g/pièce)"
+msgstr "Gasket compound (g/piece)"
+
+#: core/ui.py:114 templates/catalog/rate_form.html:3
+#: templates/catalog/rate_list.html:12 templates/planning/order_detail.html:43
+#: templates/planning/order_print.html:112
+#: templates/planning/reports/rate-history.html:7
+msgid "Taux"
+msgstr "Rates"
+
+#: core/ui.py:115
+msgid "Unité du taux"
+msgstr "Rate unit"
+
+#: core/ui.py:115 templates/catalog/rate_list.html:13
+#: templates/planning/order_detail.html:174
+#: templates/planning/order_print.html:65
+#: templates/planning/reports/rate-history.html:8
+msgid "Prix unitaire"
+msgstr "Unit price"
+
+#: core/ui.py:115
+msgid "Devise"
+msgstr "Currency"
+
+#: core/ui.py:115
+msgid "Début de validité"
+msgstr "Valid from"
+
+#: core/ui.py:116
+msgid "Fin de validité"
+msgstr "Valid to"
+
+#: core/ui.py:116 templates/accounts/user_list.html:11
+#: templates/catalog/rate_list.html:14
+#: templates/catalog/reflist_values.html:23
+#: templates/catalog/sheet_list.html:12 templates/core/dashboard.html:52
+#: templates/formats/format_list.html:10 templates/formats/format_list.html:18
+#: templates/planning/order_list.html:10 templates/planning/order_list.html:19
+#: templates/planning/reports/rate-history.html:9
+#: templates/planning/reports/rate-history.html:24
+msgid "Statut"
+msgstr "Status"
+
+#: core/ui.py:117
+msgid "Code de coupe"
+msgstr "Cut code"
+
+#: core/ui.py:117 templates/catalog/psf_form.html:14
+#: templates/catalog/psf_list.html:16 templates/formats/routing_form.html:13
+msgid "Phase"
+msgstr "Phase"
+
+#: core/ui.py:117 templates/catalog/psf_form.html:15
+#: templates/catalog/psf_list.html:16
+msgid "Exécution"
+msgstr "Execution"
+
+#: core/ui.py:117 templates/catalog/psf_list.html:16
+msgid "Description"
+msgstr "Description"
+
+#: core/ui.py:118
+msgid "Constructeur"
+msgstr "Builder"
+
+#: core/ui.py:118
+msgid "Limites (JSON)"
+msgstr "Limits (JSON)"
+
+#: core/ui.py:118
+msgid "Cadences (JSON)"
+msgstr "Rates (JSON)"
+
+#: core/ui.py:119
+msgid "Document source"
+msgstr "Source document"
+
+#: core/ui.py:119
+msgid "Date du document"
+msgstr "Document date"
+
+#: core/ui.py:120
+msgid "Hauteur (mm)"
+msgstr "Height (mm)"
+
+#: core/ui.py:120
+msgid "Recouvrement de soudure w (mm)"
+msgstr "Weld overlap w (mm)"
+
+#: core/ui.py:120
+msgid "Pont s (mm)"
+msgstr "Bridge s (mm)"
+
+#: core/ui.py:121 templates/planning/order_form.html:34
+msgid "Forme d'approvisionnement"
+msgstr "Supply form"
+
+#: core/ui.py:121 templates/formats/format_detail.html:36
+msgid "Approvisionnement par défaut"
+msgstr "Default supply"
+
+#: core/ui.py:122
+msgid "Marge de largeur de bobine (mm)"
+msgstr "Coil width margin (mm)"
+
+#: core/ui.py:122 planning/presenters.py:253
+msgid "Rebut de bobine (%)"
+msgstr "Coil scrap (%)"
+
+#: core/ui.py:123 planning/presenters.py:258
+#: templates/planning/order_form.html:42
+msgid "Origine du fond"
+msgstr "End origin"
+
+#: core/ui.py:123 templates/planning/order_form.html:49
+msgid "Origine du couvercle"
+msgstr "Lid origin"
+
+#: core/ui.py:123
+msgid "Vernis des fonds embouti"
+msgstr "Varnish of drawn ends"
+
+#: core/ui.py:124 templates/catalog/reflist_values.html:23
+msgid "Libellé"
+msgstr "Label"
+
+#: core/ui.py:124
+msgid "Feuilles par heure (max)"
+msgstr "Sheets per hour (max)"
+
+#: core/ui.py:125
+msgid "Coups par feuille"
+msgstr "Strokes per sheet"
+
+#: core/ui.py:125
+msgid "Coups par feuille (nombre fixe)"
+msgstr "Strokes per sheet (fixed number)"
+
+#: core/ui.py:126
+msgid "Vitesse de ligne (m/min)"
+msgstr "Line speed (m/min)"
+
+#: core/ui.py:126
+msgid "Profil par défaut"
+msgstr "Default profile"
+
+#: core/ui.py:127
+msgid "Flans par feuille (étalonné)"
+msgstr "Blanks per sheet (calibrated)"
+
+#: core/ui.py:128 planning/presenters.py:261
+#: templates/formats/format_detail.html:37
+msgid "Boîtes par palette"
+msgstr "Cans per pallet"
+
+#: core/ui.py:128 planning/presenters.py:261
+#: templates/formats/format_detail.html:38
+msgid "Intercalaires par palette"
+msgstr "Layer pads per pallet"
+
+#: core/ui.py:129 templates/formats/consumables_form.html:8
+#: templates/formats/consumables_form.html:11
+msgid "Mode des consommables"
+msgstr "Consumables mode"
+
+#: core/ui.py:130 templates/formats/consumables_form.html:24
+#: templates/formats/format_detail.html:89
+msgid "Matière"
+msgstr "Material"
+
+#: core/ui.py:130 planning/presenters.py:259
+#: templates/formats/consumables_form.html:24
+#: templates/formats/format_detail.html:89
+msgid "Taux par boîte"
+msgstr "Rates per can"
+
+#: core/ui.py:130 templates/catalog/machine_list.html:23
+#: templates/formats/consumables_form.html:24
+#: templates/formats/format_detail.html:89
+#: templates/planning/reports/consumption.html:7
+msgid "Source"
+msgstr "Source"
+
+#: core/ui.py:130
+msgid "Erreur du modèle (%)"
+msgstr "Model error (%)"
+
+#: core/ui.py:131 templates/catalog/machine_form.html:17
+#: templates/formats/format_detail.html:103
+#: templates/formats/routing_form.html:13
+#: templates/planning/order_detail.html:132
+#: templates/planning/reports/line-check.html:13
+#: templates/planning/reports/line-check.html:26
+msgid "Machine"
+msgstr "Machine"
+
+#: core/ui.py:131
+msgid "Quantité de référence"
+msgstr "Reference quantity"
+
+#: core/ui.py:131
+msgid "Valeurs imprimées (JSON)"
+msgstr "Printed values (JSON)"
+
+#: core/ui.py:132
+msgid "Tolérances (JSON)"
+msgstr "Tolerances (JSON)"
+
+#: core/ui.py:132
+msgid "Texte"
+msgstr "Text"
+
+#: core/ui.py:132
+msgid "Date de confirmation"
+msgstr "Confirmation date"
+
+#: core/ui.py:133 planning/presenters.py:250
+#: templates/planning/order_detail.html:25
+msgid "Quantité Q"
+msgstr "Quantity Q"
+
+#: core/ui.py:133
+msgid "Tolérance de rebut (%)"
+msgstr "Scrap tolerance (%)"
+
+#: core/ui.py:134 templates/planning/order_detail.html:30
+msgid "Spécification d'impression"
+msgstr "Print specification"
+
+#: core/ui.py:134 templates/core/dashboard.html:52
+#: templates/formats/calibration_report.html:16
+#: templates/planning/approval_list.html:17
+#: templates/planning/order_detail.html:24
+#: templates/planning/order_list.html:18
+#: templates/planning/reports/consumption.html:7
+#: templates/planning/reports/cost-summary.html:13
+#: templates/planning/reports/scrap-breakdown.html:17
+msgid "Format"
+msgstr "Format"
+
+#: core/ui.py:135 templates/planning/printspec_list.html:11
+msgid "Client"
+msgstr "Customer"
+
+#: core/ui.py:135
+msgid "Référence du visuel"
+msgstr "Artwork reference"
+
+#: core/ui.py:135
+msgid "Nombre d'encres"
+msgstr "Number of inks"
+
+#: core/ui.py:136 templates/planning/printspec_list.html:11
+msgid "Taux d'encre (g/m²)"
+msgstr "Ink rate (g/m²)"
+
+#: core/ui.py:136 core/ui.py:176 templates/planning/printspec_list.html:11
+msgid "Vernis sur impression"
+msgstr "Varnish over print"
+
+#: core/ui.py:137 templates/planning/printspec_list.html:12
+msgid "Zone non imprimée (mm)"
+msgstr "Unprinted area (mm)"
+
+#: core/ui.py:137
+msgid "Zone non imprimée : intérieur"
+msgstr "Unprinted area: inside"
+
+#: core/ui.py:138
+msgid "Zone non imprimée : extérieur"
+msgstr "Unprinted area: outside"
+
+#: core/ui.py:138
+msgid "Zone non imprimée : encre"
+msgstr "Unprinted area: ink"
+
+#: core/ui.py:139
+msgid "Zone non imprimée : vernis"
+msgstr "Unprinted area: varnish"
+
+#: core/ui.py:139
+msgid "Perte vernis intérieur (%)"
+msgstr "Inside varnish loss (%)"
+
+#: core/ui.py:140
+msgid "Perte vernis extérieur (%)"
+msgstr "Outside varnish loss (%)"
+
+#: core/ui.py:140
+msgid "Perte encre (%)"
+msgstr "Ink loss (%)"
+
+#: core/ui.py:141
+msgid "Perte vernis sur impression (%)"
+msgstr "Varnish loss over print (%)"
+
+#: core/ui.py:141 templates/planning/approval_form.html:40
+#: templates/planning/approval_list.html:17
+#: templates/planning/order_cancel.html:16
+msgid "Motif"
+msgstr "Reason"
+
+#: core/ui.py:141
+msgid "Décision"
+msgstr "Decision"
+
+#: core/ui.py:142 templates/planning/approval_form.html:14
+msgid "Commentaire"
+msgstr "Comment"
+
+#: core/ui.py:142
+msgid "Masse volumique de l'acier (kg/m³)"
+msgstr "Steel density (kg/m³)"
+
+#: core/ui.py:143
+msgid "Tolérance de rebut par défaut (%)"
+msgstr "Default scrap tolerance (%)"
+
+#: core/ui.py:143
+msgid "Seuil d'approbation (%)"
+msgstr "Approval threshold (%)"
+
+#: core/ui.py:144
+msgid "Mode d'arrondi par défaut"
+msgstr "Default rounding mode"
+
+#: core/ui.py:144
+msgid "Feuillard par palette (m)"
+msgstr "Strapping per pallet (m)"
+
+#: core/ui.py:145
+msgid "Film étirable par palette (g)"
+msgstr "Stretch film per pallet (g)"
+
+#: core/ui.py:145
+msgid "Forme juridique"
+msgstr "Legal form"
+
+#: core/ui.py:145
+msgid "Activité"
+msgstr "Activity"
+
+#: core/ui.py:146
+msgid "Service"
+msgstr "Department"
+
+#: core/ui.py:146
+msgid "Logo"
+msgstr "Logo"
+
+#: core/ui.py:146
+msgid "Adresse"
+msgstr "Address"
+
+#: core/ui.py:146
+msgid "Code postal"
+msgstr "Postal code"
+
+#: core/ui.py:146
+msgid "Ville"
+msgstr "City"
+
+#: core/ui.py:147
+msgid "Wilaya"
+msgstr "Wilaya"
+
+#: core/ui.py:147
+msgid "Pays"
+msgstr "Country"
+
+#: core/ui.py:147
+msgid "Téléphone"
+msgstr "Phone"
+
+#: core/ui.py:147
+msgid "Fax"
+msgstr "Fax"
+
+#: core/ui.py:147
+msgid "Site web"
+msgstr "Website"
+
+#: core/ui.py:148
+msgid "NIF"
+msgstr "Tax ID (NIF)"
+
+#: core/ui.py:148
+msgid "NIS"
+msgstr "Statistical ID (NIS)"
+
+#: core/ui.py:148
+msgid "Article d'imposition"
+msgstr "Tax article"
+
+#: core/ui.py:149
+msgid "N° TVA"
+msgstr "VAT no."
+
+#: core/ui.py:149
+msgid "Taux de TVA (%)"
+msgstr "VAT rate (%)"
+
+#: core/ui.py:149
+msgid "Capital social"
+msgstr "Share capital"
+
+#: core/ui.py:150
+msgid "Banque"
+msgstr "Bank"
+
+#: core/ui.py:150
+msgid "RIB / IBAN"
+msgstr "Bank details / IBAN"
+
+#: core/ui.py:150 templates/formats/format_list.html:9
+#: templates/planning/order_list.html:9
+msgid "Recherche"
+msgstr "Search"
+
+#: core/ui.py:150 templates/catalog/psf_form.html:11
+#: templates/catalog/psf_list.html:16 templates/planning/order_detail.html:132
+msgid "Dimension"
+msgstr "Dimension"
+
+#: core/ui.py:150 templates/core/audit_log.html:19
+msgid "Utilisateur"
+msgstr "User"
+
+#: core/ui.py:151 templates/core/audit_log.html:19
+msgid "Module"
+msgstr "Module"
+
+#: core/ui.py:151 templates/core/audit_log.html:19
+msgid "Action"
+msgstr "Action"
+
+#: core/ui.py:155
+msgid "Largeur de feuille (mm)"
+msgstr "Sheet width (mm)"
+
+#: core/ui.py:155
+msgid "Longueur de feuille (mm)"
+msgstr "Sheet length (mm)"
+
+#: core/ui.py:156
+msgid "Hauteur de flan (mm)"
+msgstr "Blank height (mm)"
+
+#: core/ui.py:157
+msgid "Petit côté de la pièce (mm)"
+msgstr "Piece short side (mm)"
+
+#: core/ui.py:157
+msgid "Grand côté de la pièce (mm)"
+msgstr "Piece long side (mm)"
+
+#: core/ui.py:158
+msgid "Zone d'impression (mm)"
+msgstr "Print area (mm)"
+
+#: core/ui.py:158
+msgid "Marge des pinces (mm)"
+msgstr "Gripper margin (mm)"
+
+#: core/ui.py:159
+msgid "Début d'impression (mm)"
+msgstr "Print start (mm)"
+
+#: core/ui.py:160
+msgid "Feuilles par minute (minimum)"
+msgstr "Sheets per minute (minimum)"
+
+#: core/ui.py:161
+msgid "Feuilles par heure"
+msgstr "Sheets per hour"
+
+#: core/ui.py:166
+msgid "Hengli"
+msgstr "Hengli"
+
+#: core/ui.py:166
+msgid "Guillotine"
+msgstr "Guillotine"
+
+#: core/ui.py:171
+msgid "Feuilles de fer blanc"
+msgstr "Tinplate sheets"
+
+#: core/ui.py:171
+msgid "Masse d'acier"
+msgstr "Steel mass"
+
+#: core/ui.py:171
+msgid "— surface nette du cylindre"
+msgstr "— net cylinder surface"
+
+#: core/ui.py:172
+msgid "— recouvrement de soudure"
+msgstr "— weld overlap"
+
+#: core/ui.py:172
+msgid "— rognure et pont (guillotine)"
+msgstr "— trim and bridge (guillotine)"
+
+#: core/ui.py:173
+msgid "Acier consommé en bobine"
+msgstr "Steel consumed as coil"
+
+#: core/ui.py:174
+msgid "— rive de bobine et rebut de bobine (approvisionnement en bobine)"
+msgstr "— coil edge and coil scrap (coil supply)"
+
+#: core/ui.py:175
+msgid "Vernis blanc intérieur"
+msgstr "Internal white varnish"
+
+#: core/ui.py:175
+msgid "Couche blanc extérieur"
+msgstr "External white base coat"
+
+#: core/ui.py:176
+msgid "Azote liquide"
+msgstr "Liquid nitrogen"
+
+#: core/ui.py:176
+msgid "Vernis de soudure"
+msgstr "Weld varnish"
+
+#: core/ui.py:177
+msgid "Poudre de soudure"
+msgstr "Weld powder"
+
+#: core/ui.py:177
+msgid "Fil de cuivre Ø 1,38 mm"
+msgstr "Copper wire Ø 1.38 mm"
+
+#: core/ui.py:178
+msgid "Palettes"
+msgstr "Pallets"
+
+#: core/ui.py:178
+msgid "Cadres"
+msgstr "Frames"
+
+#: core/ui.py:178
+msgid "Intercalaires"
+msgstr "Layer pads"
+
+#: core/ui.py:178
+msgid "Feuillard plastique"
+msgstr "Plastic strapping"
+
+#: core/ui.py:178
+msgid "Film étirable"
+msgstr "Stretch film"
+
+#: core/ui.py:179
+msgid "Temps Hengli HL-1200BS3 (information)"
+msgstr "Hengli HL-1200BS3 time (information)"
+
+#: core/ui.py:180
+msgid "Temps Soudronic SGS.120 (information)"
+msgstr "Soudronic SGS.120 time (information)"
+
+#: core/ui.py:180
+msgid "Temps MetalStar 4 (information)"
+msgstr "MetalStar 4 time (information)"
+
+#: core/ui.py:182
+msgid "Acier des fonds emboutis"
+msgstr "Steel of drawn ends"
+
+#: core/ui.py:182
+msgid "Acier des couvercles emboutis"
+msgstr "Steel of drawn lids"
+
+#: core/ui.py:183
+msgid "Fonds"
+msgstr "Ends"
+
+#: core/ui.py:183
+msgid "Couvercles"
+msgstr "Lids"
+
+#: formats/apps.py:8
+msgid "Formats de boîtes"
+msgstr "Can formats"
+
+#: formats/forms.py:35
+msgid "Fixée par la feuille choisie ; elle se modifie dans Feuilles d'acier."
+msgstr "Set by the chosen sheet; edit it under Steel sheets."
+
+#: formats/forms.py:115 templates/formats/calibration_form.html:20
+msgid "Poste de nomenclature"
+msgstr "BOM line item"
+
+#: formats/forms.py:116 templates/formats/calibration_form.html:20
+msgid "Valeur imprimée"
+msgstr "Printed value"
+
+#: formats/forms.py:118 templates/formats/calibration_form.html:20
+msgid "Tolérance (±)"
+msgstr "Tolerance (±)"
+
+#: formats/forms.py:118
+msgid "Vide = valeur exacte"
+msgstr "Empty = exact value"
+
+#: formats/forms.py:131
+msgid "Choisissez le poste de nomenclature de cette ligne."
+msgstr "Choose the BOM line item of this row."
+
+#: formats/forms.py:133
+msgid "La valeur imprimée est obligatoire."
+msgstr "The printed value is required."
+
+#: formats/forms.py:160
+#, python-brace-format
+msgid "Le poste « {code} » est saisi deux fois."
+msgstr "The line item “{code}” is entered twice."
+
+#: planning/forms.py:40 templates/planning/order_form.html:36
+#: templates/planning/order_form.html:44 templates/planning/order_form.html:51
+msgid "Défaut"
+msgstr "Default"
+
+#: planning/forms.py:47
+msgid "Défaut du gamme"
+msgstr "Routing default"
+
+#: planning/forms.py:47
+#, python-brace-format
+msgid "{code} — profil de cadence"
+msgstr "{code} — rate profile"
+
+#: planning/forms.py:111
+msgid "Saisissez au moins une quantité réelle."
+msgstr "Enter at least one actual quantity."
+
+#: planning/presenters.py:32
+msgid "Le flan ne tient pas sur la feuille."
+msgstr "The blank does not fit on the sheet."
+
+#: planning/presenters.py:33
+msgid ""
+"La quantité est trop petite : elle donne 0 feuille avec ce mode d'arrondi."
+msgstr "The quantity is too small: it gives 0 sheets with this rounding mode."
+
+#: planning/presenters.py:34
+msgid ""
+"Largeur de bobine (feuille + marge), longueur de feuille ou épaisseur hors "
+"des plages de la Hengli HL-1200BS3."
+msgstr ""
+"Coil width (sheet + margin), sheet length or thickness outside the ranges of"
+" the Hengli HL-1200BS3."
+
+#: planning/presenters.py:35
+msgid ""
+"Feuille hors des plages de la MetalStar 4 (taille, zone d'impression ou "
+"épaisseur)."
+msgstr ""
+"Sheet outside the ranges of the MetalStar 4 (size, print area or thickness)."
+
+#: planning/presenters.py:36
+msgid ""
+"Feuille hors des plages de la SGS.120 (largeur, longueur ou épaisseur)."
+msgstr "Sheet outside the ranges of the SGS.120 (width, length or thickness)."
+
+#: planning/presenters.py:37
+msgid "Diamètre, hauteur ou nombre de bandes hors des plages de la SGS.120."
+msgstr ""
+"Diameter, height or number of strips outside the ranges of the SGS.120."
+
+#: planning/presenters.py:38
+msgid ""
+"Approvisionnement en bobine sans taux de rebut ni marge de largeur : la "
+"quantité de bobine égale l'acier des feuilles."
+msgstr ""
+"Coil supply with no scrap rate or width margin: the coil quantity equals the"
+" steel of the sheets."
+
+#: planning/presenters.py:39
+msgid "Une autre feuille du catalogue a les mêmes dimensions."
+msgstr "Another sheet in the catalogue has the same dimensions."
+
+#: planning/presenters.py:40
+msgid ""
+"La gamme doit suivre l'ordre découpe de bobine, vernissage, impression, "
+"découpe des flans, soudage, poudrage, sertissage."
+msgstr ""
+"The routing must follow the order coil cutting, varnishing, printing, blank "
+"cutting, welding, powder coating, seaming."
+
+#: planning/presenters.py:41
+msgid ""
+"Le nombre de pièces en quinconce est inférieur au nombre en disposition "
+"droite."
+msgstr ""
+"The number of pieces in the staggered layout is lower than in the straight "
+"layout."
+
+#: planning/presenters.py:42
+msgid ""
+"Net + recouvrement + rognure ne reconstitue pas la surface de la feuille."
+msgstr "Net + overlap + trim does not add up to the sheet area."
+
+#: planning/presenters.py:46
+msgid "La Hengli HL-1200BS3"
+msgstr "The Hengli HL-1200BS3"
+
+#: planning/presenters.py:46
+msgid "La MetalStar 4"
+msgstr "The MetalStar 4"
+
+#: planning/presenters.py:46
+msgid "La SGS.120"
+msgstr "The SGS.120"
+
+#: planning/presenters.py:59
+msgid "Taux manquant : le calcul est impossible."
+msgstr "Missing rate: the calculation is impossible."
+
+#: planning/presenters.py:61
+#, python-brace-format
+msgid ""
+"Le rendement étalonné ({n_cal}) est impossible : {n_geo} flans tiennent "
+"géométriquement."
+msgstr ""
+"The calibrated yield ({n_cal}) is impossible: {n_geo} blanks fit "
+"geometrically."
+
+#: planning/presenters.py:64
+#, python-brace-format
+msgid " Recouvrement maximal : {w} mm."
+msgstr " Maximum overlap: {w} mm."
+
+#: planning/presenters.py:67
+#, python-brace-format
+msgid ""
+"{n_geo} flans tiennent géométriquement contre {n_cal} étalonnés : "
+"opportunité de rendement."
+msgstr ""
+"{n_geo} blanks fit geometrically against {n_cal} calibrated: yield "
+"opportunity."
+
+#: planning/presenters.py:70
+#, python-brace-format
+msgid "Taux estimé (± 10 %) pour {code}."
+msgstr "Estimated rate (± 10 %) for {code}."
+
+#: planning/presenters.py:70
+msgid "Taux estimé (± 10 %)."
+msgstr "Estimated rate (± 10 %)."
+
+#: planning/presenters.py:74
+msgid "Des lignes n'ont pas de prix unitaire."
+msgstr "Some rows have no unit price."
+
+#: planning/presenters.py:75
+#, python-brace-format
+msgid "Prix non saisi pour {n} ligne"
+msgid_plural "Prix non saisi pour {n} lignes"
+msgstr[0] "Price not entered for {n} row"
+msgstr[1] "Price not entered for {n} rows"
+
+#: planning/presenters.py:77
+msgid "Les quantités diffèrent entre les modes Étalonnage et Achat"
+msgstr "Quantities differ between the Calibration and Purchase modes"
+
+#: planning/presenters.py:78
+#, python-brace-format
+msgid " pour : {codes}"
+msgstr "  for: {codes}"
+
+#: planning/presenters.py:79
+msgid ". Les lignes concernées sont marquées ⇄."
+msgstr ". The rows concerned are marked ⇄."
+
+#: planning/presenters.py:83
+#, python-brace-format
+msgid "tolérance de {pct} %"
+msgstr "tolerance of {pct} %"
+
+#: planning/presenters.py:85
+#, python-brace-format
+msgid "rebut acier estimé de {pct} %"
+msgstr "estimated steel scrap of {pct} %"
+
+#: planning/presenters.py:86
+#, python-brace-format
+msgid ""
+"Seuil d'approbation de {pct} dépassé ({reasons}) : l'émission passe par une "
+"approbation."
+msgstr ""
+"Approval threshold of {pct} exceeded ({reasons}): issuing goes through an "
+"approval."
+
+#: planning/presenters.py:87
+msgid " et "
+msgstr " and "
+
+#: planning/presenters.py:90
+msgid "Fond embouti sans vernis sélectionné : lignes de vernis de fond omises"
+msgstr "Drawn end with no varnish selected: end varnish lines omitted"
+
+#: planning/presenters.py:93
+msgid "Une machine"
+msgstr "A machine"
+
+#: planning/presenters.py:95
+#, python-brace-format
+msgid "{who} limite la ligne à {pct} de la vitesse de la presse."
+msgstr "{who} limits the line at {pct} of the press speed."
+
+#: planning/presenters.py:96
+#, python-brace-format
+msgid "{who} limite la ligne."
+msgstr "{who} limits the line."
+
+#: planning/presenters.py:123
+#, python-brace-format
+msgid "{n} consommable au taux estimé (± 10 %) : {items}."
+msgid_plural "{n} consommables au taux estimé (± 10 %) : {items}."
+msgstr[0] "{n} consumable at the estimated rate (± 10 %): {items}."
+msgstr[1] "{n} consumables at the estimated rate (± 10 %): {items}."
+
+#: planning/presenters.py:138
+msgid ""
+"Largeur de bobine et longueur de feuille dans les plages de la Hengli "
+"HL-1200BS3"
+msgstr "Coil width and sheet length within the Hengli HL-1200BS3 ranges"
+
+#: planning/presenters.py:139
+msgid "Feuille dans les plages de la MetalStar 4"
+msgstr "Sheet within the MetalStar 4 ranges"
+
+#: planning/presenters.py:140
+msgid "Feuille dans les plages de la SGS.120"
+msgstr "Sheet within the SGS.120 ranges"
+
+#: planning/presenters.py:141
+msgid "Diamètre, hauteur et bandes dans les plages de la SGS.120"
+msgstr "Diameter, height and strips within the SGS.120 ranges"
+
+#: planning/presenters.py:142
+msgid "Machine la plus lente face à la presse"
+msgstr "Slowest machine against the press"
+
+#: planning/presenters.py:148 templates/formats/format_detail.html:30
+msgid "Diamètre"
+msgstr "Diameter"
+
+#: planning/presenters.py:233 planning/presenters.py:236
+#: templates/formats/format_form.html:34
+msgid "Net"
+msgstr "Net"
+
+#: planning/presenters.py:233 templates/formats/format_form.html:35
+msgid "Recouvrement"
+msgstr "Overlap"
+
+#: planning/presenters.py:234 templates/formats/format_form.html:36
+msgid "Rognure"
+msgstr "Trim"
+
+#: planning/presenters.py:236 planning/printing.py:158
+#: templates/catalog/end_list.html:67 templates/planning/order_detail.html:102
+msgid "Squelette"
+msgstr "Skeleton"
+
+#: planning/presenters.py:237 planning/printing.py:159
+#: templates/planning/order_detail.html:102
+msgid "Chute / rognure"
+msgstr "Offcut / trim"
+
+#: planning/presenters.py:250
+msgid "Flans par feuille N"
+msgstr "Blanks per sheet N"
+
+#: planning/presenters.py:250
+msgid "Tolérance (%)"
+msgstr "Tolerance (%)"
+
+#: planning/presenters.py:250
+msgid "Masse d'une feuille (kg)"
+msgstr "Mass of one sheet (kg)"
+
+#: planning/presenters.py:251 templates/planning/approval_form.html:36
+msgid "Feuilles"
+msgstr "Sheets"
+
+#: planning/presenters.py:252
+msgid "Surface découpée par feuille (mm²)"
+msgstr "Area cut per sheet (mm²)"
+
+#: planning/presenters.py:253
+msgid "Largeur de bobine (mm)"
+msgstr "Coil width (mm)"
+
+#: planning/presenters.py:254
+msgid "Acier des feuilles (kg)"
+msgstr "Steel of the sheets (kg)"
+
+#: planning/presenters.py:254
+msgid "Tête, queue et défauts (kg)"
+msgstr "Head, tail and defects (kg)"
+
+#: planning/presenters.py:255 templates/catalog/machine_list.html:23
+msgid "Profil de cadence"
+msgstr "Rate profile"
+
+#: planning/presenters.py:256
+msgid "Code du vernis"
+msgstr "Varnish code"
+
+#: planning/presenters.py:257 templates/planning/order_detail.html:32
+msgid "Approvisionnement"
+msgstr "Supply"
+
+#: planning/presenters.py:259
+msgid "Zone non imprimée appliquée"
+msgstr "Unprinted area applied"
+
+#: planning/presenters.py:260 templates/planning/reports/consumption.html:18
+msgid "Source du taux"
+msgstr "Rate source"
+
+#: planning/presenters.py:260
+msgid "Compound du fond (g)"
+msgstr "End compound (g)"
+
+#: planning/presenters.py:260
+msgid "Compound du couvercle (g)"
+msgstr "Lid compound (g)"
+
+#: planning/presenters.py:263
+msgid "Estimé (± 10 %)"
+msgstr "Estimated (± 10 %)"
+
+#: planning/presenters.py:274 templates/planning/printspec_list.html:16
+msgid "Oui"
+msgstr "Yes"
+
+#: planning/presenters.py:274 templates/planning/printspec_list.html:16
+msgid "Non"
+msgstr "No"
+
+#: planning/presenters.py:289 planning/presenters.py:298
+#, python-brace-format
+msgid "{n} feuilles × {m} kg"
+msgstr "{n} sheets × {m} kg"
+
+#: planning/presenters.py:291
+msgid " × (1 + perte)"
+msgstr " × (1 + loss)"
+
+#: planning/presenters.py:294
+#, python-brace-format
+msgid "{kg} kg ÷ (1 − {pct} %) × {w} mm ÷ largeur de feuille − {kg} kg"
+msgstr "{kg} kg ÷ (1 − {pct} %) × {w} mm ÷ sheet width − {kg} kg"
+
+#: planning/presenters.py:297
+#, python-brace-format
+msgid " + {kg} kg de bobine"
+msgstr "  + {kg} kg of coil"
+
+#: planning/presenters.py:300
+#, python-brace-format
+msgid "{rate} g/m² × {n} feuilles × surface de feuille ÷ 1 000"
+msgstr "{rate} g/m² × {n} sheets × sheet area ÷ 1,000"
+
+#: planning/presenters.py:302
+#, python-brace-format
+msgid "feuilles ÷ ({rate} feuilles/min × 60)"
+msgstr "sheets ÷ ({rate} sheets/min × 60)"
+
+#: planning/presenters.py:312
+#, python-brace-format
+msgid "{q} ÷ {c} × quantité par palette (paramètres)"
+msgstr "{q} ÷ {c} × quantity per pallet (settings)"
+
+#: planning/presenters.py:314
+#, python-brace-format
+msgid "{q} pièces"
+msgstr "{q} pieces"
+
+#: planning/presenters.py:349
+msgid "Soumettre à l'approbation"
+msgstr "Submit for approval"
+
+#: planning/presenters.py:349
+msgid "Émettre"
+msgstr "Issue"
+
+#: planning/presenters.py:354
+msgid "En attente de la décision de la direction."
+msgstr "Waiting for the management decision."
+
+#: planning/presenters.py:356
+msgid ""
+"Une erreur bloquante est ouverte : corrigez le format ou les paramètres."
+msgstr "A blocking error is open: fix the format or the settings."
+
+#: planning/printing.py:58
+msgid "vernis blanc intérieur"
+msgstr "internal white varnish"
+
+#: planning/printing.py:58
+msgid "couche blanc extérieur"
+msgstr "external white base coat"
+
+#: planning/printing.py:59
+msgid "vernis sur impression"
+msgstr "varnish over print"
+
+#: planning/printing.py:158 templates/planning/order_detail.html:101
+msgid "Matière nette"
+msgstr "Net material"
+
+#: planning/printing.py:158 templates/planning/order_detail.html:101
+msgid "Recouvrement soudure"
+msgstr "Weld overlap"
+
+#: planning/printing.py:159 templates/planning/order_detail.html:103
+msgid "Zone non imprimée"
+msgstr "Unprinted area"
+
+#: planning/printing.py:187 templates/planning/reports/cost-summary.html:13
+msgid "Revêtements et encre"
+msgstr "Coatings and ink"
+
+#: planning/printing.py:187 templates/planning/reports/cost-summary.html:13
+msgid "Soudage"
+msgstr "Welding"
+
+#: planning/printing.py:188
+msgid "Fonds, couvercles et compound"
+msgstr "Ends, lids and compound"
+
+#: planning/reports.py:66
+msgid "version"
+msgstr "version"
+
+#: planning/reports.py:149
+msgid "Chute d'acier par format"
+msgstr "Steel offcut per format"
+
+#: planning/reports.py:150
+msgid "Disposition droite ou quinconce"
+msgstr "Straight or staggered layout"
+
+#: planning/reports.py:151
+msgid "Consommations par format"
+msgstr "Consumption per format"
+
+#: planning/reports.py:152
+msgid "Synthèse des coûts"
+msgstr "Cost summary"
+
+#: planning/reports.py:153
+msgid "Historique des taux"
+msgstr "Rate history"
+
+#: planning/reports.py:154 templates/planning/order_detail.html:108
+msgid "Contrôle de ligne"
+msgstr "Line check"
+
+#: planning/views.py:111
+msgid "Calcul terminé."
+msgstr "Calculation completed."
+
+#: planning/views.py:115
+#, python-brace-format
+msgid "{n} avertissement à examiner."
+msgid_plural "{n} avertissements à examiner."
+msgstr[0] "{n} warning to review."
+msgstr[1] "{n} warnings to review."
+
+#: templates/403.html:2 templates/403.html:4
+msgid "Accès refusé"
+msgstr "Access denied"
+
+#: templates/403.html:5
+msgid ""
+"Votre rôle ne permet pas cette action. Demandez l'accès à un administrateur "
+"si nécessaire."
+msgstr ""
+"Your role does not allow this action. Ask an administrator for access if "
+"needed."
+
+#: templates/404.html:2 templates/404.html:4
+msgid "Page introuvable"
+msgstr "Page not found"
+
+#: templates/404.html:5
+msgid "Cette adresse n'existe pas ou l'élément a été supprimé."
+msgstr "This address does not exist or the item has been deleted."
+
+#: templates/500.html:2 templates/500.html:4
+msgid "Erreur du serveur"
+msgstr "Server error"
+
+#: templates/500.html:5
+msgid ""
+"Une erreur est survenue. L'équipe technique peut retrouver l'incident dans "
+"les journaux ; réessayez dans un instant."
+msgstr ""
+"An error occurred. The technical team can find the incident in the logs; try"
+" again in a moment."
+
+#: templates/accounts/login.html:3
+msgid "Connexion — Planification"
+msgstr "Sign in — Planning"
+
+#: templates/accounts/login.html:10
+msgid "Planification"
+msgstr "Planning"
+
+#: templates/accounts/login.html:10 templates/partials/sidebar.html:6
+msgid "Boîtes métalliques"
+msgstr "Metal cans"
+
+#: templates/accounts/login.html:12
+msgid "Utilisez votre compte de l'usine."
+msgstr "Use your factory account."
+
+#: templates/accounts/login.html:18
+msgid "Se connecter"
+msgstr "Sign in"
+
+#: templates/accounts/user_form.html:3 templates/accounts/user_list.html:6
+msgid "Nouvel utilisateur"
+msgstr "New user"
+
+#: templates/accounts/user_form.html:4
+msgid ""
+"Un compte désactivé ne peut plus se connecter ; son historique reste dans le"
+" journal d'audit."
+msgstr ""
+"A deactivated account can no longer sign in; its history stays in the audit "
+"log."
+
+#: templates/accounts/user_form.html:4
+msgid "Choisissez le rôle qui correspond au travail de la personne."
+msgstr "Choose the role that matches the person's work."
+
+#: templates/accounts/user_list.html:4 templates/core/settings.html:7
+msgid "Utilisateurs"
+msgstr "Users"
+
+#: templates/accounts/user_list.html:5
+msgid ""
+"Comptes et rôles : un rôle donne les droits décrits dans la matrice des "
+"capacités"
+msgstr ""
+"Accounts and roles: a role grants the rights described in the capabilities "
+"matrix"
+
+#: templates/accounts/user_list.html:11
+msgid "Dernière connexion"
+msgstr "Last sign-in"
+
+#: templates/accounts/user_list.html:15
+msgid "Désactivé"
+msgstr "Disabled"
+
+#: templates/accounts/user_list.html:18 templates/catalog/end_list.html:21
+#: templates/catalog/machine_list.html:13
+#: templates/catalog/machine_list.html:36 templates/catalog/rate_list.html:25
+#: templates/catalog/reflist_values.html:36
+#: templates/catalog/sheet_list.html:24 templates/formats/format_detail.html:9
+#: templates/formats/format_detail.html:72
+#: templates/formats/format_detail.html:86
+#: templates/planning/order_detail.html:10
+#: templates/planning/printspec_list.html:18
+msgid "Modifier"
+msgstr "Edit"
+
+#: templates/accounts/user_list.html:23
+msgid "Aucun utilisateur"
+msgstr "No user"
+
+#: templates/accounts/user_list.html:23
+msgid "Créez un compte pour chaque personne qui utilise la planification."
+msgstr "Create an account for each person who uses the planning."
+
+#: templates/accounts/user_password.html:3
+msgid "Mot de passe de"
+msgstr "Password for"
+
+#: templates/accounts/user_password.html:4
+msgid "Le nouveau mot de passe remplace l'ancien immédiatement."
+msgstr "The new password replaces the old one immediately."
+
+#: templates/accounts/user_password.html:6
+msgid "Changer le mot de passe"
+msgstr "Change password"
+
+#: templates/catalog/_limit_row.html:11
+#: templates/formats/_calibration_row.html:7
+msgid "Supprimer la ligne"
+msgstr "Delete the row"
+
+#: templates/catalog/end_form.html:3 templates/catalog/end_list.html:6
+msgid "Nouveau fond"
+msgstr "New end"
+
+#: templates/catalog/end_form.html:4
+msgid ""
+"Le diamètre du flan sert à l'imbrication ; à défaut c'est le diamètre du "
+"fond."
+msgstr ""
+"The blank diameter is used for nesting; by default it is the end diameter."
+
+#: templates/catalog/end_form.html:8
+msgid "Un fond"
+msgstr "An end"
+
+#: templates/catalog/end_form.html:8
+msgid "acheté"
+msgstr "purchased"
+
+#: templates/catalog/end_form.html:8
+msgid "arrive fini : aucune ligne de vernis. Un fond"
+msgstr "arrives finished: no varnish line. An end"
+
+#: templates/catalog/end_form.html:8
+#| msgid "Embouti"
+msgid "embouti"
+msgstr "drawn"
+
+#: templates/catalog/end_form.html:8
+msgid ""
+"sur site est vernissé sur la MetalStar 4 : cochez les vernis appliqués, ils "
+"deviennent des lignes de nomenclature et ajoutent des heures de presse."
+msgstr ""
+"on site is varnished on the MetalStar 4: tick the varnishes applied; they "
+"become BOM lines and add press hours."
+
+#: templates/catalog/end_list.html:4 templates/partials/sidebar.html:20
+#: templates/planning/reports/layout-comparison.html:15
+msgid "Fonds et couvercles"
+msgstr "Ends and lids"
+
+#: templates/catalog/end_list.html:5
+msgid ""
+"Fonds, couvercles et flans DRD avec leur feuille, leur compound et la "
+"comparaison des dispositions"
+msgstr ""
+"Ends, lids and DRD blanks with their sheet, their compound and the layout "
+"comparison"
+
+#: templates/catalog/end_list.html:12
+msgid "Pièces / feuille"
+msgstr "Pieces / sheet"
+
+#: templates/catalog/end_list.html:12
+msgid "Compound (g/pièce)"
+msgstr "Compound (g/piece)"
+
+#: templates/catalog/end_list.html:12
+msgid "Origine"
+msgstr "Origin"
+
+#: templates/catalog/end_list.html:12
+msgid "Vernis"
+msgstr "Varnish"
+
+#: templates/catalog/end_list.html:20
+msgid "Aucun"
+msgstr "None"
+
+#: templates/catalog/end_list.html:24
+msgid "Aucun fond"
+msgstr "No end"
+
+#: templates/catalog/end_list.html:24
+msgid "Ajoutez les fonds et couvercles utilisés par vos formats."
+msgstr "Add the ends and lids used by your formats."
+
+#: templates/catalog/end_list.html:30
+msgid "Comparaison des dispositions"
+msgstr "Layout comparison"
+
+#: templates/catalog/end_list.html:31
+msgid "Fond à comparer"
+msgstr "End to compare"
+
+#: templates/catalog/end_list.html:42 templates/catalog/end_list.html:57
+#: templates/planning/order_detail.html:91
+msgid "pièces par feuille"
+msgstr "pieces per sheet"
+
+#: templates/catalog/end_list.html:43 templates/catalog/end_list.html:58
+msgid "surface utilisée"
+msgstr "area used"
+
+#: templates/catalog/end_list.html:44 templates/catalog/end_list.html:59
+msgid "kg par 1 000 pièces"
+msgstr "kg per 1,000 pieces"
+
+#: templates/catalog/end_list.html:49
+#, python-format
+msgid "%(saving_kg_per_1000)s kg par 1 000 pièces"
+msgstr "%(saving_kg_per_1000)s kg per 1,000 pieces"
+
+#: templates/catalog/end_list.html:50
+#, python-format
+msgid "%(saving_pct)s d'acier en moins en quinconce"
+msgstr "%(saving_pct)s less steel with the staggered layout"
+
+#: templates/catalog/end_list.html:51
+msgid "Aucun gain en quinconce"
+msgstr "No gain with staggered layout"
+
+#: templates/catalog/end_list.html:63
+#, python-format
+msgid "Valeur du classeur : %(n_cal)s pièces par feuille."
+msgstr "Workbook value: %(n_cal)s pieces per sheet."
+
+#: templates/catalog/end_list.html:67
+msgid "Marge"
+msgstr "Margin"
+
+#: templates/catalog/end_list.html:68
+msgid "Présent dans une seule disposition"
+msgstr "Present in only one layout"
+
+#: templates/catalog/machine_form.html:4 templates/catalog/machine_list.html:6
+msgid "Nouvelle machine"
+msgstr "New machine"
+
+#: templates/catalog/machine_form.html:5
+msgid ""
+"Les limites se saisissent ligne par ligne ; le contrôle de ligne les lit par"
+" leur nom."
+msgstr "Limits are entered row by row; the line check reads them by name."
+
+#: templates/catalog/machine_form.html:11
+msgid ""
+"(découpe de bobine) : largeur de bobine, longueur de feuille, épaisseur."
+msgstr "(coil cutting): coil width, sheet length, thickness."
+
+#: templates/catalog/machine_form.html:12
+msgid ""
+"(vernissage / impression) : petit côté, grand côté, épaisseur, zone "
+"d'impression."
+msgstr ""
+"(varnishing / printing): short side, long side, thickness, print area."
+
+#: templates/catalog/machine_form.html:13
+msgid ""
+"(découpe des flans) : largeur et longueur de feuille, épaisseur, diamètre, "
+"hauteur de flan, bandes."
+msgstr ""
+"(blank cutting): sheet width and length, thickness, diameter, blank height, "
+"strips."
+
+#: templates/catalog/machine_form.html:14
+msgid ""
+"Les cadences ne se saisissent plus ici : elles sont dans les profils de "
+"cadence de la machine."
+msgstr ""
+"Rates are no longer entered here: they are in the machine's rate profiles."
+
+#: templates/catalog/machine_form.html:22
+msgid "Limites"
+msgstr "Limits"
+
+#: templates/catalog/machine_form.html:23
+msgid "Gérer les paramètres"
+msgstr "Manage the parameters"
+
+#: templates/catalog/machine_form.html:28
+#: templates/catalog/machine_list.html:39
+#: templates/catalog/reflist_values.html:39
+#: templates/formats/_consumable_row.html:7
+#: templates/formats/calibration_form.html:20
+msgid "Supprimer"
+msgstr "Delete"
+
+#: templates/catalog/machine_form.html:37
+msgid "Ajouter une limite"
+msgstr "Add a limit"
+
+#: templates/catalog/machine_form.html:38
+msgid "Entrées d'un ancien format conservées telles quelles :"
+msgstr "Entries of an older format kept as they are:"
+
+#: templates/catalog/machine_form.html:39
+msgid "Aperçu JSON (lecture seule)"
+msgstr "JSON preview (read-only)"
+
+#: templates/catalog/machine_form.html:43 templates/form_page.html:10
+#: templates/formats/calibration_form.html:27
+#: templates/formats/consumables_form.html:29
+#: templates/formats/format_detail.html:100
+#: templates/formats/routing_form.html:29
+#: templates/planning/order_form.html:64
+msgid "Enregistrer"
+msgstr "Save"
+
+#: templates/catalog/machine_form.html:44 templates/form_page.html:11
+#: templates/formats/calibration_form.html:28
+#: templates/formats/consumables_form.html:31
+#: templates/formats/format_form.html:14
+#: templates/formats/routing_form.html:30
+#: templates/planning/order_cancel.html:4
+#: templates/planning/order_form.html:65
+msgid "Annuler"
+msgstr "Cancel"
+
+#: templates/catalog/machine_list.html:4 templates/partials/sidebar.html:24
+msgid "Machines"
+msgstr "Machines"
+
+#: templates/catalog/machine_list.html:5
+msgid ""
+"Limites du contrôle de ligne et profils de cadence, avec leur document "
+"source"
+msgstr "Line-check limits and rate profiles, with their source document"
+
+#: templates/catalog/machine_list.html:17
+msgid "Limite"
+msgstr "Limit"
+
+#: templates/catalog/machine_list.html:19
+msgid "Aucune limite saisie."
+msgstr "No limit entered."
+
+#: templates/catalog/machine_list.html:23
+msgid "Feuilles/h"
+msgstr "Sheets/h"
+
+#: templates/catalog/machine_list.html:23
+msgid "Coups/min"
+msgstr "Strokes/min"
+
+#: templates/catalog/machine_list.html:23
+msgid "Coups/feuille"
+msgstr "Strokes/sheet"
+
+#: templates/catalog/machine_list.html:27
+msgid "Par défaut"
+msgstr "Default"
+
+#: templates/catalog/machine_list.html:29
+msgid "Utilisé par un ordre émis"
+msgstr "Used by an issued order"
+
+#: templates/catalog/machine_list.html:29
+msgid "Verrouillé"
+msgstr "Locked"
+
+#: templates/catalog/machine_list.html:32
+msgid "colonnes"
+msgstr "columns"
+
+#: templates/catalog/machine_list.html:36 templates/core/audit_log.html:26
+msgid "Voir"
+msgstr "View"
+
+#: templates/catalog/machine_list.html:38
+#: templates/catalog/reflist_values.html:38
+#: templates/formats/format_detail.html:20
+msgid "Archiver"
+msgstr "Archive"
+
+#: templates/catalog/machine_list.html:38
+#: templates/catalog/reflist_values.html:38
+msgid "Restaurer"
+msgstr "Restore"
+
+#: templates/catalog/machine_list.html:42
+msgid ""
+"Aucun profil : la machine n'a pas de cadence, ses heures ne sont pas "
+"calculées."
+msgstr "No profile: the machine has no rate, its hours are not calculated."
+
+#: templates/catalog/machine_list.html:44
+#: templates/catalog/profile_form.html:3
+msgid "Nouveau profil"
+msgstr "New profile"
+
+#: templates/catalog/machine_list.html:49
+msgid "Aucune machine"
+msgstr "No machine"
+
+#: templates/catalog/machine_list.html:49
+msgid "Sans machine, le contrôle de ligne n'est pas exécuté."
+msgstr "Without a machine, the line check is not run."
+
+#: templates/catalog/profile_form.html:3
+msgid "Profil"
+msgstr "Profile"
+
+#: templates/catalog/profile_form.html:8
+msgid ""
+"La cadence retenue est la plus lente des limites renseignées : feuilles par "
+"heure, coups par minute ÷ coups par feuille, vitesse de ligne ÷ longueur de "
+"feuille. Laissez vide une limite que la machine n'a pas."
+msgstr ""
+"The rate used is the slowest of the limits entered: sheets per hour, strokes"
+" per minute ÷ strokes per sheet, line speed ÷ sheet length. Leave blank a "
+"limit the machine does not have."
+
+#: templates/catalog/profile_form.html:11
+msgid ""
+"Ce profil est utilisé par un ordre émis : ses valeurs sont figées. Archivez-"
+"le et créez-en un nouveau pour changer une cadence."
+msgstr ""
+"This profile is used by an issued order: its values are frozen. Archive it "
+"and create a new one to change a rate."
+
+#: templates/catalog/psf_form.html:4
+msgid "Constructeur de code PSF"
+msgstr "PSF code builder"
+
+#: templates/catalog/psf_form.html:5
+msgid ""
+"Le code de neuf caractères se calcule pendant la saisie ; la description est"
+" générée si elle reste vide."
+msgstr ""
+"The nine-character code is calculated as you type; the description is "
+"generated if left empty."
+
+#: templates/catalog/psf_form.html:13
+msgid "Réf. et coupe"
+msgstr "Ref. and cut"
+
+#: templates/catalog/psf_form.html:17
+msgid "Renseignez les six segments pour lire le code en clair."
+msgstr "Fill in the six segments to read the code in plain language."
+
+#: templates/catalog/psf_list.html:4 templates/partials/sidebar.html:22
+msgid "Codes PSF"
+msgstr "PSF codes"
+
+#: templates/catalog/psf_list.html:5
+msgid ""
+"Produits semi-finis : famille, dimension, nature, référence et coupe, phase,"
+" exécution"
+msgstr ""
+"Semi-finished products: family, dimension, nature, reference and cut, phase,"
+" execution"
+
+#: templates/catalog/psf_list.html:6
+msgid "Nouveau code"
+msgstr "New code"
+
+#: templates/catalog/psf_list.html:10 templates/catalog/reflist_values.html:17
+#: templates/core/audit_log.html:13 templates/formats/format_list.html:11
+#: templates/planning/order_list.html:12
+msgid "Filtrer"
+msgstr "Filter"
+
+#: templates/catalog/psf_list.html:11 templates/core/audit_log.html:14
+#: templates/formats/format_list.html:12 templates/planning/order_list.html:13
+#: templates/planning/reports/_report.html:22
+msgid "Réinitialiser"
+msgstr "Reset"
+
+#: templates/catalog/psf_list.html:16
+msgid "Coupe"
+msgstr "Cut"
+
+#: templates/catalog/psf_list.html:27
+msgid "Aucun code PSF"
+msgstr "No PSF code"
+
+#: templates/catalog/psf_list.html:27
+msgid "Changez les filtres ou créez un code avec le constructeur."
+msgstr "Change the filters or create a code with the builder."
+
+#: templates/catalog/rate_form.html:3 templates/catalog/rate_list.html:6
+msgid "Nouveau taux"
+msgstr "New rate"
+
+#: templates/catalog/rate_form.html:4
+msgid ""
+"Un nouveau taux avec une date d'effet plus récente remplace la version "
+"active du même code."
+msgstr ""
+"A new rate with a more recent effective date replaces the active version of "
+"the same code."
+
+#: templates/catalog/rate_form.html:9
+msgid ""
+"Les prix sont saisis par les achats. Une nouvelle version reprend le prix de"
+" la version précédente."
+msgstr ""
+"Prices are entered by purchasing. A new version takes over the price of the "
+"previous version."
+
+#: templates/catalog/rate_list.html:4 templates/partials/sidebar.html:21
+msgid "Taux et matières"
+msgstr "Rates and materials"
+
+#: templates/catalog/rate_list.html:5
+msgid ""
+"Chaque changement crée une nouvelle version ; les ordres émis gardent la "
+"version utilisée."
+msgstr ""
+"Each change creates a new version; issued orders keep the version used."
+
+#: templates/catalog/rate_list.html:13 templates/catalog/rate_list.html:21
+#: templates/planning/order_detail.html:152
+#: templates/planning/reports/rate-history.html:8
+#: templates/planning/reports/rate-history.html:12
+msgid "Réservé aux achats et à l'administration"
+msgstr "Reserved for purchasing and administration"
+
+#: templates/catalog/rate_list.html:14
+#: templates/planning/reports/rate-history.html:9
+msgid "Début"
+msgstr "Start"
+
+#: templates/catalog/rate_list.html:14
+#: templates/planning/reports/rate-history.html:9
+msgid "Fin"
+msgstr "End"
+
+#: templates/catalog/rate_list.html:20
+#: templates/planning/order_detail.html:190
+#: templates/planning/order_detail.html:191
+msgid "Prix non saisi"
+msgstr "Price not entered"
+
+#: templates/catalog/rate_list.html:26
+msgid "Nouveau prix"
+msgstr "New price"
+
+#: templates/catalog/rate_list.html:33
+msgid "Aucun taux"
+msgstr "No rate"
+
+#: templates/catalog/rate_list.html:33
+msgid "Les taux de vernis, de consommables et d'emballage apparaissent ici."
+msgstr "Varnish, consumable and packaging rates appear here."
+
+#: templates/catalog/rate_price_form.html:3
+msgid "Nouveau prix pour"
+msgstr "New price for"
+
+#: templates/catalog/rate_price_form.html:4
+msgid "— le prix actuel reste lié aux ordres déjà émis."
+msgstr "— the current price stays linked to orders already issued."
+
+#: templates/catalog/rate_price_form.html:6
+msgid "Enregistrer le prix"
+msgstr "Save the price"
+
+#: templates/catalog/rate_price_form.html:9
+#, python-format
+msgid ""
+"La date d'effet doit être postérieure à la dernière version de %(code)s. La "
+"version actuelle est clôturée la veille."
+msgstr ""
+"The effective date must be later than the latest version of %(code)s. The "
+"current version is closed the day before."
+
+#: templates/catalog/reflist_form.html:3
+msgid "Nouvelle valeur —"
+msgstr "New value —"
+
+#: templates/catalog/reflist_form.html:4
+#: templates/catalog/reflist_index.html:4
+#: templates/catalog/reflist_values.html:5 templates/partials/sidebar.html:25
+msgid "Listes de valeurs"
+msgstr "Value lists"
+
+#: templates/catalog/reflist_index.html:5
+msgid ""
+"Les valeurs proposées dans les listes déroulantes de l'application. Ajoutez "
+"ou modifiez une valeur : elle apparaît aussitôt dans la liste "
+"correspondante."
+msgstr ""
+"The values offered in the application's drop-down lists. Add or edit a "
+"value: it appears immediately in the matching list."
+
+#: templates/catalog/reflist_index.html:16
+#, python-format
+msgid "%(counter)s active"
+msgid_plural "%(counter)s actives"
+msgstr[0] "%(counter)s active"
+msgstr[1] "%(counter)s active"
+
+#: templates/catalog/reflist_index.html:16
+msgid "au total"
+msgstr "in total"
+
+#: templates/catalog/reflist_index.html:17
+msgid "Vous pouvez modifier"
+msgstr "You can edit"
+
+#: templates/catalog/reflist_index.html:17
+msgid "Lecture seule ·"
+msgstr "Read-only ·"
+
+#: templates/catalog/reflist_index.html:24
+msgid "Valeurs système"
+msgstr "System values"
+
+#: templates/catalog/reflist_index.html:25
+msgid ""
+"Ces choix pilotent une règle de calcul ou de droits : ils sont fixes et ne "
+"s'étendent pas depuis cet écran."
+msgstr ""
+"These choices drive a calculation or permission rule: they are fixed and "
+"cannot be extended from this screen."
+
+#: templates/catalog/reflist_values.html:7
+msgid "Nouvelle valeur"
+msgstr "New value"
+
+#: templates/catalog/reflist_values.html:16
+msgid "Afficher les valeurs archivées"
+msgstr "Show archived values"
+
+#: templates/catalog/reflist_values.html:19
+msgid "Votre rôle peut consulter cette liste ; la modifier est réservé à :"
+msgstr "Your role can view this list; editing it is reserved for:"
+
+#: templates/catalog/reflist_values.html:19
+msgid "Administrateur et Méthodes"
+msgstr "Administrator and Methods"
+
+#: templates/catalog/reflist_values.html:19
+msgid ", Achats"
+msgstr ", Purchasing"
+
+#: templates/catalog/reflist_values.html:23
+#: templates/planning/approval_list.html:17
+#: templates/planning/reports/cost-summary.html:13
+#: templates/planning/reports/line-check.html:13
+msgid "Ordre"
+msgstr "Order"
+
+#: templates/catalog/reflist_values.html:23
+msgid "Utilisations"
+msgstr "Usages"
+
+#: templates/catalog/reflist_values.html:34
+msgid "Utilisée par le calcul"
+msgstr "Used by the calculation"
+
+#: templates/catalog/reflist_values.html:34
+msgid "Système"
+msgstr "System"
+
+#: templates/catalog/reflist_values.html:44
+msgid "Aucune valeur"
+msgstr "No value"
+
+#: templates/catalog/reflist_values.html:44
+msgid "Ajoutez la première valeur de cette liste."
+msgstr "Add the first value of this list."
+
+#: templates/catalog/sheet_form.html:3 templates/catalog/sheet_list.html:6
+msgid "Nouvelle feuille"
+msgstr "New sheet"
+
+#: templates/catalog/sheet_form.html:4
+msgid ""
+"La masse de la feuille se calcule à l'enregistrement : épaisseur × largeur ×"
+" longueur × masse volumique."
+msgstr ""
+"The sheet mass is calculated on saving: thickness × width × length × "
+"density."
+
+#: templates/catalog/sheet_form.html:8
+msgid ""
+"Deux feuilles de mêmes dimensions et de même nature sont refusées. Avec une "
+"nature différente, l'enregistrement reste possible et un avertissement "
+"W-DUP-DIM s'affiche."
+msgstr ""
+"Two sheets with the same dimensions and nature are refused. With a different"
+" nature, saving is still possible and a W-DUP-DIM warning is shown."
+
+#: templates/catalog/sheet_form.html:10
+msgid ""
+"En approvisionnement en bobine, la bobine est découpée sur la Hengli "
+"HL-1200BS3 : la largeur de bobine est la largeur de feuille plus la marge, "
+"et le rebut de bobine couvre la tête, la queue et les défauts. Un fardeau "
+"saute cette phase."
+msgstr ""
+"With coil supply, the coil is cut on the Hengli HL-1200BS3: the coil width "
+"is the sheet width plus the margin, and the coil scrap covers the head, tail"
+" and defects. A bundle skips this phase."
+
+#: templates/catalog/sheet_list.html:4 templates/partials/sidebar.html:19
+msgid "Feuilles d'acier"
+msgstr "Steel sheets"
+
+#: templates/catalog/sheet_list.html:5
+msgid ""
+"Codes de dimension PSF 01 à 20. La masse suit la masse volumique des "
+"paramètres."
+msgstr ""
+"PSF dimension codes 01 to 20. The mass follows the density in the settings."
+
+#: templates/catalog/sheet_list.html:11
+msgid "Qualité"
+msgstr "Grade"
+
+#: templates/catalog/sheet_list.html:12
+msgid "Masse (kg)"
+msgstr "Mass (kg)"
+
+#: templates/catalog/sheet_list.html:12
+msgid "Appro."
+msgstr "Supply"
+
+#: templates/catalog/sheet_list.html:12
+msgid "Marge bobine (mm)"
+msgstr "Coil margin (mm)"
+
+#: templates/catalog/sheet_list.html:12
+#, python-format
+msgid "Rebut bobine (%%)"
+msgstr "Coil scrap (%%)"
+
+#: templates/catalog/sheet_list.html:23
+msgid "Mêmes dimensions qu'une autre feuille"
+msgstr "Same dimensions as another sheet"
+
+#: templates/catalog/sheet_list.html:28
+msgid "Aucune feuille"
+msgstr "No sheet"
+
+#: templates/catalog/sheet_list.html:28
+msgid ""
+"Ajoutez les feuilles du référentiel PSF pour pouvoir créer des formats."
+msgstr "Add the sheets of the PSF reference to be able to create formats."
+
+#: templates/core/audit_log.html:4 templates/partials/sidebar.html:36
+msgid "Journal d'audit"
+msgstr "Audit log"
+
+#: templates/core/audit_log.html:5
+msgid ""
+"Chaque création, calcul, approbation, émission, annulation, export et "
+"connexion est enregistré et ne peut pas être modifié"
+msgstr ""
+"Every creation, calculation, approval, issue, cancellation, export and sign-"
+"in is recorded and cannot be modified"
+
+#: templates/core/audit_log.html:19 templates/formats/format_detail.html:103
+msgid "Date"
+msgstr "Date"
+
+#: templates/core/audit_log.html:19
+msgid "Objet"
+msgstr "Subject"
+
+#: templates/core/audit_log.html:19
+msgid "Détail"
+msgstr "Detail"
+
+#: templates/core/audit_log.html:30
+msgid "Aucune entrée"
+msgstr "No entry"
+
+#: templates/core/audit_log.html:30
+msgid "Aucune action ne correspond à ces filtres."
+msgstr "No action matches these filters."
+
+#: templates/core/company_form.html:3
+msgid "Informations de la société"
+msgstr "Company information"
+
+#: templates/core/company_form.html:4
+msgid "Entête de la Mise au Mille, des exports et des rapports"
+msgstr "Header of the Mise au Mille, exports and reports"
+
+#: templates/core/company_form.html:5 templates/formats/format_detail.html:28
+#: templates/partials/sidebar.html:37 templates/planning/order_detail.html:22
+msgid "Paramètres"
+msgstr "Settings"
+
+#: templates/core/company_form.html:9
+msgid "Logo actuel : choisissez un fichier pour le remplacer."
+msgstr "Current logo: choose a file to replace it."
+
+#: templates/core/dashboard.html:4 templates/partials/sidebar.html:11
+msgid "Tableau de bord"
+msgstr "Dashboard"
+
+#: templates/core/dashboard.html:5
+msgid "Ordres, acier et étalonnage de l'usine"
+msgstr "Orders, steel and calibration of the plant"
+
+#: templates/core/dashboard.html:7 templates/planning/order_list.html:6
+#: templates/planning/order_list.html:37
+msgid "Nouvel ordre"
+msgstr "New order"
+
+#: templates/core/dashboard.html:13
+msgid "Ordres émis ou clôturés"
+msgstr "Issued or closed orders"
+
+#: templates/core/dashboard.html:15
+msgid "clôturé"
+msgstr "closed"
+
+#: templates/core/dashboard.html:17
+msgid "Acier engagé"
+msgstr "Steel committed"
+
+#: templates/core/dashboard.html:19
+msgid "ordres émis et clôturés"
+msgstr "issued and closed orders"
+
+#: templates/core/dashboard.html:21
+msgid "Taux de chute acier"
+msgstr "Steel offcut rate"
+
+#: templates/core/dashboard.html:23
+#, python-format
+msgid "%(scrap_t)s t de recouvrement, rognure et pertes de bobine"
+msgstr "%(scrap_t)s t of overlap, trim and coil losses"
+
+#: templates/core/dashboard.html:25
+msgid "En attente d'approbation"
+msgstr "Awaiting approval"
+
+#: templates/core/dashboard.html:27
+msgid "Voir les approbations"
+msgstr "View the approvals"
+
+#: templates/core/dashboard.html:27
+msgid "ordres à valider par la direction"
+msgstr "orders to be approved by management"
+
+#: templates/core/dashboard.html:29
+msgid "Formats en échec d'étalonnage"
+msgstr "Formats failing calibration"
+
+#: templates/core/dashboard.html:31
+msgid "Rapport d'étalonnage"
+msgstr "Calibration report"
+
+#: templates/core/dashboard.html:36
+msgid "Acier par million de boîtes"
+msgstr "Steel per million cans"
+
+#: templates/core/dashboard.html:38
+msgid "Aucun ordre calculé"
+msgstr "No order calculated"
+
+#: templates/core/dashboard.html:38
+msgid ""
+"Les consommations d'acier par format apparaissent après le premier calcul."
+msgstr "Steel consumption per format appears after the first calculation."
+
+#: templates/core/dashboard.html:41
+#: templates/planning/reports/scrap-breakdown.html:12
+msgid "Taux de chute par format"
+msgstr "Offcut rate per format"
+
+#: templates/core/dashboard.html:42
+#, python-format
+msgid "Seuil %(scrap_threshold)s"
+msgstr "Threshold %(scrap_threshold)s"
+
+#: templates/core/dashboard.html:44
+msgid "Pas encore de chute à comparer"
+msgstr "No offcut to compare yet"
+
+#: templates/core/dashboard.html:50
+msgid "Derniers ordres"
+msgstr "Latest orders"
+
+#: templates/core/dashboard.html:50
+msgid "Tous les ordres"
+msgstr "All orders"
+
+#: templates/core/dashboard.html:52 templates/planning/approval_form.html:35
+#: templates/planning/approval_list.html:17
+#: templates/planning/order_list.html:18
+#: templates/planning/reports/cost-summary.html:13
+msgid "Quantité"
+msgstr "Quantity"
+
+#: templates/core/dashboard.html:57 templates/planning/order_list.html:37
+#: templates/planning/order_list.html:38
+msgid "Aucun ordre de fabrication"
+msgstr "No production order"
+
+#: templates/core/dashboard.html:57
+msgid "Créez un ordre pour calculer la nomenclature."
+msgstr "Create an order to calculate the BOM."
+
+#: templates/core/dashboard.html:61
+msgid "Ordres à approuver"
+msgstr "Orders to approve"
+
+#: templates/core/dashboard.html:65
+msgid "Rien à approuver"
+msgstr "Nothing to approve"
+
+#: templates/core/dashboard.html:65
+msgid "Les ordres dont le rebut dépasse le seuil apparaissent ici."
+msgstr "Orders whose scrap exceeds the threshold appear here."
+
+#: templates/core/dashboard.html:68
+msgid "Étalonnage en échec"
+msgstr "Calibration failing"
+
+#: templates/core/dashboard.html:71
+#, python-format
+msgid "version %(version)s"
+msgstr "version %(version)s"
+
+#: templates/core/dashboard.html:72
+msgid "Tous les étalonnages sont conformes"
+msgstr "All calibrations are compliant"
+
+#: templates/core/dashboard.html:72
+msgid "Une valeur imprimée hors tolérance apparaît ici."
+msgstr "A printed value outside tolerance appears here."
+
+#: templates/core/settings.html:3
+msgid "Paramètres du système"
+msgstr "System settings"
+
+#: templates/core/settings.html:4
+msgid "Valeurs utilisées par le calcul et par l'approbation des ordres"
+msgstr "Values used by the calculation and by order approval"
+
+#: templates/core/settings.html:6
+msgid "Société"
+msgstr "Company"
+
+#: templates/core/settings.html:12
+msgid ""
+"Un champ facultatif laissé vide supprime le paramètre : aucune tolérance ni "
+"aucun seuil n'est imposé. Les ordres déjà émis gardent les valeurs de leur "
+"calcul."
+msgstr ""
+"An optional field left blank removes the parameter: no tolerance or "
+"threshold is imposed. Orders already issued keep the values of their "
+"calculation."
+
+#: templates/errors/_base.html:3
+msgid "— Planification"
+msgstr "— Planning"
+
+#: templates/errors/_base.html:11
+msgid "Retour au tableau de bord"
+msgstr "Back to the dashboard"
+
+#: templates/formats/calibration_form.html:4
+msgid "Valeurs imprimées —"
+msgstr "Printed values —"
+
+#: templates/formats/calibration_form.html:5
+msgid ""
+"Valeurs de la Mise au Mille imprimée, par poste de nomenclature, avec leur "
+"tolérance."
+msgstr ""
+"Values of the printed Mise au Mille, per BOM line item, with their "
+"tolerance."
+
+#: templates/formats/calibration_form.html:11
+msgid ""
+"Une ligne par poste de la Mise au Mille imprimée : choisissez le poste, "
+"saisissez la valeur imprimée et, si besoin, une tolérance (± la valeur "
+"indiquée, par exemple 1 pour accepter ±1 palette). La quantité de référence "
+"est celle de la Mise au Mille imprimée (1 000 000 par défaut)."
+msgstr ""
+"One row per line item of the printed Mise au Mille: choose the item, enter "
+"the printed value and, if needed, a tolerance (± the value given, e.g. 1 to "
+"accept ±1 pallet). The reference quantity is that of the printed Mise au "
+"Mille (1,000,000 by default)."
+
+#: templates/formats/calibration_form.html:16
+msgid "Postes imprimés"
+msgstr "Printed line items"
+
+#: templates/formats/calibration_form.html:24
+msgid "Ajouter un poste"
+msgstr "Add a line item"
+
+#: templates/formats/calibration_report.html:4
+#: templates/formats/format_detail.html:111
+#: templates/formats/format_list.html:18 templates/partials/sidebar.html:28
+#: templates/planning/order_detail.html:6
+#: templates/planning/order_detail.html:153
+#: templates/planning/order_form.html:26
+msgid "Étalonnage"
+msgstr "Calibration"
+
+#: templates/formats/calibration_report.html:5
+msgid ""
+"Rendement géométrique contre rendement étalonné, valeurs imprimées contre "
+"valeurs calculées."
+msgstr ""
+"Geometric yield against calibrated yield, printed values against calculated "
+"values."
+
+#: templates/formats/calibration_report.html:9
+msgid "Taux de réussite"
+msgstr "Pass rate"
+
+#: templates/formats/calibration_report.html:9
+msgid "formats validés avec un étalonnage réussi"
+msgstr "released formats with a passed calibration"
+
+#: templates/formats/calibration_report.html:11
+msgid "Fiches d'étalonnage"
+msgstr "Calibration records"
+
+#: templates/formats/calibration_report.html:11
+msgid "hors formats archivés"
+msgstr "excluding archived formats"
+
+#: templates/formats/calibration_report.html:16
+msgid "N géométrique"
+msgstr "Geometric N"
+
+#: templates/formats/calibration_report.html:16
+msgid "N étalonné"
+msgstr "Calibrated N"
+
+#: templates/formats/calibration_report.html:16
+msgid "Rendement"
+msgstr "Yield"
+
+#: templates/formats/calibration_report.html:16
+#: templates/planning/reports/line-check.html:13
+#: templates/planning/reports/line-check.html:29
+msgid "Résultat"
+msgstr "Result"
+
+#: templates/formats/calibration_report.html:16
+msgid "Dernier calcul"
+msgstr "Last calculation"
+
+#: templates/formats/calibration_report.html:22
+#, python-format
+msgid "recouvrement max. %(max_overlap_mm)s mm"
+msgstr "max. overlap %(max_overlap_mm)s mm"
+
+#: templates/formats/calibration_report.html:26
+msgid "Aucune fiche d'étalonnage"
+msgstr "No calibration record"
+
+#: templates/formats/calibration_report.html:26
+msgid ""
+"Enregistrez les valeurs imprimées d'un format pour le comparer au calcul."
+msgstr ""
+"Record the printed values of a format to compare it with the calculation."
+
+#: templates/formats/calibration_report.html:31
+msgid "· valeurs imprimées et calculées pour"
+msgstr "· printed and calculated values for"
+
+#: templates/formats/calibration_report.html:31
+#: templates/planning/order_cancel.html:5
+msgid "boîtes"
+msgstr "cans"
+
+#: templates/formats/calibration_report.html:33
+#: templates/formats/format_detail.html:117
+msgid "Poste"
+msgstr "Line item"
+
+#: templates/formats/calibration_report.html:33
+#: templates/formats/format_detail.html:117
+msgid "Imprimé"
+msgstr "Printed"
+
+#: templates/formats/calibration_report.html:33
+#: templates/formats/format_detail.html:117
+#: templates/planning/order_detail.html:214
+msgid "Écart"
+msgstr "Variance"
+
+#: templates/formats/calibration_report.html:33
+#: templates/planning/approval_form.html:40
+#: templates/planning/approval_list.html:17
+#: templates/planning/approval_list.html:26
+#: templates/planning/order_list.html:18
+msgid "Tolérance"
+msgstr "Tolerance"
+
+#: templates/formats/confirmation_form.html:3
+msgid "Confirmation fournisseur —"
+msgstr "Supplier confirmation —"
+
+#: templates/formats/confirmation_form.html:4
+msgid ""
+"Texte, référence et date ; enregistrer à nouveau pour la même machine "
+"remplace la confirmation."
+msgstr ""
+"Text, reference and date; saving again for the same machine replaces the "
+"confirmation."
+
+#: templates/formats/consumables_form.html:4
+msgid "Consommables —"
+msgstr "Consumables —"
+
+#: templates/formats/consumables_form.html:5
+#, python-format
+msgid ""
+"Azote, vernis de soudure, poudre et fil de cuivre, par boîte. Les taux "
+"estimés portent en permanence le badge ± 10 %%."
+msgstr ""
+"Nitrogen, weld varnish, powder and copper wire, per can. Estimated rates "
+"permanently carry the ± 10 %% badge."
+
+#: templates/formats/consumables_form.html:13
+msgid "Estimé"
+msgstr "Estimated"
+
+#: templates/formats/consumables_form.html:15
+msgid "Proposer les taux estimés"
+msgstr "Propose the estimated rates"
+
+#: templates/formats/consumables_form.html:16
+msgid ""
+"Les taux déjà saisis ne sont jamais écrasés. Passez une ligne en « Mesuré » "
+"pour retirer son badge."
+msgstr ""
+"Rates already entered are never overwritten. Set a row to “Measured” to "
+"remove its badge."
+
+#: templates/formats/consumables_form.html:24
+#, python-format
+msgid "Erreur du modèle (%%)"
+msgstr "Model error (%%)"
+
+#: templates/formats/consumables_form.html:30
+msgid "Ajouter une ligne"
+msgstr "Add a row"
+
+#: templates/formats/format_detail.html:10
+#: templates/formats/format_detail.html:41
+msgid "Consommables"
+msgstr "Consumables"
+
+#: templates/formats/format_detail.html:13
+msgid "Valeurs imprimées"
+msgstr "Printed values"
+
+#: templates/formats/format_detail.html:14
+msgid "Lancer l'étalonnage"
+msgstr "Run the calibration"
+
+#: templates/formats/format_detail.html:15
+msgid "Confirmer le rendement"
+msgstr "Confirm the yield"
+
+#: templates/formats/format_detail.html:16
+msgid "Valider le format"
+msgstr "Release the format"
+
+#: templates/formats/format_detail.html:19
+msgid "Nouvelle version"
+msgstr "New version"
+
+#: templates/formats/format_detail.html:31
+msgid "Hauteur"
+msgstr "Height"
+
+#: templates/formats/format_detail.html:34
+msgid "Recouvrement de soudure w"
+msgstr "Weld overlap w"
+
+#: templates/formats/format_detail.html:35
+msgid "Pont s"
+msgstr "Bridge s"
+
+#: templates/formats/format_detail.html:46
+msgid "Rendement de la feuille"
+msgstr "Sheet yield"
+
+#: templates/formats/format_detail.html:49
+#: templates/formats/format_form.html:28
+msgid "flans par feuille (géométrique)"
+msgstr "blanks per sheet (geometric)"
+
+#: templates/formats/format_detail.html:50
+msgid "flans par feuille (étalonné)"
+msgstr "blanks per sheet (calibrated)"
+
+#: templates/formats/format_detail.html:51
+#: templates/formats/format_form.html:27
+msgid "flan (mm)"
+msgstr "blank (mm)"
+
+#: templates/formats/format_detail.html:52
+#: templates/formats/format_form.html:30
+msgid "recouvrement max. (mm)"
+msgstr "max. overlap (mm)"
+
+#: templates/formats/format_detail.html:54
+#, python-format
+msgid ": %(n_geo)s flans tiennent géométriquement contre %(n_cal)s étalonnés."
+msgstr ": %(n_geo)s blanks fit geometrically against %(n_cal)s calibrated."
+
+#: templates/formats/format_detail.html:55
+#, python-format
+msgid ": le rendement étalonné est impossible (géométrique %(n_geo)s)."
+msgstr ": the calibrated yield is impossible (geometric %(n_geo)s)."
+
+#: templates/formats/format_detail.html:57
+msgid "Répartition de la surface de la feuille"
+msgstr "Sheet area breakdown"
+
+#: templates/formats/format_detail.html:63
+#, python-format
+msgid "Net %(net)s"
+msgstr "Net %(net)s"
+
+#: templates/formats/format_detail.html:64
+#, python-format
+msgid "Recouvrement %(seam)s"
+msgstr "Overlap %(seam)s"
+
+#: templates/formats/format_detail.html:65
+#, python-format
+msgid "Rognure %(trim)s"
+msgstr "Trim %(trim)s"
+
+#: templates/formats/format_detail.html:71
+msgid "Gamme de fabrication"
+msgstr "Manufacturing routing"
+
+#: templates/formats/format_detail.html:80
+msgid "L'ordre des sept phases est fixe."
+msgstr "The order of the seven phases is fixed."
+
+#: templates/formats/format_detail.html:81
+msgid "Gamme non définie"
+msgstr "Routing not defined"
+
+#: templates/formats/format_detail.html:81
+msgid "Elle est créée avec le format."
+msgstr "It is created with the format."
+
+#: templates/formats/format_detail.html:85
+msgid "Consommables par boîte"
+msgstr "Consumables per can"
+
+#: templates/formats/format_detail.html:95
+msgid "Aucun consommable"
+msgstr "No consumable"
+
+#: templates/formats/format_detail.html:95
+msgid "Saisissez les taux par boîte ou proposez des taux estimés."
+msgstr "Enter the rates per can or propose estimated rates."
+
+#: templates/formats/format_detail.html:99
+msgid "Confirmations fournisseur"
+msgstr "Supplier confirmations"
+
+#: templates/formats/format_detail.html:103
+msgid "Confirmation"
+msgstr "Confirmation"
+
+#: templates/formats/format_detail.html:105
+msgid ""
+"Aucune confirmation : les avertissements de limite machine restent affichés "
+"au calcul."
+msgstr ""
+"No confirmation: machine limit warnings stay displayed at calculation."
+
+#: templates/formats/format_detail.html:113
+msgid "Quantité de référence :"
+msgstr "Reference quantity:"
+
+#: templates/formats/format_detail.html:113
+msgid "· exécuté le"
+msgstr "· run on"
+
+#: templates/formats/format_detail.html:120
+msgid "Aucune valeur imprimée enregistrée."
+msgstr "No printed value recorded."
+
+#: templates/formats/format_detail.html:122
+msgid "Rendement géométrique confirmé"
+msgstr "Geometric yield confirmed"
+
+#: templates/formats/format_detail.html:128
+msgid "Historique des versions"
+msgstr "Version history"
+
+#: templates/formats/format_detail.html:131
+msgid "(affichée)"
+msgstr "(shown)"
+
+#: templates/formats/format_form.html:4 templates/formats/format_list.html:6
+msgid "Nouveau format"
+msgstr "New format"
+
+#: templates/formats/format_form.html:5
+msgid ""
+"Brouillon modifiable. Le calcul de droite se met à jour à chaque saisie ; "
+"rien n'est enregistré avant « Enregistrer »."
+msgstr ""
+"Editable draft. The calculation on the right updates with every input; "
+"nothing is saved until “Save”."
+
+#: templates/formats/format_form.html:13
+msgid "Enregistrer le brouillon"
+msgstr "Save the draft"
+
+#: templates/formats/format_form.html:20
+#: templates/planning/order_detail.html:76
+msgid "Aperçu de l'imbrication"
+msgstr "Nesting preview"
+
+#: templates/formats/format_form.html:21
+msgid ""
+"Choisissez une feuille et saisissez le diamètre et la hauteur pour calculer "
+"le flan et le rendement géométrique."
+msgstr ""
+"Choose a sheet and enter the diameter and height to calculate the blank and "
+"the geometric yield."
+
+#: templates/formats/format_form.html:26
+msgid "épaisseur (mm)"
+msgstr "thickness (mm)"
+
+#: templates/formats/format_form.html:29
+msgid "colonnes × rangées"
+msgstr "columns × rows"
+
+#: templates/formats/format_list.html:4 templates/partials/sidebar.html:18
+msgid "Formats de boîte"
+msgstr "Can formats"
+
+#: templates/formats/format_list.html:5
+msgid ""
+"Identité technique de chaque boîte. Un format validé est figé : toute "
+"modification crée une nouvelle version."
+msgstr ""
+"Technical identity of each can. A released format is frozen: any change "
+"creates a new version."
+
+#: templates/formats/format_list.html:17
+msgid "Flans / feuille"
+msgstr "Blanks / sheet"
+
+#: templates/formats/format_list.html:18
+#: templates/planning/order_detail.html:43
+msgid "Version"
+msgstr "Version"
+
+#: templates/formats/format_list.html:31 templates/planning/order_list.html:31
+msgid "Ouvrir"
+msgstr "Open"
+
+#: templates/formats/format_list.html:36
+msgid "Aucun format"
+msgstr "No format"
+
+#: templates/formats/format_list.html:36
+msgid "Créez un format pour pouvoir lancer des ordres de fabrication."
+msgstr "Create a format to be able to launch production orders."
+
+#: templates/formats/routing_form.html:4
+msgid "Gamme —"
+msgstr "Routing —"
+
+#: templates/formats/routing_form.html:5
+msgid ""
+"Sept phases dans un ordre fixe. Pour chaque phase se choisissent la machine "
+"et son profil de cadence par défaut ; l'ordre d'un lot peut en choisir un "
+"autre."
+msgstr ""
+"Seven phases in a fixed order. For each phase, choose the machine and its "
+"default rate profile; a batch order can choose another."
+
+#: templates/formats/routing_form.html:13
+msgid "Profil de cadence par défaut"
+msgstr "Default rate profile"
+
+#: templates/formats/routing_form.html:24
+msgid "Cadences"
+msgstr "Rates"
+
+#: templates/formats/routing_form.html:25
+msgid ""
+"La phase 1 (Hengli) est sautée par un ordre en fardeaux. Les phases 2 et 3 "
+"partagent la MetalStar 4. La découpe des flans (SGS.120) prend ses coups par"
+" minute des colonnes de flans de la feuille, sauf profil à nombre de coups "
+"fixe."
+msgstr ""
+"Phase 1 (Hengli) is skipped by a bundle order. Phases 2 and 3 share the "
+"MetalStar 4. Blank cutting (SGS.120) takes its strokes per minute from the "
+"sheet's blank columns, except for a fixed-stroke profile."
+
+#: templates/formats/yield_form.html:3
+msgid "Confirmer le rendement géométrique —"
+msgstr "Confirm the geometric yield —"
+
+#: templates/formats/yield_form.html:4
+msgid ""
+"Confirmation écrite du Méthodes, alternative à un étalonnage réussi pour "
+"valider le format."
+msgstr ""
+"Written confirmation from Methods, an alternative to a passed calibration to"
+" release the format."
+
+#: templates/formats/yield_form.html:6
+msgid "Confirmer"
+msgstr "Confirm"
+
+#: templates/partials/messages.html:8
+msgid "Fermer"
+msgstr "Close"
+
+#: templates/partials/pagination.html:3
+msgid "Pagination"
+msgstr "Pagination"
+
+#: templates/partials/pagination.html:4
+#, python-format
+msgid "%(start_index)s–%(end_index)s sur %(count)s"
+msgstr "%(start_index)s–%(end_index)s of %(count)s"
+
+#: templates/partials/pagination.html:5
+msgid "Page précédente"
+msgstr "Previous page"
+
+#: templates/partials/pagination.html:10
+msgid "Page suivante"
+msgstr "Next page"
+
+#: templates/partials/sidebar.html:2
+msgid "Navigation principale"
+msgstr "Main navigation"
+
+#: templates/partials/sidebar.html:8 templates/partials/topbar.html:4
+msgid "Fermer le menu"
+msgstr "Close the menu"
+
+#: templates/partials/sidebar.html:10
+msgid "Pilotage"
+msgstr "Management"
+
+#: templates/partials/sidebar.html:12 templates/planning/order_list.html:4
+msgid "Ordres de fabrication"
+msgstr "Production orders"
+
+#: templates/partials/sidebar.html:14 templates/planning/approval_list.html:4
+msgid "Approbations"
+msgstr "Approvals"
+
+#: templates/partials/sidebar.html:17
+msgid "Référentiels"
+msgstr "Reference data"
+
+#: templates/partials/sidebar.html:23 templates/planning/printspec_list.html:4
+msgid "Spécifications d'impression"
+msgstr "Print specifications"
+
+#: templates/partials/sidebar.html:27
+msgid "Analyse"
+msgstr "Analysis"
+
+#: templates/partials/sidebar.html:29
+#: templates/planning/reports/_report.html:8
+msgid "Rapports"
+msgstr "Reports"
+
+#: templates/partials/sidebar.html:31
+msgid "Coûts"
+msgstr "Costs"
+
+#: templates/partials/sidebar.html:35
+msgid "Administration"
+msgstr "Administration"
+
+#: templates/partials/topbar.html:4 templates/partials/topbar.html:5
+msgid "Ouvrir le menu"
+msgstr "Open the menu"
+
+#: templates/partials/topbar.html:10
+msgid "Langue"
+msgstr "Language"
+
+#: templates/partials/topbar.html:22
+msgid "Se déconnecter"
+msgstr "Sign out"
+
+#: templates/planning/approval_form.html:4
+msgid "Approbation de"
+msgstr "Approval of"
+
+#: templates/planning/approval_form.html:6
+msgid "Voir l'ordre"
+msgstr "View the order"
+
+#: templates/planning/approval_form.html:16
+msgid ""
+"Facultatif. Il est conservé avec la décision, qui n'est plus modifiable "
+"ensuite."
+msgstr ""
+"Optional. It is kept with the decision, which can no longer be changed "
+"afterwards."
+
+#: templates/planning/approval_form.html:18
+msgid "renvoie l'ordre à l'état Brouillon pour correction."
+msgstr "sends the order back to Draft for correction."
+
+#: templates/planning/approval_form.html:18
+msgid "laisse le planificateur émettre l'ordre."
+msgstr "lets the planner issue the order."
+
+#: templates/planning/approval_form.html:22
+msgid "Retour"
+msgstr "Back"
+
+#: templates/planning/approval_form.html:28
+msgid "Chiffres de l'ordre"
+msgstr "Order figures"
+
+#: templates/planning/approval_form.html:30
+msgid "rebut acier estimé"
+msgstr "estimated steel scrap"
+
+#: templates/planning/approval_form.html:31
+#| msgid "Feuille"
+msgid "seuil"
+msgstr "threshold"
+
+#: templates/planning/approval_form.html:32
+msgid "tolérance"
+msgstr "tolerance"
+
+#: templates/planning/approval_form.html:37
+msgid "Acier brut"
+msgstr "Gross steel"
+
+#: templates/planning/approval_form.html:39
+#: templates/planning/approval_list.html:17
+msgid "Demandeur"
+msgstr "Requested by"
+
+#: templates/planning/approval_form.html:40
+#: templates/planning/approval_list.html:17
+#: templates/planning/approval_list.html:26
+#: templates/planning/order_list.html:19
+msgid "Rebut acier"
+msgstr "Steel scrap"
+
+#: templates/planning/approval_list.html:5
+msgid "Ordres en attente de la décision de la direction."
+msgstr "Orders waiting for the management decision."
+
+#: templates/planning/approval_list.html:9
+#, python-format
+msgid "ordre%(rows)s à décider"
+msgstr "order%(rows)s to decide"
+
+#: templates/planning/approval_list.html:11
+msgid "Seuil d'approbation"
+msgstr "Approval threshold"
+
+#: templates/planning/approval_list.html:12
+msgid "non défini : aucune approbation requise"
+msgstr "not defined: no approval required"
+
+#: templates/planning/approval_list.html:12
+msgid "Modifier dans les paramètres"
+msgstr "Edit in the settings"
+
+#: templates/planning/approval_list.html:12
+msgid "tolérance ou rebut acier au-dessus"
+msgstr "tolerance or steel scrap above"
+
+#: templates/planning/approval_list.html:28
+msgid "Examiner"
+msgstr "Review"
+
+#: templates/planning/approval_list.html:32
+msgid "Aucune approbation en attente"
+msgstr "No pending approval"
+
+#: templates/planning/approval_list.html:32
+msgid ""
+"Les ordres dont la tolérance ou le rebut dépasse le seuil apparaissent ici."
+msgstr "Orders whose tolerance or scrap exceeds the threshold appear here."
+
+#: templates/planning/order_cancel.html:9
+msgid "Ordre émis."
+msgstr "Order issued."
+
+#: templates/planning/order_cancel.html:9
+msgid ""
+"Son annulation exige un motif. Les entrées, la nomenclature et les versions "
+"de taux figées sont conservées ; l'annulation est inscrite au journal "
+"d'audit."
+msgstr ""
+"Cancelling it requires a reason. The inputs, the BOM and the frozen rate "
+"versions are kept; the cancellation is recorded in the audit log."
+
+#: templates/planning/order_cancel.html:11
+msgid "L'ordre n'est pas encore émis : le motif est facultatif."
+msgstr "The order is not issued yet: the reason is optional."
+
+#: templates/planning/order_cancel.html:20
+#: templates/planning/order_detail.html:240
+msgid "Annuler l'ordre"
+msgstr "Cancel the order"
+
+#: templates/planning/order_cancel.html:21
+#: templates/planning/order_close.html:26
+#: templates/planning/order_print.html:49
+msgid "Retour à l'ordre"
+msgstr "Back to the order"
+
+#: templates/planning/order_close.html:4
+#: templates/planning/order_detail.html:241
+msgid "Clôturer"
+msgstr "Close"
+
+#: templates/planning/order_close.html:5
+msgid ""
+"Saisissez la consommation réelle ; elle est comparée à la nomenclature "
+"émise."
+msgstr "Enter the actual consumption; it is compared with the issued BOM."
+
+#: templates/planning/order_close.html:11
+#: templates/planning/order_detail.html:214
+msgid "Prévu"
+msgstr "Planned"
+
+#: templates/planning/order_close.html:11
+#: templates/planning/order_detail.html:214
+msgid "Réel"
+msgstr "Actual"
+
+#: templates/planning/order_close.html:15
+msgid "— en feuilles"
+msgstr "— in sheets"
+
+#: templates/planning/order_close.html:23
+msgid ""
+"Les lignes laissées vides ne sont pas comparées. Les lignes d'information "
+"(acier détaillé, heures machine) ne sont pas saisies."
+msgstr ""
+"Rows left blank are not compared. Information rows (detailed steel, machine "
+"hours) are not entered."
+
+#: templates/planning/order_close.html:23
+msgid ""
+"Pour l'acier, saisissez la masse en feuilles, la masse de bobine consommée, "
+"ou les deux."
+msgstr ""
+"For steel, enter the mass in sheets, the mass of coil consumed, or both."
+
+#: templates/planning/order_close.html:23
+msgid "La clôture est définitive."
+msgstr "Closing is final."
+
+#: templates/planning/order_close.html:25
+msgid "Clôturer l'ordre"
+msgstr "Close the order"
+
+#: templates/planning/order_detail.html:6
+#: templates/planning/order_detail.html:153
+#: templates/planning/order_form.html:26
+msgid "Achat"
+msgstr "Purchase"
+
+#: templates/planning/order_detail.html:7
+#, python-format
+msgid "Figé le %(issued_at)s"
+msgstr "Frozen on %(issued_at)s"
+
+#: templates/planning/order_detail.html:11
+#: templates/planning/order_detail.html:70
+msgid "Calculer"
+msgstr "Calculate"
+
+#: templates/planning/order_detail.html:17
+msgid "Ordre annulé"
+msgstr "Order cancelled"
+
+#: templates/planning/order_detail.html:20
+msgid "Paramètres de l'ordre"
+msgstr "Order parameters"
+
+#: templates/planning/order_detail.html:26
+msgid "Tolérance de rebut"
+msgstr "Scrap tolerance"
+
+#: templates/planning/order_detail.html:32
+msgid "Fardeaux (découpe de bobine sautée)"
+msgstr "Bundles (coil cutting skipped)"
+
+#: templates/planning/order_detail.html:33
+msgid "Marge / rebut de bobine"
+msgstr "Margin / coil scrap"
+
+#: templates/planning/order_detail.html:34
+msgid "Fond / couvercle"
+msgstr "End / lid"
+
+#: templates/planning/order_detail.html:36
+msgid "Créé"
+msgstr "Created"
+
+#: templates/planning/order_detail.html:41
+#, python-format
+msgid "Versions de taux (%(rate_versions)s)"
+msgstr "Rate versions (%(rate_versions)s)"
+
+#: templates/planning/order_detail.html:43
+msgid "Depuis le"
+msgstr "Since"
+
+#: templates/planning/order_detail.html:46
+msgid "Figées à l'émission."
+msgstr "Frozen at issue."
+
+#: templates/planning/order_detail.html:46
+msgid "Mises à jour à chaque calcul ; figées à l'émission."
+msgstr "Updated at each calculation; frozen at issue."
+
+#: templates/planning/order_detail.html:52
+msgid "Approbation"
+msgstr "Approval"
+
+#: templates/planning/order_detail.html:55
+msgid "demandée par"
+msgstr "requested by"
+
+#: templates/planning/order_detail.html:69
+msgid "Aucun calcul pour l'instant"
+msgstr "No calculation yet"
+
+#: templates/planning/order_detail.html:69
+msgid ""
+"Lancez le calcul pour obtenir l'imbrication, le contrôle de ligne et la "
+"nomenclature (Mise au Mille)."
+msgstr ""
+"Run the calculation to get the nesting, the line check and the BOM (Mise au "
+"Mille)."
+
+#: templates/planning/order_detail.html:71
+msgid "Aucun calcul enregistré"
+msgstr "No calculation recorded"
+
+#: templates/planning/order_detail.html:71
+msgid "Cet ordre n'a pas de nomenclature."
+msgstr "This order has no BOM."
+
+#: templates/planning/order_detail.html:78
+msgid "Pièce affichée"
+msgstr "Piece shown"
+
+#: templates/planning/order_detail.html:83
+msgid "Exporter en SVG"
+msgstr "Export as SVG"
+
+#: templates/planning/order_detail.html:84
+msgid "Exporter en PNG"
+msgstr "Export as PNG"
+
+#: templates/planning/order_detail.html:87
+msgid "Chargement du dessin…"
+msgstr "Loading the drawing…"
+
+#: templates/planning/order_detail.html:89
+msgid ""
+"Dessin de la feuille : molette pour zoomer, glisser pour déplacer, double-"
+"clic pour réinitialiser"
+msgstr ""
+"Sheet drawing: scroll wheel to zoom, drag to pan, double-click to reset"
+
+#: templates/planning/order_detail.html:92
+msgid "matière nette"
+msgstr "net material"
+
+#: templates/planning/order_detail.html:93
+#| msgid "Recouvrement"
+msgid "recouvrement"
+msgstr "overlap"
+
+#: templates/planning/order_detail.html:94
+#| msgid "Squelette"
+msgid "squelette"
+msgstr "skeleton"
+
+#: templates/planning/order_detail.html:95
+msgid "rognure / chute"
+msgstr "trim / offcut"
+
+#: templates/planning/order_detail.html:96
+msgid "chute par feuille (kg)"
+msgstr "offcut per sheet (kg)"
+
+#: templates/planning/order_detail.html:97
+msgid "Montrer le rendement géométrique"
+msgstr "Show the geometric yield"
+
+#: templates/planning/order_detail.html:100
+msgid "Légende du dessin"
+msgstr "Drawing legend"
+
+#: templates/planning/order_detail.html:112
+msgid "Sautée : approvisionnement en fardeaux"
+msgstr "Skipped: bundle supply"
+
+#: templates/planning/order_detail.html:113
+msgid "(avertissement)"
+msgstr "(warning)"
+
+#: templates/planning/order_detail.html:119
+msgid "Confirmé"
+msgstr "Confirmed"
+
+#: templates/planning/order_detail.html:124
+msgid "Toutes les limites sont respectées."
+msgstr "All limits are respected."
+
+#: templates/planning/order_detail.html:126
+msgid "Heures machine à vitesse maximale"
+msgstr "Machine hours at maximum speed"
+
+#: templates/planning/order_detail.html:130
+msgid "Détail des limites"
+msgstr "Limit detail"
+
+#: templates/planning/order_detail.html:132
+#: templates/planning/reports/line-check.html:13
+msgid "Contrôle"
+msgstr "Check"
+
+#: templates/planning/order_detail.html:132
+msgid "Minimum"
+msgstr "Minimum"
+
+#: templates/planning/order_detail.html:132
+msgid "Maximum"
+msgstr "Maximum"
+
+#: templates/planning/order_detail.html:140
+msgid "limite la ligne"
+msgstr "limits the line"
+
+#: templates/planning/order_detail.html:140
+#, python-format
+msgid "%% de la vitesse de la presse"
+msgstr "%% of the press speed"
+
+#: templates/planning/order_detail.html:143
+msgid "Enregistrer une confirmation fournisseur"
+msgstr "Record a supplier confirmation"
+
+#: templates/planning/order_detail.html:144
+msgid "Recalculez ensuite l'ordre pour la prendre en compte."
+msgstr "Then recalculate the order to take it into account."
+
+#: templates/planning/order_detail.html:146
+msgid "Aucune machine configurée : aucun contrôle de limite n'a été exécuté."
+msgstr "No machine configured: no limit check was run."
+
+#: templates/planning/order_detail.html:150
+msgid "Nomenclature (Mise au Mille)"
+msgstr "BOM (Mise au Mille)"
+
+#: templates/planning/order_detail.html:152
+msgid "Prix masqués"
+msgstr "Prices hidden"
+
+#: templates/planning/order_detail.html:153
+msgid "Mode"
+msgstr "Mode"
+
+#: templates/planning/order_detail.html:157
+msgid "Répartition de l'acier par pièce"
+msgstr "Steel breakdown per piece"
+
+#: templates/planning/order_detail.html:158
+msgid "Répartition de la surface de feuille"
+msgstr "Sheet area breakdown"
+
+#: templates/planning/order_detail.html:173
+msgid "Théorique minimum"
+msgstr "Theoretical minimum"
+
+#: templates/planning/order_detail.html:173
+msgid "Perte géométrique / process"
+msgstr "Geometric / process loss"
+
+#: templates/planning/order_detail.html:173
+msgid "Total à acheter"
+msgstr "Total to purchase"
+
+#: templates/planning/order_detail.html:174
+#: templates/planning/order_print.html:65
+msgid "Montant"
+msgstr "Amount"
+
+#: templates/planning/order_detail.html:180
+msgid "Afficher le détail de l'acier"
+msgstr "Show steel detail"
+
+#: templates/planning/order_detail.html:184
+msgid "Quantité différente selon le mode d'arrondi"
+msgstr "Quantity differs depending on the rounding mode"
+
+#: templates/planning/order_detail.html:196
+#: templates/planning/order_print.html:88
+msgid "Coût total"
+msgstr "Total cost"
+
+#: templates/planning/order_detail.html:196
+#: templates/planning/order_print.html:89
+msgid "Pour 1 000 boîtes"
+msgstr "Per 1,000 cans"
+
+#: templates/planning/order_detail.html:203
+#, python-format
+msgid "Théorique %(theoretical_qty)s + perte %(loss_qty)s →"
+msgstr "Theoretical %(theoretical_qty)s + loss %(loss_qty)s →"
+
+#: templates/planning/order_detail.html:205
+msgid "Version de taux #"
+msgstr "Rate version #"
+
+#: templates/planning/order_detail.html:205
+msgid "· depuis le"
+msgstr "· since"
+
+#: templates/planning/order_detail.html:212
+msgid "Consommation réelle et prévue"
+msgstr "Actual and planned consumption"
+
+#: templates/planning/order_detail.html:214
+#, python-format
+msgid "Écart %%"
+msgstr "Variance %%"
+
+#: templates/planning/order_detail.html:224
+msgid "Actions de l'ordre"
+msgstr "Order actions"
+
+#: templates/planning/order_detail.html:227
+msgid "coût total"
+msgstr "total cost"
+
+#: templates/planning/order_detail.html:228
+msgid "pour 1 000 boîtes"
+msgstr "per 1,000 cans"
+
+#: templates/planning/order_detail.html:230
+#: templates/planning/order_form.html:78
+msgid "acier brut (kg)"
+msgstr "gross steel (kg)"
+
+#: templates/planning/order_detail.html:231
+#: templates/planning/order_form.html:79
+msgid "rebut acier"
+msgstr "steel scrap"
+
+#: templates/planning/order_detail.html:233
+msgid "Aucun résultat : lancez le calcul."
+msgstr "No result: run the calculation."
+
+#: templates/planning/order_detail.html:236
+msgid "Export CSV"
+msgstr "Export CSV"
+
+#: templates/planning/order_detail.html:237
+#: templates/planning/order_print.html:50
+msgid "Imprimer"
+msgstr "Print"
+
+#: templates/planning/order_detail.html:238
+#: templates/planning/order_print.html:48
+msgid "Version achats"
+msgstr "Purchasing version"
+
+#: templates/planning/order_form.html:4
+msgid "Nouvel ordre de fabrication"
+msgstr "New production order"
+
+#: templates/planning/order_form.html:5
+msgid ""
+"Le calcul de droite est un aperçu : rien n'est enregistré avant « "
+"Enregistrer ». Le calcul officiel se lance depuis l'ordre."
+msgstr ""
+"The calculation on the right is a preview: nothing is saved before “Save”. "
+"The official calculation is run from the order."
+
+#: templates/planning/order_form.html:26
+#| msgid "Achat (arrondi supérieur)"
+msgid "Achat : toujours arrondi à l'unité supérieure"
+msgstr "Purchase: always rounded up to the next unit"
+
+#: templates/planning/order_form.html:26
+#| msgid "Étalonnage (arrondi au plus proche)"
+msgid "Étalonnage : arrondi au plus proche (demi vers le haut)"
+msgstr "Calibration: rounded to the nearest (half rounds up)"
+
+#: templates/planning/order_form.html:32
+msgid "Approvisionnement et origine des fonds"
+msgstr "Supply and origin of the ends"
+
+#: templates/planning/order_form.html:57
+msgid "Profils de cadence (facultatif)"
+msgstr "Rate profiles (optional)"
+
+#: templates/planning/order_form.html:59
+msgid "Sans choix, le profil par défaut de la gamme est utilisé."
+msgstr "If nothing is chosen, the routing's default profile is used."
+
+#: templates/planning/order_form.html:61
+#: templates/planning/printspec_form.html:3
+msgid "Nouvelle spécification d'impression"
+msgstr "New print specification"
+
+#: templates/planning/order_form.html:61
+msgid "(quitte cette page sans enregistrer)"
+msgstr "(leaves this page without saving)"
+
+#: templates/planning/order_form.html:71
+msgid "Aperçu du calcul"
+msgstr "Calculation preview"
+
+#: templates/planning/order_form.html:72
+msgid ""
+"Choisissez un format validé et saisissez la quantité pour voir les feuilles,"
+" l'acier et le rebut."
+msgstr ""
+"Choose a released format and enter the quantity to see the sheets, steel and"
+" scrap."
+
+#: templates/planning/order_form.html:77
+msgid "flans par feuille"
+msgstr "blanks per sheet"
+
+#: templates/planning/order_form.html:80
+msgid "heures Hengli / MetalStar 4 / SGS.120"
+msgstr "Hengli / MetalStar 4 / SGS.120 hours"
+
+#: templates/planning/order_form.html:82
+msgid "Pièce dessinée"
+msgstr "Piece drawn"
+
+#: templates/planning/order_form.html:83
+msgid "Corps (flans)"
+msgstr "Body (blanks)"
+
+#: templates/planning/order_list.html:5
+msgid ""
+"Chaque ordre fige ses entrées, ses résultats et les versions de taux à "
+"l'émission."
+msgstr "Each order freezes its inputs, results and rate versions at issue."
+
+#: templates/planning/order_list.html:11
+#: templates/planning/reports/_format_filter.html:1
+msgid "Code du format"
+msgstr "Format code"
+
+#: templates/planning/order_list.html:19
+msgid "Créé le"
+msgstr "Created on"
+
+#: templates/planning/order_list.html:37
+msgid ""
+"Créez un ordre à partir d'un format validé pour calculer la nomenclature."
+msgstr "Create an order from a released format to calculate the BOM."
+
+#: templates/planning/order_list.html:38
+msgid "Aucun ordre ne correspond."
+msgstr "No order matches."
+
+#: templates/planning/order_print.html:7
+msgid "Nomenclature achats"
+msgstr "Purchasing BOM"
+
+#: templates/planning/order_print.html:7
+#: templates/planning/order_print.html:48
+msgid "Mise au Mille"
+msgstr "Per-1,000 BOM"
+
+#: templates/planning/order_print.html:57
+msgid "Nomenclature de consommation — achats"
+msgstr "Consumption BOM — purchasing"
+
+#: templates/planning/order_print.html:57
+msgid "Mise au Mille de consommation de matières premières"
+msgstr "Raw-material consumption sheet (Mise au Mille)"
+
+#: templates/planning/order_print.html:58
+#, python-format
+msgid "Version : %(reference)s · format %(code)s v%(format_version)s"
+msgstr "Version: %(reference)s · format %(code)s v%(format_version)s"
+
+#: templates/planning/order_print.html:58
+#, python-format
+msgid "Pour %(quantity)s boîtes"
+msgstr "For %(quantity)s cans"
+
+#: templates/planning/order_print.html:61
+#, python-format
+msgid ""
+"Pour produire %(quantity)s boîtes %(code)s dia %(diameter_mm)s x "
+"%(height_mm)s"
+msgstr ""
+"To produce %(quantity)s cans %(code)s dia %(diameter_mm)s x %(height_mm)s"
+
+#: templates/planning/order_print.html:64
+msgid "Théorique"
+msgstr "Theoretical"
+
+#: templates/planning/order_print.html:64
+msgid "Perte"
+msgstr "Loss"
+
+#: templates/planning/order_print.html:64
+#: templates/planning/reports/cost-summary.html:14
+msgid "Total"
+msgstr "Total"
+
+#: templates/planning/order_print.html:76
+#: templates/planning/order_print.html:82
+#, python-format
+msgid "(est. ± 10 %%)"
+msgstr "(est. ± 10 %%)"
+
+#: templates/planning/order_print.html:96
+msgid "Taux de revêtement :"
+msgstr "Coating rate:"
+
+#: templates/planning/order_print.html:97
+#, python-format
+msgid "Compound de joint par pièce : fond %(bottom)s g · couvercle %(top)s g."
+msgstr "Gasket compound per piece: end %(bottom)s g · lid %(top)s g."
+
+#: templates/planning/order_print.html:103
+msgid "Perte d'acier par pièce"
+msgstr "Steel loss per piece"
+
+#: templates/planning/order_print.html:104
+#: templates/planning/reports/layout-comparison.html:17
+#: templates/planning/reports/scrap-breakdown.html:17
+msgid "Pièce"
+msgstr "Piece"
+
+#: templates/planning/order_print.html:104
+#: templates/planning/reports/scrap-breakdown.html:17
+msgid "Net (kg)"
+msgstr "Net (kg)"
+
+#: templates/planning/order_print.html:104
+#: templates/planning/reports/scrap-breakdown.html:17
+msgid "Recouvrement (kg)"
+msgstr "Overlap (kg)"
+
+#: templates/planning/order_print.html:104
+#: templates/planning/reports/scrap-breakdown.html:17
+msgid "Squelette (kg)"
+msgstr "Skeleton (kg)"
+
+#: templates/planning/order_print.html:104
+msgid "Chute / rognure (kg)"
+msgstr "Offcut / trim (kg)"
+
+#: templates/planning/order_print.html:111
+msgid "Mode :"
+msgstr "Mode:"
+
+#: templates/planning/order_print.html:111
+msgid "· Tolérance :"
+msgstr "· Tolerance:"
+
+#: templates/planning/order_print.html:111
+#, python-format
+msgid "%% · Disposition :"
+msgstr "%% · Layout:"
+
+#: templates/planning/order_print.html:111
+msgid "· Impression :"
+msgstr "· Printing:"
+
+#: templates/planning/order_print.html:112
+msgid "en vigueur du"
+msgstr "in force from"
+
+#: templates/planning/order_print.html:112
+msgid ": non enregistrés"
+msgstr ": not saved"
+
+#: templates/planning/order_print.html:113
+#, python-format
+msgid "(est. ± 10 %%) : valeur estimée, non mesurée sur la ligne."
+msgstr "(est. ± 10 %%): estimated value, not measured on the line."
+
+#: templates/planning/order_print.html:114
+#, python-format
+msgid ""
+"Feuilles : %(sheets)s · pièces par feuille : %(pieces_per_sheet)s · chute "
+"d'acier : %(scrap_pct)s."
+msgstr ""
+"Sheets: %(sheets)s · pieces per sheet: %(pieces_per_sheet)s · steel offcut: "
+"%(scrap_pct)s."
+
+#: templates/planning/order_print.html:119
+#, python-format
+msgid "Plans de découpe — %(reference)s"
+msgstr "Cutting plans — %(reference)s"
+
+#: templates/planning/order_print.html:121
+#, python-format
+msgid "Feuille %(caption)s · %(pieces)s pièce%(pieces2)s par feuille"
+msgstr "Sheet %(caption)s · %(pieces)s piece%(pieces2)s per sheet"
+
+#: templates/planning/printspec_form.html:4
+msgid ""
+"Attachée à un ordre au moment de sa saisie ; l'ordre émis en garde une copie"
+" figée."
+msgstr ""
+"Attached to an order when it is entered; the issued order keeps a frozen "
+"copy."
+
+#: templates/planning/printspec_form.html:8
+msgid ""
+"La zone non imprimée (mm) ne s'applique qu'aux cases cochées « zone non "
+"imprimée ». Laissez le taux d'encre vide tant qu'il n'est pas connu : "
+"l'encre n'apparaît alors pas dans la nomenclature."
+msgstr ""
+"The unprinted area (mm) only applies to boxes ticked “unprinted area”. Leave"
+" the ink rate blank until it is known: the ink then does not appear in the "
+"BOM."
+
+#: templates/planning/printspec_list.html:5
+msgid ""
+"Encres, vernis sur impression, zone non imprimée et pertes. Aucune valeur "
+"n'est préinstallée : un champ vide reste vide."
+msgstr ""
+"Inks, varnish over print, unprinted area and losses. No value is "
+"preinstalled: an empty field stays empty."
+
+#: templates/planning/printspec_list.html:6
+#: templates/planning/printspec_list.html:21
+msgid "Nouvelle spécification"
+msgstr "New specification"
+
+#: templates/planning/printspec_list.html:11
+msgid "Visuel"
+msgstr "Artwork"
+
+#: templates/planning/printspec_list.html:11
+msgid "Encres"
+msgstr "Inks"
+
+#: templates/planning/printspec_list.html:12
+#, python-format
+msgid "Pertes int. / ext. / encre / vernis (%%)"
+msgstr "Losses int. / ext. / ink / varnish (%%)"
+
+#: templates/planning/printspec_list.html:21
+#: templates/planning/printspec_list.html:22
+msgid "Aucune spécification d'impression"
+msgstr "No print specification"
+
+#: templates/planning/printspec_list.html:21
+#: templates/planning/printspec_list.html:22
+msgid ""
+"Sans spécification, l'ordre calcule les vernis sans encre ni zone non "
+"imprimée."
+msgstr ""
+"Without a specification, the order calculates the varnishes with no ink and "
+"no unprinted area."
+
+#: templates/planning/reports/_format_filter.html:2
+msgid "Tous les formats"
+msgstr "All formats"
+
+#: templates/planning/reports/_report.html:16
+#: templates/planning/reports/_report.html:17
+msgid "Filtres"
+msgstr "Filters"
+
+#: templates/planning/reports/_report.html:18
+msgid "Ce rapport n'a pas de filtre."
+msgstr "This report has no filter."
+
+#: templates/planning/reports/_report.html:21
+msgid "Appliquer"
+msgstr "Apply"
+
+#: templates/planning/reports/consumption.html:3
+msgid ""
+"Taux par boîte et par million de boîtes, dernière version de chaque format"
+msgstr "Rates per can and per million cans, latest version of each format"
+
+#: templates/planning/reports/consumption.html:7
+msgid "Article"
+msgstr "Item"
+
+#: templates/planning/reports/consumption.html:7
+msgid "Par boîte"
+msgstr "Per can"
+
+#: templates/planning/reports/consumption.html:7
+msgid "Par million"
+msgstr "Per million"
+
+#: templates/planning/reports/consumption.html:7
+msgid "Écart du modèle"
+msgstr "Model variance"
+
+#: templates/planning/reports/consumption.html:12
+#: templates/planning/reports/consumption.html:21
+#, python-format
+msgid "Estimé (± 10 %%)"
+msgstr "Estimated (± 10 %%)"
+
+#: templates/planning/reports/consumption.html:14
+msgid "Aucune consommation"
+msgstr "No consumption"
+
+#: templates/planning/reports/consumption.html:14
+msgid ""
+"Les consommations d'un format apparaissent après la saisie de ses taux."
+msgstr "A format's consumption appears after its rates are entered."
+
+#: templates/planning/reports/consumption.html:19
+#: templates/planning/reports/line-check.html:27
+#: templates/planning/reports/rate-history.html:22
+msgid "Toutes"
+msgstr "All"
+
+#: templates/planning/reports/cost-summary.html:4
+msgid ""
+"Coût par famille et pour 1 000 boîtes, d'après les prix saisis au moment du "
+"calcul"
+msgstr ""
+"Cost per family and per 1,000 cans, based on the prices entered at the time "
+"of calculation"
+
+#: templates/planning/reports/cost-summary.html:8
+msgid "Coût pour 1 000 boîtes, par famille"
+msgstr "Cost per 1,000 cans, by family"
+
+#: templates/planning/reports/cost-summary.html:9
+msgid "Coût pour 1 000 boîtes par famille et par ordre"
+msgstr "Cost per 1,000 cans by family and by order"
+
+#: templates/planning/reports/cost-summary.html:11
+msgid "Ordres chiffrés"
+msgstr "Costed orders"
+
+#: templates/planning/reports/cost-summary.html:14
+msgid "Fonds et compound"
+msgstr "Ends and compound"
+
+#: templates/planning/reports/cost-summary.html:14
+msgid "Pour 1 000"
+msgstr "Per 1,000"
+
+#: templates/planning/reports/cost-summary.html:24
+msgid "Aucun ordre chiffré"
+msgstr "No costed order"
+
+#: templates/planning/reports/cost-summary.html:24
+msgid ""
+"Saisissez les prix unitaires des taux, puis recalculez un ordre : le coût "
+"apparaît ici."
+msgstr ""
+"Enter the unit prices of the rates, then recalculate an order: the cost "
+"appears here."
+
+#: templates/planning/reports/layout-comparison.html:3
+msgid ""
+"Pièces par feuille et acier par 1 000 pièces, disposition droite et "
+"quinconce"
+msgstr ""
+"Pieces per sheet and steel per 1,000 pieces, straight and staggered layout"
+
+#: templates/planning/reports/layout-comparison.html:8
+msgid "Pièces par feuille"
+msgstr "Pieces per sheet"
+
+#: templates/planning/reports/layout-comparison.html:9
+msgid "Pièces par feuille, droite et quinconce"
+msgstr "Pieces per sheet, straight and staggered"
+
+#: templates/planning/reports/layout-comparison.html:11
+msgid "Acier pour 1 000 pièces"
+msgstr "Steel per 1,000 pieces"
+
+#: templates/planning/reports/layout-comparison.html:12
+msgid "Acier pour 1 000 pièces, droite et quinconce"
+msgstr "Steel per 1,000 pieces, straight and staggered"
+
+#: templates/planning/reports/layout-comparison.html:17
+msgid "Étalonné"
+msgstr "Calibrated"
+
+#: templates/planning/reports/layout-comparison.html:18
+msgid "kg / 1 000 droite"
+msgstr "kg / 1,000 straight"
+
+#: templates/planning/reports/layout-comparison.html:18
+msgid "kg / 1 000 quinconce"
+msgstr "kg / 1,000 staggered"
+
+#: templates/planning/reports/layout-comparison.html:18
+msgid "Utilisation droite"
+msgstr "Straight utilisation"
+
+#: templates/planning/reports/layout-comparison.html:18
+msgid "Utilisation quinconce"
+msgstr "Staggered utilisation"
+
+#: templates/planning/reports/layout-comparison.html:18
+msgid "Gain"
+msgstr "Gain"
+
+#: templates/planning/reports/layout-comparison.html:27
+msgid "Aucun fond ni couvercle"
+msgstr "No end or lid"
+
+#: templates/planning/reports/layout-comparison.html:27
+msgid "Les pièces du catalogue apparaissent ici avec leurs deux dispositions."
+msgstr "Catalogue pieces appear here with their two layouts."
+
+#: templates/planning/reports/line-check.html:3
+msgid ""
+"Résultats des contrôles des trois machines : Hengli HL-1200BS3, MetalStar 4 "
+"et SGS.120"
+msgstr ""
+"Check results of the three machines: Hengli HL-1200BS3, MetalStar 4 and "
+"SGS.120"
+
+#: templates/planning/reports/line-check.html:7
+#: templates/planning/reports/line-check.html:8
+msgid "Heures machine par ordre"
+msgstr "Machine hours per order"
+
+#: templates/planning/reports/line-check.html:11
+msgid "Contrôles"
+msgstr "Checks"
+
+#: templates/planning/reports/line-check.html:13
+msgid "Valeurs"
+msgstr "Values"
+
+#: templates/planning/reports/line-check.html:13
+msgid "Heures"
+msgstr "Hours"
+
+#: templates/planning/reports/line-check.html:19
+#, python-format
+msgid "Confirmation du fournisseur : %(supplier_confirmation)s"
+msgstr "Supplier confirmation: %(supplier_confirmation)s"
+
+#: templates/planning/reports/line-check.html:22
+msgid "Aucun contrôle de ligne"
+msgstr "No line check"
+
+#: templates/planning/reports/line-check.html:22
+msgid "Les contrôles sont enregistrés à chaque calcul d'ordre."
+msgstr "The checks are recorded at each order calculation."
+
+#: templates/planning/reports/rate-history.html:3
+msgid "Versions de taux et ordres émis qui les ont utilisées"
+msgstr "Rate versions and the issued orders that used them"
+
+#: templates/planning/reports/rate-history.html:9
+msgid "Ordres"
+msgstr "Orders"
+
+#: templates/planning/reports/rate-history.html:17
+msgid "Aucune version de taux"
+msgstr "No rate version"
+
+#: templates/planning/reports/rate-history.html:17
+msgid "Les taux et leurs remplacements apparaissent ici."
+msgstr "Rates and their replacements appear here."
+
+#: templates/planning/reports/scrap-breakdown.html:3
+msgid ""
+"Matière nette, recouvrement, squelette, rognure et pertes de bobine des "
+"ordres calculés, émis ou clôturés"
+msgstr ""
+"Net material, overlap, skeleton, trim and coil losses of calculated, issued "
+"or closed orders"
+
+#: templates/planning/reports/scrap-breakdown.html:8
+msgid "Acier par format"
+msgstr "Steel per format"
+
+#: templates/planning/reports/scrap-breakdown.html:9
+msgid "Acier par format, en kg"
+msgstr "Steel per format, in kg"
+
+#: templates/planning/reports/scrap-breakdown.html:11
+msgid "Taux de chute"
+msgstr "Offcut rate"
+
+#: templates/planning/reports/scrap-breakdown.html:11
+#, python-format
+msgid "Seuil %(threshold)s"
+msgstr "Threshold %(threshold)s"
+
+#: templates/planning/reports/scrap-breakdown.html:15
+msgid "Détail par pièce"
+msgstr "Detail per piece"
+
+#: templates/planning/reports/scrap-breakdown.html:18
+msgid "Marge (kg)"
+msgstr "Margin (kg)"
+
+#: templates/planning/reports/scrap-breakdown.html:18
+msgid "Rognure (kg)"
+msgstr "Trim (kg)"
+
+#: templates/planning/reports/scrap-breakdown.html:18
+msgid "Bobine (kg)"
+msgstr "Coil (kg)"
+
+#: templates/planning/reports/scrap-breakdown.html:26
+msgid "Aucune chute à analyser"
+msgstr "No offcut to analyse"
+
+#: templates/planning/reports/scrap-breakdown.html:26
+msgid "Les pertes d'acier apparaissent dès qu'un ordre est calculé."
+msgstr "Steel losses appear as soon as an order is calculated."

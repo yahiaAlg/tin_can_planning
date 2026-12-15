@@ -1,6 +1,7 @@
 """Display-only helpers of the printed pages (DS §8): rows of the Mise au Mille, footnotes, rate footer and the
 sheet drawings as black-and-white SVG. Everything is read from stored results; no quantity is recomputed except the
 per-can ratio shown in the second column (stored total ÷ order quantity, shown on the Decimal)."""
+from django.utils.translation import gettext, gettext_lazy, ngettext
 from collections import OrderedDict
 from decimal import Decimal
 
@@ -13,7 +14,7 @@ from core.templatetags.planning_filters import _fmt, _to_decimal, dn
 HIDDEN_CODES = frozenset({"HOURS_HL", "HOURS_SGS", "HOURS_MS4"})            # information lines, not material consumption
 SUB_CODES = frozenset({"STEEL_NET", "STEEL_SEAM", "STEEL_TRIM", "STEEL_COIL"})  # loss detail: purchasing variant only
 RATIO_PLACES = Decimal("0.00000001")
-PART_TITLES = {"body": "Corps", "bottom_end": "Fond", "top_lid": "Couvercle"}
+PART_TITLES = {"body": gettext_lazy("Corps"), "bottom_end": gettext_lazy("Fond"), "top_lid": gettext_lazy("Couvercle")}
 
 
 def _name(line):
@@ -54,8 +55,8 @@ def footnotes(lines):
     """Coating rates (g/m²) and joint-compound weights per piece, as under the printed page 2."""
     by = {l.code: (l.trail or {}) for l in lines}
     coats = [(label, by[code].get("rate_g_m2")) for code, label in
-             (("COAT_INT_WHITE", "vernis blanc intérieur"), ("COAT_EXT_WHITE", "couche blanc extérieur"),
-              ("COAT_OVERPRINT", "vernis sur impression"), ("INK", "encre")) if by.get(code, {}).get("rate_g_m2")]
+             (("COAT_INT_WHITE", gettext("vernis blanc intérieur")), ("COAT_EXT_WHITE", gettext("couche blanc extérieur")),
+              ("COAT_OVERPRINT", gettext("vernis sur impression")), ("INK", "encre")) if by.get(code, {}).get("rate_g_m2")]
     jc = by.get("JC", {})
     return {"coats": [{"label": l, "rate": dn(r)} for l, r in coats],
             "jc": {"bottom": dn(jc["bottom_g"]), "top": dn(jc["top_g"])} if jc.get("bottom_g") is not None else None}
@@ -120,7 +121,7 @@ def sheet_svg(geo, uid):
             uw = Decimal(str(p["unprinted"]["w"]))
             unp += _rect(x, y + h - uw, w, uw) if rot else _rect(x + w - uw, y, uw, h)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{_n(-m)} {_n(-m)} {_n(W + 2 * m)} {_n(L + 2 * m)}" '
-           f'preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plan de découpe {escape(_fmt(W, 0))} × {escape(_fmt(L, 0))} mm">',
+           f'preserveAspectRatio="xMidYMid meet" role="img" aria-label="{escape(gettext("Plan de découpe"))} {escape(_fmt(W, 0))} × {escape(_fmt(L, 0))} mm">',
            f"<defs>{_patterns(uid)}</defs>",
            f'<rect x="0" y="0" width="{_n(W)}" height="{_n(L)}" fill="#fff"/>',
            f'<rect x="0" y="0" width="{_n(W)}" height="{_n(L)}" fill="url(#{uid}-trim)"/>']
@@ -154,9 +155,9 @@ def sheet_svg(geo, uid):
 
 def legend_svg():
     """Grayscale legend: the same five categories as the screen drawing, told apart by fill and hatch."""
-    items = [("net", "Matière nette"), ("seam", "Recouvrement soudure"), ("skel", "Squelette"),
-             ("trim", "Chute / rognure"), ("unp", "Zone non imprimée")]
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 16" role="img" aria-label="Légende">',
+    items = [("net", gettext("Matière nette")), ("seam", gettext("Recouvrement soudure")), ("skel", gettext("Squelette")),
+             ("trim", gettext("Chute / rognure")), ("unp", gettext("Zone non imprimée"))]
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 16" role="img" aria-label="{escape(gettext("Légende"))}">',
              f"<defs>{_patterns('lg')}</defs>", '<g font-family="Inter, sans-serif" font-size="8">']
     x = 0
     for key, label in items:
@@ -183,8 +184,8 @@ def drawings(order):
     return out
 
 
-FAMILY_FR = {"steel": "Acier", "coatings_ink": "Revêtements et encre", "welding": "Soudage",
-             "ends_compound": "Fonds, couvercles et compound", "packaging": "Emballage"}
+FAMILY_FR = {"steel": gettext_lazy("Acier"), "coatings_ink": gettext_lazy("Revêtements et encre"), "welding": gettext_lazy("Soudage"),
+             "ends_compound": gettext_lazy("Fonds, couvercles et compound"), "packaging": gettext_lazy("Emballage")}
 
 
 def cost_rows(cost):

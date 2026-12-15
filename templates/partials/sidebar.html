@@ -1,39 +1,39 @@
-{% load static %}
-<nav class="sidebar" id="sidebar" aria-label="Navigation principale">
+{% load static i18n %}
+<nav class="sidebar" id="sidebar" aria-label="{% trans "Navigation principale" %}">
   <div class="brand">
     <a class="brand-link" href="{% url 'core:dashboard' %}">
       <span class="brand-mark"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
-      <span><span class="brand-name d-block">{{ app_name }}</span><span class="brand-sub">{% if company %}{{ company.name }}{% else %}Boîtes métalliques{% endif %}</span></span>
+      <span><span class="brand-name d-block">{{ app_name }}</span><span class="brand-sub">{% if company %}{{ company.name }}{% else %}{% trans "Boîtes métalliques" %}{% endif %}</span></span>
     </a>
-    <button type="button" class="btn-app btn-icon nav-close" id="nav-close" aria-label="{% if language == 'en' %}Close the menu{% else %}Fermer le menu{% endif %}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    <button type="button" class="btn-app btn-icon nav-close" id="nav-close" aria-label="{% trans "Fermer le menu" %}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
   </div>
-  <div class="nav-section">Pilotage</div>
-  <a class="nav-link-app" data-nav-key="dashboard" href="{% url 'core:dashboard' %}"><i class="bi bi-speedometer2"></i>Tableau de bord</a>
-  <a class="nav-link-app" data-nav-key="orders" href="{% url 'planning:order_list' %}"><i class="bi bi-clipboard-check"></i>Ordres de fabrication</a>
+  <div class="nav-section">{% trans "Pilotage" %}</div>
+  <a class="nav-link-app" data-nav-key="dashboard" href="{% url 'core:dashboard' %}"><i class="bi bi-speedometer2"></i>{% trans "Tableau de bord" %}</a>
+  <a class="nav-link-app" data-nav-key="orders" href="{% url 'planning:order_list' %}"><i class="bi bi-clipboard-check"></i>{% trans "Ordres de fabrication" %}</a>
   {% if perms_map.approve_orders %}
-  <a class="nav-link-app" data-nav-key="approvals" href="{% url 'planning:approval_list' %}"><i class="bi bi-patch-check"></i>Approbations{% if pending_approvals_count %}<span class="nav-count">{{ pending_approvals_count }}</span>{% endif %}</a>
+  <a class="nav-link-app" data-nav-key="approvals" href="{% url 'planning:approval_list' %}"><i class="bi bi-patch-check"></i>{% trans "Approbations" %}{% if pending_approvals_count %}<span class="nav-count">{{ pending_approvals_count }}</span>{% endif %}</a>
   {% endif %}
 
-  <div class="nav-section">Référentiels</div>
-  <a class="nav-link-app" data-nav-key="formats" href="{% url 'formats:list' %}"><i class="bi bi-box-seam"></i>Formats de boîte</a>
-  <a class="nav-link-app" data-nav-key="sheets" href="{% url 'catalog:sheet_list' %}"><i class="bi bi-layers"></i>Feuilles d'acier</a>
-  <a class="nav-link-app" data-nav-key="ends" href="{% url 'catalog:end_list' %}"><i class="bi bi-record-circle"></i>Fonds et couvercles</a>
-  <a class="nav-link-app" data-nav-key="rates" href="{% url 'catalog:rate_list' %}"><i class="bi bi-droplet-half"></i>Taux et matières</a>
-  <a class="nav-link-app" data-nav-key="psf" href="{% url 'catalog:psf_list' %}"><i class="bi bi-upc-scan"></i>Codes PSF</a>
-  <a class="nav-link-app" data-nav-key="printspecs" href="{% url 'planning:printspec_list' %}"><i class="bi bi-printer"></i>Spécifications d'impression</a>
-  <a class="nav-link-app" data-nav-key="machines" href="{% url 'catalog:machine_list' %}"><i class="bi bi-gear-wide-connected"></i>Machines</a>
-  <a class="nav-link-app" data-nav-key="lists" href="{% url 'catalog:list_index' %}"><i class="bi bi-list-check"></i>Listes de valeurs</a>
+  <div class="nav-section">{% trans "Référentiels" %}</div>
+  <a class="nav-link-app" data-nav-key="formats" href="{% url 'formats:list' %}"><i class="bi bi-box-seam"></i>{% trans "Formats de boîte" %}</a>
+  <a class="nav-link-app" data-nav-key="sheets" href="{% url 'catalog:sheet_list' %}"><i class="bi bi-layers"></i>{% trans "Feuilles d'acier" %}</a>
+  <a class="nav-link-app" data-nav-key="ends" href="{% url 'catalog:end_list' %}"><i class="bi bi-record-circle"></i>{% trans "Fonds et couvercles" %}</a>
+  <a class="nav-link-app" data-nav-key="rates" href="{% url 'catalog:rate_list' %}"><i class="bi bi-droplet-half"></i>{% trans "Taux et matières" %}</a>
+  <a class="nav-link-app" data-nav-key="psf" href="{% url 'catalog:psf_list' %}"><i class="bi bi-upc-scan"></i>{% trans "Codes PSF" %}</a>
+  <a class="nav-link-app" data-nav-key="printspecs" href="{% url 'planning:printspec_list' %}"><i class="bi bi-printer"></i>{% trans "Spécifications d'impression" %}</a>
+  <a class="nav-link-app" data-nav-key="machines" href="{% url 'catalog:machine_list' %}"><i class="bi bi-gear-wide-connected"></i>{% trans "Machines" %}</a>
+  <a class="nav-link-app" data-nav-key="lists" href="{% url 'catalog:list_index' %}"><i class="bi bi-list-check"></i>{% trans "Listes de valeurs" %}</a>
 
-  <div class="nav-section">Analyse</div>
-  <a class="nav-link-app" data-nav-key="calibration" href="{% url 'formats:calibration_report' %}"><i class="bi bi-rulers"></i>Étalonnage</a>
-  <a class="nav-link-app" data-nav-key="reports" href="{% url 'planning:report' 'scrap-breakdown' %}"><i class="bi bi-bar-chart-line"></i>Rapports</a>
+  <div class="nav-section">{% trans "Analyse" %}</div>
+  <a class="nav-link-app" data-nav-key="calibration" href="{% url 'formats:calibration_report' %}"><i class="bi bi-rulers"></i>{% trans "Étalonnage" %}</a>
+  <a class="nav-link-app" data-nav-key="reports" href="{% url 'planning:report' 'scrap-breakdown' %}"><i class="bi bi-bar-chart-line"></i>{% trans "Rapports" %}</a>
   {% if perms_map.view_costs %}
-  <a class="nav-link-app" data-nav-key="costs" href="{% url 'planning:report' 'cost-summary' %}"><i class="bi bi-cash-stack"></i>Coûts</a>
+  <a class="nav-link-app" data-nav-key="costs" href="{% url 'planning:report' 'cost-summary' %}"><i class="bi bi-cash-stack"></i>{% trans "Coûts" %}</a>
   {% endif %}
 
   {% if perms_map.view_audit or perms_map.manage_system %}
-  <div class="nav-section">Administration</div>
-  {% if perms_map.view_audit %}<a class="nav-link-app" data-nav-key="audit" href="{% url 'core:audit' %}"><i class="bi bi-journal-text"></i>Journal d'audit</a>{% endif %}
-  {% if perms_map.manage_system %}<a class="nav-link-app" data-nav-key="settings" href="{% url 'core:settings' %}"><i class="bi bi-sliders"></i>Paramètres</a>{% endif %}
+  <div class="nav-section">{% trans "Administration" %}</div>
+  {% if perms_map.view_audit %}<a class="nav-link-app" data-nav-key="audit" href="{% url 'core:audit' %}"><i class="bi bi-journal-text"></i>{% trans "Journal d'audit" %}</a>{% endif %}
+  {% if perms_map.manage_system %}<a class="nav-link-app" data-nav-key="settings" href="{% url 'core:settings' %}"><i class="bi bi-sliders"></i>{% trans "Paramètres" %}</a>{% endif %}
   {% endif %}
 </nav>

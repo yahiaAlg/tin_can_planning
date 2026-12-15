@@ -21,7 +21,7 @@
 
   if ($('steelChart')) {                     // stacked kg per format: net, seam, trim, skeleton (DS §2.5)
     new Chart($('steelChart'), { type: 'bar', data: { labels: rows.map(function (r) { return r.format; }), datasets: [
-      { label: 'Matière nette', data: rows.map(function (r) { return num(r.net); }), backgroundColor: color('--geo-net') },
+      { label: gettext('Matière nette'), data: rows.map(function (r) { return num(r.net); }), backgroundColor: color('--geo-net') },
       { label: 'Recouvrement', data: rows.map(function (r) { return num(r.seam); }), backgroundColor: color('--geo-seam') },
       { label: 'Chute / rognure', data: rows.map(function (r) { return num(r.trim); }), backgroundColor: color('--geo-trim') },
       { label: 'Squelette', data: rows.map(function (r) { return num(r.skeleton); }), backgroundColor: color('--geo-skeleton') },
@@ -41,21 +41,21 @@
     new Chart($('piecesChart'), { type: 'bar', data: { labels: rows.map(function (r) { return r.reference; }), datasets: [
       { label: 'Droite', data: rows.map(function (r) { return r.n_straight; }), backgroundColor: ERP[0] },
       { label: 'Quinconce', data: rows.map(function (r) { return r.n_hex; }), backgroundColor: ERP[1] }] },
-      options: Object.assign({ scales: { x: { grid: { display: false }, ticks: { maxRotation: 60 } }, y: { grid: grid, title: axisTitle('pcs / feuille') } },
+      options: Object.assign({ scales: { x: { grid: { display: false }, ticks: { maxRotation: 60 } }, y: { grid: grid, title: axisTitle(gettext('pcs / feuille')) } },
         plugins: { legend: { position: 'bottom' }, tooltip: tip('pcs', 0) } }, base) });
   }
   if ($('massChart')) {
     new Chart($('massChart'), { type: 'bar', data: { labels: rows.map(function (r) { return r.reference; }), datasets: [
       { label: 'Droite', data: rows.map(function (r) { return num(r.kg_per_1000_straight); }), backgroundColor: ERP[0] },
       { label: 'Quinconce', data: rows.map(function (r) { return num(r.kg_per_1000_hex); }), backgroundColor: ERP[1] }] },
-      options: Object.assign({ scales: { x: { grid: { display: false }, ticks: { maxRotation: 60 } }, y: { grid: grid, title: axisTitle('kg / 1 000 pièces') } },
+      options: Object.assign({ scales: { x: { grid: { display: false }, ticks: { maxRotation: 60 } }, y: { grid: grid, title: axisTitle(gettext('kg / 1 000 pièces')) } },
         plugins: { legend: { position: 'bottom' }, tooltip: tip('kg', 3) } }, base) });
   }
   if ($('costChart')) {                      // stacked cost per 1 000 cans by family, ERP sequence
-    var fam = [['steel', 'Acier'], ['coatings_ink', 'Revêtements et encre'], ['welding', 'Soudage'], ['ends_compound', 'Fonds et compound'], ['packaging', 'Emballage']];
+    var fam = [['steel', gettext('Acier')], ['coatings_ink', gettext('Revêtements et encre')], ['welding', gettext('Soudage')], ['ends_compound', gettext('Fonds et compound')], ['packaging', gettext('Emballage')]];
     new Chart($('costChart'), { type: 'bar', data: { labels: rows.map(function (r) { return r.order; }), datasets: fam.map(function (f, i) {
       return { label: f[1], data: rows.map(function (r) { return num((r.family_per_1000 || {})[f[0]]); }), backgroundColor: ERP[i] }; }) },
-      options: Object.assign({ scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: grid, title: axisTitle('DA / 1 000 boîtes') } },
+      options: Object.assign({ scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: grid, title: axisTitle(gettext('DA / 1 000 boîtes')) } },
         plugins: { legend: { position: 'bottom' }, tooltip: tip('DA', 2) } }, base) });
   }
   if ($('hoursChart')) {                     // one bar per machine and order: Hengli amber, MetalStar 4 teal, SGS.120 slate

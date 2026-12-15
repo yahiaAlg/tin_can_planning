@@ -1,3 +1,4 @@
+from django.utils.translation import gettext, gettext_lazy
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -36,14 +37,14 @@ class ProductionOrderForm(forms.ModelForm):
         for name in ("supply_form", "bottom_end_source", "top_lid_source"):
             f = self.fields[name]
             f.required = False
-            f.choices = [("", "Défaut")] + [c for c in f.choices if c[0]]
+            f.choices = [("", gettext("Défaut"))] + [c for c in f.choices if c[0]]
         # one optional selection per machine, from its active profiles; empty = default of the routing
         self.machines = list(MachineSpec.objects.order_by("code"))
         saved = (self.instance.rate_profiles or {}) if self.instance.pk else {}
         for m in self.machines:
             self.fields[f"profile_{m.code}"] = forms.ModelChoiceField(
                 queryset=MachineRateProfile.objects.filter(machine=m, is_active=True), required=False,
-                empty_label="Défaut du gamme", label=f"{m.code} — profil de cadence",
+                empty_label=gettext("Défaut du gamme"), label=gettext("{code} — profil de cadence").format(code=m.code),
                 initial=saved.get(m.code))
         self.fields["quantity"] = forms.IntegerField(min_value=1, label="Quantity Q")
         if not self.instance.pk:
@@ -107,7 +108,7 @@ class ClosureForm(forms.Form):
     def clean(self):
         data = super().clean()
         if not any(v is not None for v in data.values()):
-            raise forms.ValidationError("Saisissez au moins une quantité réelle.")
+            raise forms.ValidationError(gettext("Saisissez au moins une quantité réelle."))
         return data
 
 

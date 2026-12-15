@@ -28,20 +28,21 @@
       if (!geo) return;
       var n = view.draw(geo, { diff: diff.checked });
       out('pieces').textContent = NV.fmt(n, 0);
-      caption.textContent = 'Feuille ' + NV.fmt(geo.sheet.W, 0) + ' × ' + NV.fmt(geo.sheet.L, 0) + ' mm · épaisseur ' +
-        NV.fmt(geo.sheet.t, 2) + ' mm · ' + NV.fmt(n, 0) + (part === 'body' ? ' flans dessinés' : ' pièces dessinées');
+      caption.textContent = interpolate(gettext('Feuille %(w)s × %(l)s mm · épaisseur %(t)s mm · %(n)s %(what)s'), {
+        w: NV.fmt(geo.sheet.W, 0), l: NV.fmt(geo.sheet.L, 0), t: NV.fmt(geo.sheet.t, 2), n: NV.fmt(n, 0),
+        what: part === 'body' ? gettext('flans dessinés') : gettext('pièces dessinées')}, true);
       var extra = part === 'body' && geo.comparison && (geo.comparison.geometric_only_pieces || []).length;
       diffWrap.hidden = !extra;
       metrics(geo);
     }
     function failed(res) {
-      view.empty(card.dataset.sheetW, card.dataset.sheetL, res.json.code === 'W-NOFIT' ? 'La pièce ne tient pas sur la feuille' : 'Dessin indisponible');
-      caption.textContent = res.json.text || res.json.error || 'Le dessin est indisponible.';
+      view.empty(card.dataset.sheetW, card.dataset.sheetL, res.json.code === 'W-NOFIT' ? gettext('La pièce ne tient pas sur la feuille') : gettext('Dessin indisponible'));
+      caption.textContent = res.json.text || res.json.error || gettext('Le dessin est indisponible.');
     }
     fetch(card.dataset.api, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, json: j }; }); })
       .then(function (res) { if (!res.ok) return failed(res); data = res.json; show(); })
-      .catch(function () { caption.textContent = 'Le serveur ne répond pas.'; });
+      .catch(function () { caption.textContent = gettext('Le serveur ne répond pas.'); });
     document.querySelectorAll('input[name="nv-part"]').forEach(function (r) {
       r.addEventListener('change', function () { part = r.value; if (data) show(); });
     });
@@ -82,7 +83,7 @@
     var tpl = document.getElementById(btn.dataset.trail);
     if (!tpl || typeof bootstrap === 'undefined') return;
     var pop = new bootstrap.Popover(btn, {
-      trigger: 'click', html: true, sanitize: false, container: 'body', placement: 'auto', title: 'Détail du calcul',
+      trigger: 'click', html: true, sanitize: false, container: 'body', placement: 'auto', title: gettext('Détail du calcul'),
       customClass: 'trail-popover', content: function () { return tpl.content.firstElementChild.cloneNode(true); }
     });
     btn.addEventListener('show.bs.popover', function () { pops.forEach(function (p) { if (p !== pop) p.hide(); }); });

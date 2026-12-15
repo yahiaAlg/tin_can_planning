@@ -1,11 +1,11 @@
-{% extends "form_page.html" %}
+{% extends "form_page.html" %}{% load i18n %}
 {% block nav_active %}sheets{% endblock %}
-{% block page_title %}{% if object.pk %}Feuille {{ object.code }}{% else %}Nouvelle feuille{% endif %}{% endblock %}
-{% block page_subtitle %}La masse de la feuille se calcule à l'enregistrement : épaisseur × largeur × longueur × masse volumique.{% endblock %}
+{% block page_title %}{% if object.pk %}{% trans "Feuille" %} {{ object.code }}{% else %}{% trans "Nouvelle feuille" %}{% endif %}{% endblock %}
+{% block page_subtitle %}{% trans "La masse de la feuille se calcule à l'enregistrement : épaisseur × largeur × longueur × masse volumique." %}{% endblock %}
 {% block cancel_url %}{% url 'catalog:sheet_list' %}{% endblock %}
 {% block form_extra %}
 <div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i>
-  <div>Deux feuilles de mêmes dimensions et de même nature sont refusées. Avec une nature différente, l'enregistrement reste possible et un avertissement W-DUP-DIM s'affiche.</div></div>
+  <div>{% trans "Deux feuilles de mêmes dimensions et de même nature sont refusées. Avec une nature différente, l'enregistrement reste possible et un avertissement W-DUP-DIM s'affiche." %}</div></div>
 <div class="alert-app alert-info"><i class="bi bi-info-circle" aria-hidden="true"></i>
-  <div>En approvisionnement en bobine, la bobine est découpée sur la Hengli HL-1200BS3 : la largeur de bobine est la largeur de feuille plus la marge, et le rebut de bobine couvre la tête, la queue et les défauts. Un fardeau saute cette phase.</div></div>
+  <div>{% trans "En approvisionnement en bobine, la bobine est découpée sur la Hengli HL-1200BS3 : la largeur de bobine est la largeur de feuille plus la marge, et le rebut de bobine couvre la tête, la queue et les défauts. Un fardeau saute cette phase." %}</div></div>
 {% endblock %}

@@ -1,6 +1,6 @@
-{% extends "form_page.html" %}
+{% extends "form_page.html" %}{% load i18n %}
 {% block nav_active %}formats{% endblock %}
-{% block page_title %}Confirmer le rendement géométrique — {{ format.code }} <span class="chip mono align-middle">v{{ format.version }}</span>{% endblock %}
-{% block page_subtitle %}Confirmation écrite du Méthodes, alternative à un étalonnage réussi pour valider le format.{% endblock %}
+{% block page_title %}{% trans "Confirmer le rendement géométrique —" %} {{ format.code }} <span class="chip mono align-middle">v{{ format.version }}</span>{% endblock %}
+{% block page_subtitle %}{% trans "Confirmation écrite du Méthodes, alternative à un étalonnage réussi pour valider le format." %}{% endblock %}
 {% block cancel_url %}{% url 'formats:detail' format.pk %}{% endblock %}
-{% block submit_label %}Confirmer{% endblock %}
+{% block submit_label %}{% trans "Confirmer" %}{% endblock %}

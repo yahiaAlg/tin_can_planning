@@ -1,8 +1,8 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load planning_filters %}
 {% block nav_active %}lists{% endblock %}
-{% block page_title %}Listes de valeurs{% endblock %}
-{% block page_subtitle %}Les valeurs proposées dans les listes déroulantes de l'application. Ajoutez ou modifiez une valeur : elle apparaît aussitôt dans la liste correspondante.{% endblock %}
+{% block page_title %}{% trans "Listes de valeurs" %}{% endblock %}
+{% block page_subtitle %}{% trans "Les valeurs proposées dans les listes déroulantes de l'application. Ajoutez ou modifiez une valeur : elle apparaît aussitôt dans la liste correspondante." %}{% endblock %}
 {% block content %}
 <div class="kpi-grid ref-grid">
   {% for row in lists %}
@@ -13,16 +13,16 @@
       <span class="kpi-note d-block">{{ row.def.description }}</span>
       <span class="kpi-note d-block mt-1"><i class="bi bi-diagram-2" aria-hidden="true"></i> {{ row.def.used_in }}</span>
       <span class="d-flex gap-2 flex-wrap mt-2 align-items-center">
-        <span class="chip">{{ row.active }} active{{ row.active|pluralize }}{% if row.total != row.active %} · {{ row.total }} au total{% endif %}</span>
-        <span class="chip{% if row.editable %} save{% endif %}"><i class="bi {% if row.editable %}bi-pencil{% else %}bi-eye{% endif %}" aria-hidden="true"></i>{% if row.editable %}Vous pouvez modifier{% else %}Lecture seule · {{ row.roles }}{% endif %}</span>
+        <span class="chip">{% blocktrans trimmed count counter=row.active %}{{ counter }} active{% plural %}{{ counter }} actives{% endblocktrans %}{% if row.total != row.active %} · {{ row.total }} {% trans "au total" %}{% endif %}</span>
+        <span class="chip{% if row.editable %} save{% endif %}"><i class="bi {% if row.editable %}bi-pencil{% else %}bi-eye{% endif %}" aria-hidden="true"></i>{% if row.editable %}{% trans "Vous pouvez modifier" %}{% else %}{% trans "Lecture seule ·" %} {{ row.roles }}{% endif %}</span>
       </span>
     </span>
   </a>
   {% endfor %}
 </div>
 <div class="card-app">
-  <div class="card-head"><h2 class="card-title"><i class="bi bi-lock"></i>Valeurs système</h2></div>
-  <p class="secondary">Ces choix pilotent une règle de calcul ou de droits : ils sont fixes et ne s'étendent pas depuis cet écran.</p>
+  <div class="card-head"><h2 class="card-title"><i class="bi bi-lock"></i>{% trans "Valeurs système" %}</h2></div>
+  <p class="secondary">{% trans "Ces choix pilotent une règle de calcul ou de droits : ils sont fixes et ne s'étendent pas depuis cet écran." %}</p>
   <ul class="mb-0 ps-3">{% for title, text in system_enums %}<li class="mb-1"><strong>{{ title }}</strong> — <span class="secondary">{{ text }}</span></li>{% endfor %}</ul>
 </div>
 {% endblock %}

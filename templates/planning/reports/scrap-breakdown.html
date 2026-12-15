@@ -1,21 +1,21 @@
-{% extends "planning/reports/_report.html" %}
+{% extends "planning/reports/_report.html" %}{% load i18n %}
 {% load planning_filters %}
-{% block report_subtitle %}Matière nette, recouvrement, squelette, rognure et pertes de bobine des ordres calculés, émis ou clôturés{% endblock %}
+{% block report_subtitle %}{% trans "Matière nette, recouvrement, squelette, rognure et pertes de bobine des ordres calculés, émis ou clôturés" %}{% endblock %}
 {% block report_data %}
 {% if by_format %}
 <div class="row g-3">
   <div class="col-lg-7"><div class="card-app" style="block-size:340px;display:flex;flex-direction:column">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-grid-3x3-gap"></i>Acier par format</h2></div>
-    <div style="flex:1;min-block-size:0"><canvas id="steelChart" role="img" aria-label="Acier par format, en kg"></canvas></div></div></div>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-grid-3x3-gap"></i>{% trans "Acier par format" %}</h2></div>
+    <div style="flex:1;min-block-size:0"><canvas id="steelChart" role="img" aria-label="{% trans "Acier par format, en kg" %}"></canvas></div></div></div>
   <div class="col-lg-5"><div class="card-app" style="block-size:340px;display:flex;flex-direction:column">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-scissors"></i>Taux de chute</h2>{% if threshold is not None %}<span class="chip">Seuil {{ threshold|pct2 }}</span>{% endif %}</div>
-    <div style="flex:1;min-block-size:0"><canvas id="scrapChart" role="img" aria-label="Taux de chute par format"></canvas></div></div></div>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-scissors"></i>{% trans "Taux de chute" %}</h2>{% if threshold is not None %}<span class="chip">{% blocktrans trimmed with threshold=threshold|pct2 %}Seuil {{ threshold }}{% endblocktrans %}</span>{% endif %}</div>
+    <div style="flex:1;min-block-size:0"><canvas id="scrapChart" role="img" aria-label="{% trans "Taux de chute par format" %}"></canvas></div></div></div>
 </div>
 <div class="card-app flush">
-  <div class="card-head"><h2 class="card-title"><i class="bi bi-table"></i>Détail par pièce</h2></div>
+  <div class="card-head"><h2 class="card-title"><i class="bi bi-table"></i>{% trans "Détail par pièce" %}</h2></div>
   <div class="table-wrap"><table class="table-app">
-    <thead><tr><th>Format</th><th>Pièce</th><th class="num">Net (kg)</th><th class="num">Recouvrement (kg)</th><th class="num">Squelette (kg)</th>
-      <th class="num">Marge (kg)</th><th class="num">Rognure (kg)</th><th class="num">Bobine (kg)</th><th class="num">Chute</th></tr></thead>
+    <thead><tr><th>{% trans "Format" %}</th><th>{% trans "Pièce" %}</th><th class="num">{% trans "Net (kg)" %}</th><th class="num">{% trans "Recouvrement (kg)" %}</th><th class="num">{% trans "Squelette (kg)" %}</th>
+      <th class="num">{% trans "Marge (kg)" %}</th><th class="num">{% trans "Rognure (kg)" %}</th><th class="num">{% trans "Bobine (kg)" %}</th><th class="num">{% trans "Chute" %}</th></tr></thead>
     <tbody>{% for r in rows %}<tr>
       <td class="mono">{{ r.format }}</td><td>{{ r.part_label }}</td>
       <td class="num">{{ r.net_kg|qty:'kg' }}</td><td class="num">{{ r.seam_kg|qty:'kg' }}</td><td class="num">{{ r.skeleton_kg|qty:'kg' }}</td>
@@ -23,7 +23,7 @@
   </table></div>
 </div>
 {% else %}
-<div class="card-app">{% include "partials/empty.html" with icon="bi-scissors" title="Aucune chute à analyser" hint="Les pertes d'acier apparaissent dès qu'un ordre est calculé." %}</div>
+<div class="card-app">{% include "partials/empty.html" with icon="bi-scissors" title=_("Aucune chute à analyser") hint=_("Les pertes d'acier apparaissent dès qu'un ordre est calculé.") %}</div>
 {% endif %}
 {% endblock %}
 {% block report_filters %}{% include "planning/reports/_format_filter.html" %}{% endblock %}

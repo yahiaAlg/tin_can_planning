@@ -1,35 +1,35 @@
-{% extends "planning/reports/_report.html" %}
+{% extends "planning/reports/_report.html" %}{% load i18n %}
 {% load planning_filters %}
-{% block report_subtitle %}Résultats des contrôles des trois machines : Hengli HL-1200BS3, MetalStar 4 et SGS.120{% endblock %}
+{% block report_subtitle %}{% trans "Résultats des contrôles des trois machines : Hengli HL-1200BS3, MetalStar 4 et SGS.120" %}{% endblock %}
 {% block report_data %}
 {% if hours %}
 <div class="card-app" style="block-size:{% if hours|length > 6 %}420{% else %}300{% endif %}px;display:flex;flex-direction:column">
-  <div class="card-head"><h2 class="card-title"><i class="bi bi-stopwatch"></i>Heures machine par ordre</h2></div>
-  <div style="flex:1;min-block-size:0"><canvas id="hoursChart" role="img" aria-label="Heures machine par ordre"></canvas></div></div>
+  <div class="card-head"><h2 class="card-title"><i class="bi bi-stopwatch"></i>{% trans "Heures machine par ordre" %}</h2></div>
+  <div style="flex:1;min-block-size:0"><canvas id="hoursChart" role="img" aria-label="{% trans "Heures machine par ordre" %}"></canvas></div></div>
 {% endif %}
 <div class="card-app flush">
-  <div class="card-head"><h2 class="card-title"><i class="bi bi-table"></i>Contrôles</h2></div>
+  <div class="card-head"><h2 class="card-title"><i class="bi bi-table"></i>{% trans "Contrôles" %}</h2></div>
   {% if rows %}<div class="table-wrap"><table class="table-app">
-    <thead><tr><th>Ordre</th><th>Machine</th><th>Contrôle</th><th>Résultat</th><th>Valeurs</th><th class="num">Heures</th></tr></thead>
+    <thead><tr><th>{% trans "Ordre" %}</th><th>{% trans "Machine" %}</th><th>{% trans "Contrôle" %}</th><th>{% trans "Résultat" %}</th><th>{% trans "Valeurs" %}</th><th class="num">{% trans "Heures" %}</th></tr></thead>
     <tbody>{% for r in rows %}<tr {% if r.result == 'warning' %}class="row-warning"{% endif %}>
       <td><a class="mono" href="{% url 'planning:order_detail' r.order_id %}">{{ r.order }}</a></td><td class="mono">{{ r.machine }}</td>
       <td>{{ r.title }}</td><td>{% status_badge 'linecheck' r.result %}</td>
       <td>{% for d in r.dims %}<div class="{% if d.out %}text-danger{% endif %}">{{ d.label }} : {{ d.value|dn }}{% if d.unit %} {{ d.unit }}{% endif %}
         <span class="muted">({{ d.min|dn }} – {{ d.max|dn }})</span></div>{% empty %}<span class="muted">—</span>{% endfor %}
-        {% if r.supplier_confirmation %}<div class="muted">Confirmation du fournisseur : {{ r.supplier_confirmation }}</div>{% endif %}</td>
+        {% if r.supplier_confirmation %}<div class="muted">{% blocktrans trimmed with supplier_confirmation=r.supplier_confirmation %}Confirmation du fournisseur : {{ supplier_confirmation }}{% endblocktrans %}</div>{% endif %}</td>
       <td class="num">{{ r.hours|hours }}</td></tr>{% endfor %}</tbody>
   </table></div>
-  {% else %}{% include "partials/empty.html" with icon="bi-gear-wide-connected" title="Aucun contrôle de ligne" hint="Les contrôles sont enregistrés à chaque calcul d'ordre." %}{% endif %}
+  {% else %}{% include "partials/empty.html" with icon="bi-gear-wide-connected" title=_("Aucun contrôle de ligne") hint=_("Les contrôles sont enregistrés à chaque calcul d'ordre.") %}{% endif %}
 </div>
 {% endblock %}
 {% block report_filters %}
-<div class="mb-3"><label class="form-label-app" for="f-machine">Machine</label>
-  <select class="form-select" id="f-machine" name="machine"><option value="">Toutes</option>
+<div class="mb-3"><label class="form-label-app" for="f-machine">{% trans "Machine" %}</label>
+  <select class="form-select" id="f-machine" name="machine"><option value="">{% trans "Toutes" %}</option>
     {% for m in machines %}<option value="{{ m }}"{% if filters.machine == m %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></div>
-<div><label class="form-label-app" for="f-result">Résultat</label>
-  <select class="form-select" id="f-result" name="result"><option value="">Tous</option>
+<div><label class="form-label-app" for="f-result">{% trans "Résultat" %}</label>
+  <select class="form-select" id="f-result" name="result"><option value="">{% trans "Tous" %}</option>
     <option value="ok"{% if filters.result == 'ok' %} selected{% endif %}>OK</option>
-    <option value="warning"{% if filters.result == 'warning' %} selected{% endif %}>Avertissement</option>
-    <option value="info"{% if filters.result == 'info' %} selected{% endif %}>Information</option></select></div>
+    <option value="warning"{% if filters.result == 'warning' %} selected{% endif %}>{% trans "Avertissement" %}</option>
+    <option value="info"{% if filters.result == 'info' %} selected{% endif %}>{% trans "Information" %}</option></select></div>
 {% endblock %}
 {% block report_js %}{% if hours %}{% include "planning/reports/_charts_js.html" with chart_data=hours %}{% endif %}{% endblock %}

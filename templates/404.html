@@ -1,5 +1,5 @@
-{% extends "errors/_base.html" %}
-{% block title %}Page introuvable{% endblock %}
+{% extends "errors/_base.html" %}{% load i18n %}
+{% block title %}{% trans "Page introuvable" %}{% endblock %}
 {% block code %}404{% endblock %}
-{% block heading %}Page introuvable{% endblock %}
-{% block text %}Cette adresse n'existe pas ou l'élément a été supprimé.{% endblock %}
+{% block heading %}{% trans "Page introuvable" %}{% endblock %}
+{% block text %}{% trans "Cette adresse n'existe pas ou l'élément a été supprimé." %}{% endblock %}

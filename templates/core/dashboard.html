@@ -1,75 +1,75 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n %}
 {% load static planning_filters %}
 {% block nav_active %}dashboard{% endblock %}
-{% block page_title %}Tableau de bord{% endblock %}
-{% block page_subtitle %}Ordres, acier et étalonnage de l'usine{% endblock %}
+{% block page_title %}{% trans "Tableau de bord" %}{% endblock %}
+{% block page_subtitle %}{% trans "Ordres, acier et étalonnage de l'usine" %}{% endblock %}
 {% block page_actions %}
-  {% if perms_map.edit_orders %}<a class="btn-app btn-primary-app" href="{% url 'planning:order_create' %}"><i class="bi bi-plus-lg"></i>Nouvel ordre</a>{% endif %}
+  {% if perms_map.edit_orders %}<a class="btn-app btn-primary-app" href="{% url 'planning:order_create' %}"><i class="bi bi-plus-lg"></i>{% trans "Nouvel ordre" %}</a>{% endif %}
 {% endblock %}
 
 {% block content %}
 <div class="kpi-grid">
   <div class="kpi"><span class="kpi-icon ic-teal"><i class="bi bi-clipboard-check"></i></span><div>
-    <div class="kpi-label">Ordres émis ou clôturés</div>
+    <div class="kpi-label">{% trans "Ordres émis ou clôturés" %}</div>
     <div class="kpi-value">{% for value, label, n in orders_by_status %}{% if value == 'issued' %}{{ n }}{% endif %}{% endfor %}</div>
-    <div class="kpi-note">{% for value, label, n in orders_by_status %}{% if value == 'closed' %}{{ n }} clôturé{{ n|pluralize }}{% endif %}{% endfor %}</div></div></div>
+    <div class="kpi-note">{% for value, label, n in orders_by_status %}{% if value == 'closed' %}{{ n }} {% trans "clôturé" %}{{ n|pluralize }}{% endif %}{% endfor %}</div></div></div>
   <div class="kpi"><span class="kpi-icon ic-blue"><i class="bi bi-layers"></i></span><div>
-    <div class="kpi-label">Acier engagé</div>
+    <div class="kpi-label">{% trans "Acier engagé" %}</div>
     <div class="kpi-value">{{ steel_issued_t|num:1 }} <small class="muted">t</small></div>
-    <div class="kpi-note">ordres émis et clôturés</div></div></div>
+    <div class="kpi-note">{% trans "ordres émis et clôturés" %}</div></div></div>
   <div class="kpi"><span class="kpi-icon ic-orange"><i class="bi bi-scissors"></i></span><div>
-    <div class="kpi-label">Taux de chute acier</div>
+    <div class="kpi-label">{% trans "Taux de chute acier" %}</div>
     <div class="kpi-value">{{ scrap_pct|pct2 }}</div>
-    <div class="kpi-note">{{ scrap_t|num:1 }} t de recouvrement, rognure et pertes de bobine</div></div></div>
+    <div class="kpi-note">{% blocktrans trimmed with scrap_t=scrap_t|num:1 %}{{ scrap_t }} t de recouvrement, rognure et pertes de bobine{% endblocktrans %}</div></div></div>
   <div class="kpi"><span class="kpi-icon ic-amber"><i class="bi bi-hourglass-split"></i></span><div>
-    <div class="kpi-label">En attente d'approbation</div>
+    <div class="kpi-label">{% trans "En attente d'approbation" %}</div>
     <div class="kpi-value">{{ awaiting_approval|length }}</div>
-    <div class="kpi-note">{% if perms_map.approve_orders %}<a href="{% url 'planning:approval_list' %}">Voir les approbations</a>{% else %}ordres à valider par la direction{% endif %}</div></div></div>
+    <div class="kpi-note">{% if perms_map.approve_orders %}<a href="{% url 'planning:approval_list' %}">{% trans "Voir les approbations" %}</a>{% else %}{% trans "ordres à valider par la direction" %}{% endif %}</div></div></div>
   <div class="kpi"><span class="kpi-icon {% if failing_formats %}ic-red{% else %}ic-green{% endif %}"><i class="bi bi-rulers"></i></span><div>
-    <div class="kpi-label">Formats en échec d'étalonnage</div>
+    <div class="kpi-label">{% trans "Formats en échec d'étalonnage" %}</div>
     <div class="kpi-value">{{ failing_formats|length }}</div>
-    <div class="kpi-note"><a href="{% url 'formats:calibration_report' %}">Rapport d'étalonnage</a></div></div></div>
+    <div class="kpi-note"><a href="{% url 'formats:calibration_report' %}">{% trans "Rapport d'étalonnage" %}</a></div></div></div>
 </div>
 
 <div class="row g-3">
   <div class="col-xl-7"><div class="card-app" style="block-size:360px;display:flex;flex-direction:column">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-grid-3x3-gap"></i>Acier par million de boîtes</h2></div>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-grid-3x3-gap"></i>{% trans "Acier par million de boîtes" %}</h2></div>
     {% if steel_chart %}<div style="flex:1;min-block-size:0"><canvas id="steelChart"></canvas></div>
-    {% else %}{% include "partials/empty.html" with icon="bi-bar-chart-line" title="Aucun ordre calculé" hint="Les consommations d'acier par format apparaissent après le premier calcul." %}{% endif %}
+    {% else %}{% include "partials/empty.html" with icon="bi-bar-chart-line" title=_("Aucun ordre calculé") hint=_("Les consommations d'acier par format apparaissent après le premier calcul.") %}{% endif %}
   </div></div>
   <div class="col-xl-5"><div class="card-app" style="block-size:360px;display:flex;flex-direction:column">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-scissors"></i>Taux de chute par format</h2>
-      {% if scrap_threshold is not None %}<span class="chip">Seuil {{ scrap_threshold|pct2 }}</span>{% endif %}</div>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-scissors"></i>{% trans "Taux de chute par format" %}</h2>
+      {% if scrap_threshold is not None %}<span class="chip">{% blocktrans trimmed with scrap_threshold=scrap_threshold|pct2 %}Seuil {{ scrap_threshold }}{% endblocktrans %}</span>{% endif %}</div>
     {% if steel_chart %}<div style="flex:1;min-block-size:0"><canvas id="scrapChart"></canvas></div>
-    {% else %}{% include "partials/empty.html" with icon="bi-scissors" title="Pas encore de chute à comparer" hint="" %}{% endif %}
+    {% else %}{% include "partials/empty.html" with icon="bi-scissors" title=_("Pas encore de chute à comparer") hint="" %}{% endif %}
   </div></div>
 </div>
 
 <div class="row g-3">
   <div class="col-xl-7"><div class="card-app flush">
-    <div class="card-head"><h2 class="card-title"><i class="bi bi-clipboard-check"></i>Derniers ordres</h2><a href="{% url 'planning:order_list' %}">Tous les ordres</a></div>
+    <div class="card-head"><h2 class="card-title"><i class="bi bi-clipboard-check"></i>{% trans "Derniers ordres" %}</h2><a href="{% url 'planning:order_list' %}">{% trans "Tous les ordres" %}</a></div>
     {% if recent_orders %}<div class="table-wrap"><table class="table-app">
-      <thead><tr><th>Référence</th><th>Format</th><th class="num">Quantité</th><th>Statut</th></tr></thead><tbody>
+      <thead><tr><th>{% trans "Référence" %}</th><th>{% trans "Format" %}</th><th class="num">{% trans "Quantité" %}</th><th>{% trans "Statut" %}</th></tr></thead><tbody>
       {% for o in recent_orders %}<tr>
         <td><a class="mono" href="{% url 'planning:order_detail' o.pk %}">{{ o.reference }}</a></td>
         <td class="mono">{{ o.can_format.code }}</td><td class="num">{{ o.quantity|qty }}</td>
         <td>{% status_badge 'order' o.status %}</td></tr>{% endfor %}</tbody></table></div>
-    {% else %}{% include "partials/empty.html" with icon="bi-clipboard-check" title="Aucun ordre de fabrication" hint="Créez un ordre pour calculer la nomenclature." %}{% endif %}
+    {% else %}{% include "partials/empty.html" with icon="bi-clipboard-check" title=_("Aucun ordre de fabrication") hint=_("Créez un ordre pour calculer la nomenclature.") %}{% endif %}
   </div></div>
   <div class="col-xl-5">
     <div class="card-app flush">
-      <div class="card-head"><h2 class="card-title"><i class="bi bi-hourglass-split"></i>Ordres à approuver</h2></div>
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-hourglass-split"></i>{% trans "Ordres à approuver" %}</h2></div>
       {% if awaiting_approval %}<div class="table-wrap"><table class="table-app"><tbody>
         {% for o in awaiting_approval %}<tr class="row-warning"><td><a class="mono" href="{% url 'planning:order_detail' o.pk %}">{{ o.reference }}</a></td>
           <td class="mono">{{ o.can_format.code }}</td><td class="num">{{ o.quantity|qty }}</td></tr>{% endfor %}</tbody></table></div>
-      {% else %}<div class="empty"><strong>Rien à approuver</strong>Les ordres dont le rebut dépasse le seuil apparaissent ici.</div>{% endif %}
+      {% else %}<div class="empty"><strong>{% trans "Rien à approuver" %}</strong>{% trans "Les ordres dont le rebut dépasse le seuil apparaissent ici." %}</div>{% endif %}
     </div>
     <div class="card-app flush">
-      <div class="card-head"><h2 class="card-title"><i class="bi bi-rulers"></i>Étalonnage en échec</h2></div>
+      <div class="card-head"><h2 class="card-title"><i class="bi bi-rulers"></i>{% trans "Étalonnage en échec" %}</h2></div>
       {% if failing_formats %}<div class="table-wrap"><table class="table-app"><tbody>
         {% for r in failing_formats %}<tr class="row-critical"><td><a class="mono" href="{% url 'formats:detail' r.can_format.pk %}">{{ r.can_format.code }}</a></td>
-          <td>version {{ r.can_format.version }}</td><td>{% status_badge 'calibration' r.result %}</td></tr>{% endfor %}</tbody></table></div>
-      {% else %}<div class="empty"><strong>Tous les étalonnages sont conformes</strong>Une valeur imprimée hors tolérance apparaît ici.</div>{% endif %}
+          <td>{% blocktrans trimmed with version=r.can_format.version %}version {{ version }}{% endblocktrans %}</td><td>{% status_badge 'calibration' r.result %}</td></tr>{% endfor %}</tbody></table></div>
+      {% else %}<div class="empty"><strong>{% trans "Tous les étalonnages sont conformes" %}</strong>{% trans "Une valeur imprimée hors tolérance apparaît ici." %}</div>{% endif %}
     </div>
   </div>
 </div>
